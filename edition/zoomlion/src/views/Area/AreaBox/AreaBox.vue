@@ -7,7 +7,7 @@
           <el-input v-model="baseForm.name"></el-input>
         </el-form-item>
         <el-form-item label="区域类型" prop="type">
-          <el-select v-model="baseForm.type" placeholder="请选择" @change="filter">
+          <el-select v-model="baseForm.type" placeholder="请选择">
             <el-option v-for="item in areaType" :key="item.value" :label="item.label" :value="item.value">
             </el-option>
           </el-select>
@@ -51,6 +51,7 @@
     
 <script>
 export default {
+  //  接收父组件的值
   props: {
     title: {
       type: String,
@@ -68,13 +69,13 @@ export default {
         face: '',
         pale: '',
         address:'',
-        X:'',
-        Y:'',
-        Z:'',
+        X:'0',
+        Y:'0',
+        Z:'0',
         range:''
       },
       // 位置坐标
-      address:{X:'',Y:'',Z:''},
+      address:{X:'0',Y:'0',Z:'0'},
       // 区域类型
       areaType: [
         {
@@ -109,21 +110,7 @@ export default {
       },
     };
   },
-  //监听器---------
-  // watch: {
-  //   rowData(val) {
-  //     console.log("监听数据变化", val);
-  //     this.goodsForm = val;
-  //     //设置富文本编辑的数据内容
-  //     this.$nextTick(() => {
-  //       this.$refs.myEditor.editor.txt.html(val.descs);
-  //     });
-  //   },
-  // },
   methods: {
-    filter(row) {
-      console.log(row)
-    },
     /**
      * 添加表单数据
      */
@@ -151,7 +138,7 @@ export default {
         address:'',
         range:''
       };
-      this.address = {X:'',Y:'',Z:''};
+      this.address = {X:'0',Y:'0',Z:'0'};
     },
   },
 };

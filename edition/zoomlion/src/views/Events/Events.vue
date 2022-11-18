@@ -4,21 +4,22 @@
       <div class="right">
         <span>事件类型：</span>
         <el-select v-model="Search.select" slot="prepend" placeholder="请选择">
-          <el-option label="安全事件" value="1"></el-option>
-          <el-option label="调度事件" value="2"></el-option>
-          <el-option label="设备事件" value="3"></el-option>
+          <el-option label="安全事件" value="安全事件"></el-option>
+          <el-option label="调度事件" value="调度事件"></el-option>
+          <el-option label="设备事件" value="设备事件"></el-option>
         </el-select>
       </div>
       <div class="middle">
         <span>开始时间：</span>
-        <el-date-picker v-model="Search.value1" type="date" placeholder="选择日期">
+        <el-date-picker v-model="Search.value1" type="date" placeholder="选择日期" value-format="yyyy-MM-dd" >
         </el-date-picker>
       </div>
       <div class="left">
         <span>结束时间：</span>
-        <el-date-picker v-model="Search.value2" type="date" placeholder="选择日期">
+        <el-date-picker v-model="Search.value2" type="date" placeholder="选择日期" value-format="yyyy-MM-dd" >
         </el-date-picker>
-        <el-button type="primary" slot="append" icon="el-icon-search">搜索</el-button>
+        <el-button type="primary" slot="append" icon="el-icon-search" @click="searchList(Search.select,Search.value1,Search.value2)">搜索</el-button>
+        <el-button type="info" slot="append" icon="el-icon-delete" @click="clearSearch">清空搜索</el-button>
       </div>
     </div>
     <div class="list">
@@ -61,15 +62,17 @@ export default {
   },
   methods:{
     filterHandler(value, row, column) {
-        const property = column['property'];
-        return row[property] === value;
-      },
-      handleEdit(index, row) {
-        console.log(index, row);
-      },
-      handleDelete(index, row) {
-        console.log(index, row);
-      }
+      const property = column['property'];
+      return row[property] === value;
+    },
+    searchList(type,start,end){
+      console.log(type,start,end)
+    },
+    clearSearch(){
+      this.Search.select = ''
+      this.Search.value1 = ''
+      this.Search.value2 = ''
+    }
   }
 }
 </script>

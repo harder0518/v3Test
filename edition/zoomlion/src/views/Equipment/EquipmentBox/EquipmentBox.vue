@@ -2,7 +2,7 @@
   <div class="content">
     <el-dialog :title="title" :visible.sync="dialogVisible" width="70%" :before-close="clearForm">
       <!-- 表单内容区 -->
-      <FormModule :baseForm="baseForm" :positionForm="positionForm"/>
+      <FormModule ref="dialog" :baseForm="baseForm" :positionForm="positionForm"/>
       <!-- 弹框底部区域 -->
       <span slot="footer" class="dialog-footer">
         <el-button @click="clearForm">取 消</el-button>
@@ -40,15 +40,15 @@ import FormModule from './FormModule.vue';
           },
           // 表单位置数据信息
           positionForm: {
-            X: '',
-            Y: '',
-            Z: '',
-            X2: '',
-            Y2: '',
-            Z2: '',
-            X3: '',
-            Y3: '',
-            Z3: '',
+            X: '0',
+            Y: '0',
+            Z: '0',
+            X2: '0',
+            Y2: '0',
+            Z2: '0',
+            X3: '0',
+            Y3: '0',
+            Z3: '0',
           }
         };
       },
@@ -56,7 +56,8 @@ import FormModule from './FormModule.vue';
         submitForm() {
           // 处理位置坐标的数据格式
           this.baseForm.address = 'x:'+this.positionForm.X +';y:'+ this.positionForm.Y +';z:'+ this.positionForm.Z
-          console.log("获取输入的信息", this.baseForm,);
+          // console.log("获取输入的信息", this.baseForm,);
+          // console.log('-----展示----',this.$refs.dialog)
           // 自定义事件,通知父组件Area进行添加表单
           this.$emit('addList',this.baseForm)
           // 清空表单数据
@@ -67,22 +68,27 @@ import FormModule from './FormModule.vue';
          */
         clearForm() {
           this.dialogVisible = false; //1.关闭弹框
-          // 清空表单  1 使用element里面的重置表单  2 自己手动初始化goodsForm
-          // this.$refs.ruleForm.resetFields();
-          this.goodsForm = {
-            title: "", //商品名称
-            price: "",
-            num: "",
-            sellPoint: "",
-            image: "",
-            descs: "",
-            cid: "", //类目的id
-            category: "", //商品类目
-            date1: "", //商品时间
-            date2: "", //商品时间
+          // 清空表单  自己手动初始化goodsForm;
+          this.baseForm = {
+            name: '',   //设备名称
+            type: '',   //设备类型
+            state: '',  //设备状态
+            address: '',//当前位置
           };
-          //单独-清空编辑器内容--editor.txt.clear()
-          // this.$refs.myEditor.editor.txt.clear();
+          // 表单位置数据信息
+          this.positionForm = {
+            X: '0',
+            Y: '0',
+            Z: '0',
+            X2: '0',
+            Y2: '0',
+            Z2: '0',
+            X3: '0',
+            Y3: '0',
+            Z3: '0',
+          };
+          // 将 show 进行重置
+          this.$refs.dialog.show = '';
         },
       },
     };

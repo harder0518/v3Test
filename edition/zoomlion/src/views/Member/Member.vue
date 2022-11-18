@@ -8,54 +8,55 @@
       <div class="middle">
         <span>构件类型：</span>
         <el-select v-model="Search.select" slot="prepend" placeholder="请选择">
-          <el-option label="墙板" value="1"></el-option>
-          <el-option label="楼板" value="2"></el-option>
-          <el-option label="窗户" value="3"></el-option>
-          <el-option label="基槽" value="4"></el-option>
-          <el-option label="3D打印构件" value="5"></el-option>
+          <el-option label="墙板" value="墙板"></el-option>
+          <el-option label="楼板" value="楼板"></el-option>
+          <el-option label="窗户" value="窗户"></el-option>
+          <el-option label="基槽" value="基槽"></el-option>
+          <el-option label="3D打印构件" value="3D打印构件"></el-option>
         </el-select>
       </div>
       <div class="left">
         <span>构件状态：</span>
         <el-select v-model="Search.select1" slot="prepend" placeholder="请选择">
-          <el-option label="已安装" value="1"></el-option>
-          <el-option label="未安装" value="2"></el-option>
+          <el-option label="已安装" value="已安装"></el-option>
+          <el-option label="未安装" value="未安装"></el-option>
         </el-select>
-        <el-button type="primary" slot="append" icon="el-icon-search">搜索</el-button>
+        <el-button type="primary" slot="append" icon="el-icon-search" @click="searchList(Search.input,Search.select,Search.select1)">搜索</el-button>
+        <el-button type="info" slot="append" icon="el-icon-delete" @click="clearSearch">清空搜索</el-button>
       </div>
     </div>
     <div class="toolbar">
-      <el-button type="primary" icon="el-icon-edit" disabled>编辑</el-button>
+      <el-button type="primary" icon="el-icon-edit" @click="Edition">编辑</el-button>
     </div>
     <div class="list">
       <template>
         <el-table :data="tableData" border height="100%" style="width: 100%">
           <el-table-column type="selection" width="55">
           </el-table-column>
-          <el-table-column prop="date" label="构件名称" width="180" :filters="filters" :filter-method="filterHandler" sortable
+          <el-table-column prop="name" label="构件名称" width="180" :filters="filters" :filter-method="filterHandler" sortable
             show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="name" label="构件类型" sortable show-overflow-tooltip>
+          <el-table-column prop="type" label="构件类型" sortable show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="name" label="初始位置" show-overflow-tooltip>
+          <el-table-column prop="strAddress" label="初始位置" show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="address" label="目标装载位置" show-overflow-tooltip>
+          <el-table-column prop="endAddress" label="目标装载位置" show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="address" label="单元" show-overflow-tooltip>
+          <el-table-column prop="unit" label="单元" show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="address" label="楼层" show-overflow-tooltip>
+          <el-table-column prop="floor" label="楼层" show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="address" label="材料" show-overflow-tooltip>
+          <el-table-column prop="stuff" label="材料" show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="address" label="重量" show-overflow-tooltip>
+          <el-table-column prop="weight" label="重量" show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="address" label="供应区域" show-overflow-tooltip>
+          <el-table-column prop="feedArea" label="供应区域" show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="address" label="需求区域" show-overflow-tooltip>
+          <el-table-column prop="needArea" label="需求区域" show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="address" label="构件状态" show-overflow-tooltip>
+          <el-table-column prop="state" label="构件状态" show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="address" label="操作" show-overflow-tooltip>
+          <el-table-column label="操作" show-overflow-tooltip>
             <template slot-scope="scope">
               <el-button size="mini" type="primary" @click="handleEdit(scope.$index, scope.row)" style="margin-right:20px"
                 icon="el-icon-edit">编辑</el-button>
@@ -67,13 +68,15 @@
       </template>
       <ViewPage />
     </div>
+    <!-- <MemberBox ref="dialog" :title="title" /> -->
   </div>
 </template>
 
 <script>
 import ViewPage from '@/components/ViewPage/ViewPage.vue';
+// import MemberBox from '@/views/Member/Member.vue';
 export default {
-  components: { ViewPage },
+  components: { ViewPage , },
   data() {
     return {
       Search:{
@@ -82,26 +85,54 @@ export default {
         select1:'',  
       },
       tableData: [{
-          date: '2016-05-03',
-          name: '王小虎',
-          address: '上海市普陀区金沙江路 1518 弄'
-        }, {
-          date: '2016-05-02',
-          name: '王小虎',
-          address: '上海市普陀区金沙江路 1518 弄'
-        }, {
-          date: '2016-05-04',
-          name: '王小虎',
-          address: '上海市普陀区金沙江路 1518 弄'
-        }, {
-          date: '2016-05-01',
-          name: '王小虎',
-          address: '上海市普陀区金沙江路 1518 弄'
-        }, {
-          date: '2016-05-08',
-          name: '王小虎',
-          address: '上海市普陀区金沙江路 1518 弄'
-        }
+          name:'213',
+          type:'墙板',
+          strAddress:'',
+          endAddress:'',
+          unit:'0',
+          floor:'9',
+          stuff:'',
+          weight:'87',
+          feedArea:'',
+          needArea:'',
+          state:'',
+        },{
+          name:'1211',
+          type:'楼板',
+          strAddress:'',
+          endAddress:'',
+          unit:'0',
+          floor:'9',
+          stuff:'',
+          weight:'87',
+          feedArea:'',
+          needArea:'',
+          state:'',
+        },{
+          name:'11111',
+          type:'墙板',
+          strAddress:'',
+          endAddress:'',
+          unit:'0',
+          floor:'9',
+          stuff:'',
+          weight:'87',
+          feedArea:'',
+          needArea:'',
+          state:'',
+        },{
+          name:'你好',
+          type:'窗户',
+          strAddress:'',
+          endAddress:'',
+          unit:'0',
+          floor:'9',
+          stuff:'',
+          weight:'87',
+          feedArea:'',
+          needArea:'',
+          state:'',
+        },
       ],
       filters:[
           {
@@ -116,8 +147,57 @@ export default {
           }, {
             text: '2016-05-04', 
             value: '2016-05-04'}
-        ]
-
+      ],
+      list: [{
+        name: '213',
+        type: '墙板',
+        strAddress: '',
+        endAddress: '',
+        unit: '0',
+        floor: '9',
+        stuff: '',
+        weight: '87',
+        feedArea: '',
+        needArea: '',
+        state: '',
+      }, {
+        name: '1211',
+        type: '楼板',
+        strAddress: '',
+        endAddress: '',
+        unit: '0',
+        floor: '9',
+        stuff: '',
+        weight: '87',
+        feedArea: '',
+        needArea: '',
+        state: '',
+      }, {
+        name: '11111',
+        type: '墙板',
+        strAddress: '',
+        endAddress: '',
+        unit: '0',
+        floor: '9',
+        stuff: '',
+        weight: '87',
+        feedArea: '',
+        needArea: '',
+        state: '',
+      }, {
+        name: '你好',
+        type: '窗户',
+        strAddress: '',
+        endAddress: '',
+        unit: '0',
+        floor: '9',
+        stuff: '',
+        weight: '87',
+        feedArea: '',
+        needArea: '',
+        state: '',
+      },
+      ],
     }
   },
   methods:{
@@ -130,7 +210,58 @@ export default {
       },
       handleDelete(index, row) {
         console.log(index, row);
-      }
+      },
+    // 编辑按钮 -- (选项框编辑)
+    Edition() {
+      console.log('这是编辑按钮')
+      this.$refs.dialog.dialogVisible = true;
+      // if (this.evenData.length == 1) {
+      //   this.isEdit = true
+      //   // 打开弹窗
+      //   this.$refs.dialog.dialogVisible = true;
+      //   // 弹窗名称
+      //   this.title = '编辑窗口'
+      //   // 将表单的判断选项 show 重置
+      //   this.$refs.dialog.$refs.dialog.show = this.evenData[0].type
+      //   /**
+      //    * 将位置坐标的数据处理返回给表单
+      //    */
+      //   let obj = {}
+      //   this.evenData[0].address.split(';').forEach(item => {
+      //     let arr1 = item.split(':')
+      //     obj[arr1[0]] = arr1[1]
+      //     // console.log(obj)
+      //   });
+      //   this.$refs.dialog.positionForm.X = obj.x
+      //   this.$refs.dialog.positionForm.Y = obj.y
+      //   this.$refs.dialog.positionForm.Z = obj.z
+      //   this.$refs.dialog.baseForm = this.evenData[0];
+      //   // console.log('------表单',this.tableData)
+      // } else {
+      //   alert('无选项')
+      // }
+    },
+    searchList(name , type , state){
+      console.log(name , type , state)
+      this.tableData = this.list
+      let newList = this.tableData.filter(function(value){
+        if(value.name.includes(name)){
+          if(value.type.includes(type)){
+            if(value.state.includes(state)){
+              return value
+            }
+          }
+        }
+      })
+      this.tableData = newList
+      console.log(this.tableData)
+    },  
+    clearSearch(){
+      this.Search.input = ''
+      this.Search.select = ''
+      this.Search.select1 = ''
+      this.tableData  = this.list
+    }
   }
 }
 </script>

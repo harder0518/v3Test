@@ -817,11 +817,12 @@ export default {
             },
         }
     },
-    methods:{
-        filter(row){
-        //   console.log(row)
-          this.show = row
-          console.log(this.show)
+    methods: {
+        // 将类型保存下来  用作不同表单页面的判断
+        filter(row) {
+            //   console.log(row)
+            this.show = row
+            console.log(this.show)
         },
     }
 }

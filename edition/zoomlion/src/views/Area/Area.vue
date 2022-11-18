@@ -8,10 +8,11 @@
       <div class="left">
         <span>区域状态：</span>
         <el-select v-model="Search.select" slot="prepend" placeholder="请选择">
-          <el-option label="空闲" value="1"></el-option>
-          <el-option label="忙碌" value="2"></el-option>
+          <el-option label="空闲" value="空闲"></el-option>
+          <el-option label="忙碌" value="忙碌"></el-option>
         </el-select>
-        <el-button type="primary" slot="append" icon="el-icon-search">搜索</el-button>
+        <el-button type="primary" slot="append" icon="el-icon-search" @click="searchList(Search.input,Search.select)">搜索</el-button>
+        <el-button type="info" slot="append" icon="el-icon-delete" @click="clearSearch(Search.input,Search.select)">清空搜索</el-button>
       </div>
     </div>
     <div class="toolbar">
@@ -76,12 +77,13 @@ export default {
   components: { ViewPage, AreaBox },
   data() {
     return {
-      title:'',
+      title:'', //弹窗名称初始化
       isEdit:false,  //判断是否为编辑状态
       Search:{
         input:'',
         select:'',  
       },
+      // 表单数据
       tableData: [{
           name: 'area1',
           type:'供应区',
@@ -120,6 +122,7 @@ export default {
           address: 'x:333;y:44;z:111'
         },
       ],
+      // 过滤条件
       filters:[
           {
             text: '2016-05-01', 
@@ -134,105 +137,158 @@ export default {
             text: '2016-05-04', 
             value: '2016-05-04'}
       ],
-      deleteData:[],
+      // 选项框的数据初始化
+      eventData:[],
+      // 用于初始化列表
+      list:[{
+          name: 'area1',
+          type:'供应区',
+          state:'忙碌',
+          face:'',
+          address: 'x:222;y:222;z:222'
+        }, {
+          name: 'area2',
+          type:'供应区',
+          state:'忙碌',
+          face:'',
+          address: 'x:22;y:22;z:22'
+        },{
+          name: 'area3',
+          type:'需求区',
+          state:'忙碌',
+          face:'',
+          address: 'x:122;y:212;z:223'
+        },{
+          name: 'area4',
+          type:'需求区',
+          state:'空闲',
+          face:'',
+          address: 'x:2;y:32;z:22'
+        },{
+          name: 'area5',
+          type:'供应区',
+          state:'忙碌',
+          face:'',
+          address: 'x:62;y:322;z:444'
+        },{
+          name: 'area6',
+          type:'需求区',
+          state:'空闲',
+          face:'',
+          address: 'x:333;y:44;z:111'
+        },
+      ],
     }
   },
-  methods:{
+  methods: {
     filterHandler(value, row, column) {
-        const property = column['property'];
-        return row[property] === value;
-      },
-      // 表格内的编辑按钮事件
-      handleEdit(index, row) {
-        this.isEdit = true
-        // 打开弹窗
-        this.$refs.dialog.dialogVisible = true;
-        // 弹窗名称
-        this.title ='编辑窗口'
-        /**
-         * 将位置坐标的数据处理返回给表单
-         */
-        let obj ={}
-        row.address.split(';').forEach(item => {
-            let arr1 = item.split(':')
-            obj[arr1[0]] = arr1[1]
-            // console.log(obj)
-        });
-        this.$refs.dialog.address.X = obj.x
-        this.$refs.dialog.address.Y = obj.y
-        this.$refs.dialog.address.Z = obj.z
-        this.$refs.dialog.baseForm = row;
-        // console.log(index)
-      },
-      // 表格内的删除按钮事件
-      handleDelete(index, row) {
-        console.log(index, row);
-        this.tableData.splice(index, 1);
-      },
-      /**
-     * 新建窗口--出现弹框
-     */
-    openBox() {
-      // this.dialogVisible = true;
-      //修改子组件实例的数据
+      const property = column['property'];
+      return row[property] === value;
+    },
+    // 表格内的编辑按钮事件
+    handleEdit(index, row) {
+      this.isEdit = true
+      // 打开弹窗
       this.$refs.dialog.dialogVisible = true;
-      this.title ='新建窗口'
+      // 弹窗名称
+      this.title = '编辑窗口'
+      /**
+       * 将位置坐标的数据处理返回给表单
+       */
+      let obj = {}
+      row.address.split(';').forEach(item => {
+        let arr1 = item.split(':')
+        obj[arr1[0]] = arr1[1]
+      });
+      this.$refs.dialog.address.X = obj.x
+      this.$refs.dialog.address.Y = obj.y
+      this.$refs.dialog.address.Z = obj.z
+      this.$refs.dialog.baseForm = row;
+    },
+    // 表格内的删除按钮事件
+    handleDelete(index, row) {
+      this.tableData.splice(index, 1);
+    },
+    /**
+    * 新建窗口--出现弹框
+    */
+    openBox() {
+      //  打开弹窗
+      this.$refs.dialog.dialogVisible = true;
+      this.title = '新建窗口'
     },
     // 接收来自子组件AreaBox的列表
-    addList(val){
+    addList(val) {
       // 给表单进行添加
-      console.log(val)
-      if(!this.isEdit){
+      if (!this.isEdit) {
         this.tableData.unshift(val)
+        this.list = this.tableData
       }
       this.isEdit = false
     },
     // 表格的选项框事件
-    select(value){
-      console.log(value)
-      // 将选中内容放在一个容器内
+    select(value) {
+      // 将选中的内容放在一个容器内
       this.evenData = value
     },
     // 表格的全选框事件
-    selectAll(value){
-      // console.log(value)
-      // 将选中的内容放在一个容器
+    selectAll(value) {
+      // 将选中的内容放在一个容器内
       this.evenData = value
     },
     // 编辑按钮 -- (选项框编辑)
-    Edition(){
-      if(this.evenData.length == 1){
+    Edition() {
+      if (this.evenData.length == 1) {
         this.isEdit = true
         // 打开弹窗
         this.$refs.dialog.dialogVisible = true;
         // 弹窗名称
-        this.title ='编辑窗口'
-        console.log(this.evenData)
+        this.title = '编辑窗口'
+        // console.log(' -- evenData--',this.evenData)
         /**
          * 将位置坐标的数据处理返回给表单
          */
-         let obj ={}
-         this.evenData[0].address.split(';').forEach(item => {
-            let arr1 = item.split(':')
-            obj[arr1[0]] = arr1[1]
-            // console.log(obj)
+        let obj = {}
+        this.evenData[0].address.split(';').forEach(item => {
+          let arr1 = item.split(':')
+          obj[arr1[0]] = arr1[1]
         });
         this.$refs.dialog.address.X = obj.x
         this.$refs.dialog.address.Y = obj.y
         this.$refs.dialog.address.Z = obj.z
         this.$refs.dialog.baseForm = this.evenData[0];
-        console.log('------表单',this.tableData)
-      }else{
-        alert('无选项')
+        // console.log('------表单', this.tableData)
+      } else {
+        alert('无选项 或 选项过多')
       }
     },
     // 删除按钮 -- (单项,多项,全部)
-    Delete(){
-      for( var i=0 ; i<this.evenData.length ; i++ ){
+    Delete() {
+      for (var i = 0; i < this.evenData.length; i++) {
         console.log(this.evenData[i])
-        this.tableData.splice(this.evenData[i],1)
+        this.tableData.splice(this.evenData[i], 1)
       }
     },
+    // 搜索按钮
+    searchList(name, state) {
+      this.tableData = this.list
+      console.log(name, state)
+      console.log('-------', this.tableData)
+      let newList = this.tableData.filter(function (value) {
+        if (value.name.includes(name)) {
+          if (value.state.includes(state)) { return value }
+        }
+      })
+      // console.log(newList)
+      this.tableData = newList
+      console.log(this.tableData)
+    },
+    // 清空搜索的按钮
+    clearSearch() {
+      this.Search.input = ''
+      this.Search.select = ''
+      this.tableData = this.list
+    }
   }
 }
 </script>
@@ -255,6 +311,11 @@ export default {
       span{
         margin-left: 20px;
         margin-right: 30px;
+      }
+      .left{
+        ::v-deep .el-button{
+        margin-left: 10px;
+      }
       }
     }
     .left{

@@ -20,13 +20,13 @@
         </el-form>
         <el-form :model="positionForm" :rules="rules" label-width="100px" class="form_base">
             <el-form-item label="当前位置" prop="position">
-                <el-input v-model="positionForm.X1" type="number">
+                <el-input v-model="positionForm.X" type="number">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y1" type="number">
+                <el-input v-model="positionForm.Y" type="number">
                     <template slot="prepend">Y</template>
                 </el-input>
-                <el-input v-model="positionForm.Z1" type="number">
+                <el-input v-model="positionForm.Z" type="number">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
@@ -405,7 +405,7 @@
                 <el-input v-model="positionForm.Y" type="number">
                     <template slot="prepend">Y</template>
                 </el-input>
-                <el-input v-model="positionForm.Z1" type="number">
+                <el-input v-model="positionForm.Z" type="number">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
@@ -584,6 +584,7 @@
 </template>
 <script>
 export default {
+    // 接收父组件的传值
     props: {
         baseForm: {
             type: Object,
@@ -597,8 +598,8 @@ export default {
         },
         // 基础的位置信息
         positionForm: {
-            type:Object,
-            default:{
+            type: Object,
+            default: {
                 X: '',
                 Y: '',
                 Z: '',
@@ -608,7 +609,7 @@ export default {
                 X3: '',
                 Y3: '',
                 Z3: '',
-            }    
+            }
         },
     },
     data() {
@@ -875,6 +876,7 @@ export default {
                     value: '自动安装结束',
                 },
             ],
+            //  检验规则
             rules: {
                 //校验规则
                 name: [
@@ -887,6 +889,7 @@ export default {
         }
     },
     methods: {
+        // 将类型保存下来  用作不同表单页面的判断
         filter(row) {
             //   console.log(row)
             this.show = row

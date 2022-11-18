@@ -2,7 +2,7 @@
   <div class="content">
     <el-dialog :title="title" :visible.sync="dialogVisible" width="70%" :before-close="clearForm">
       <!-- 表单内容区 -->
-      <FormModule :baseForm="baseForm"/>
+      <FormModule ref="dialog" :baseForm="baseForm" />
       <!-- 弹框底部区域 -->
       <span slot="footer" class="dialog-footer">
         <el-button @click="clearForm">取 消</el-button>
@@ -21,41 +21,38 @@ export default {
       type: String,
       default: "新建窗口",
     },
-    // rowData: {
-    //   type: Object,
-    //   default: function () {
-    //     return {};
-    //   },
-    // },
+    rowData: {
+      type: Object,
+      default: function () {
+        return {};
+      },
+    },
   },
   data() {
     return {
       dialogVisible: false, //控制弹框
       // 表单基本数据
       baseForm: {
-                //表单容器-对象
-                name: '',   //任务名称
-                taskType: '',   //任务类型
-                executece: '',  //执行设备
-                state: '',      //任务状态
-                planStart: '',  //计划开始时间
-                planEnd: '',    //计划结束事件
-                actStart: '',   //实际开始时间
-                actEnd: '',     //实际结束时间
-                now: '',        //当前阶段
-                memberType:'',      //构件类型
-            },
+        //表单容器-对象
+        name: '',   //任务名称
+        taskType: '',   //任务类型
+        executece: '',  //执行设备
+        state: '',      //任务状态
+        planStart: '',  //计划开始时间
+        planEnd: '',    //计划结束事件
+        actStart: '',   //实际开始时间
+        actEnd: '',     //实际结束时间
+        now: '',        //当前阶段
+        memberType: '',      //构件类型
+      },
     };
   },
   methods: {
-    getForm(val){
-      this.baseForm = val
-    },
     submitForm() {
       console.log("获取输入的信息", this.baseForm,);
       // console.log("---时间---",this.baseForm.planStart.Data())
       // 自定义事件,通知父组件Area进行添加表单
-      this.$emit('addList',this.baseForm)
+      this.$emit('addList', this.baseForm)
       // 清空表单数据
       this.clearForm()
     },
@@ -78,6 +75,7 @@ export default {
         now: '',        //当前阶段
         memberType: '',      //构件类型
       };
+      this.$refs.dialog.show = '';
     },
   },
 };

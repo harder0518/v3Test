@@ -68,17 +68,18 @@
       </template>
       <ViewPage />
     </div>
-    <!-- <MemberBox ref="dialog" :title="title" /> -->
+    <MemberBox ref="dialog" :title="title" />
   </div>
 </template>
 
 <script>
 import ViewPage from '@/components/ViewPage/ViewPage.vue';
-// import MemberBox from '@/views/Member/Member.vue';
+import MemberBox from '@/views/Member/Member.vue';
 export default {
-  components: { ViewPage , },
+  components: { ViewPage , MemberBox},
   data() {
     return {
+      title:'',
       Search:{
         input:'',
         select:'',  
@@ -215,6 +216,7 @@ export default {
     Edition() {
       console.log('这是编辑按钮')
       this.$refs.dialog.dialogVisible = true;
+      this.title = '编辑窗口'
       // if (this.evenData.length == 1) {
       //   this.isEdit = true
       //   // 打开弹窗

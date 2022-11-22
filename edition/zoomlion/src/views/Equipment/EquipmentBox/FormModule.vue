@@ -1,8 +1,7 @@
 <template>
 <div class="content">
-    <!-- 内容区域 -->
-    <div v-show="this.show == ''">
-        <el-form :model="baseForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
+    <div>
+        <el-form :model="baseForm" :rules="rules" ref="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备名称" prop="name">
                 <el-input v-model="baseForm.name"></el-input>
             </el-form-item>
@@ -12,21 +11,26 @@
                     </el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item label="当前任务" prop="executece">
-                <el-input v-model="baseForm.executece">
-                    <el-button slot="append" icon="el-icon-search"></el-button>
+        </el-form>
+    </div>
+    <!-- 内容区域 -->
+    <div v-show="this.show == ''">
+        <el-form :model="baseForm" label-width="100px" class="demo-ruleForm" key="">
+            <el-form-item label="当前任务" prop="task" >
+                <el-input v-model="baseForm.task" @focus="openflag">
+                    <el-button slot="append" icon="el-icon-search" @click="openflag"></el-button>
                 </el-input>
             </el-form-item>
         </el-form>
-        <el-form :model="positionForm" :rules="rules" label-width="100px" class="form_base">
-            <el-form-item label="当前位置" prop="position">
-                <el-input v-model="positionForm.X" type="number">
+        <el-form :model="baseForm" label-width="100px" class="form_base">
+            <el-form-item label="当前位置" prop="address">
+                <el-input v-model="address.X" type="number" @input="Xinput">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y" type="number">
+                <el-input v-model="address.Y" type="number" @input="Yinput">
                     <template slot="prepend">Y</template>
                 </el-input>
-                <el-input v-model="positionForm.Z" type="number">
+                <el-input v-model="address.Z" type="number" @input="Zinput">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
@@ -34,16 +38,7 @@
     </div>
     <!-- 表单页面 -- 无人塔机 -->
     <div v-show="this.show == '无人塔机'">
-        <el-form :model="baseForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-            <el-form-item label="设备名称" prop="name">
-                <el-input v-model="baseForm.name"></el-input>
-            </el-form-item>
-            <el-form-item label="设备类型" prop="type">
-                <el-select v-model="baseForm.type" placeholder="请选择" @change="filter">
-                    <el-option v-for="item in type" :key="item.value" :label="item.label" :value="item.value">
-                    </el-option>
-                </el-select>
-            </el-form-item>
+        <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
                     <el-option v-for="item in CraneWorkStatus" :key="item.value" :label="item.label"
@@ -51,122 +46,122 @@
                     </el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item label="当前任务" prop="executece">
-                <el-input v-model="baseForm.executece">
-                    <el-button slot="append" icon="el-icon-search"></el-button>
+            <el-form-item label="当前任务" prop="task">
+                <el-input v-model="baseForm.task" @focus="openflag">
+                    <el-button slot="append" icon="el-icon-search" @click="openflag"></el-button>
                 </el-input>
             </el-form-item>
         </el-form>
-        <el-form :model="positionForm" :rules="rules" label-width="100px" class="form_base">
-            <el-form-item label="当前位置" prop="position">
-                <el-input v-model="positionForm.X" type="number">
+        <el-form :model="baseForm" label-width="100px" class="form_base">
+            <el-form-item label="当前位置" prop="address">
+                <el-input v-model="address.X" type="number" @input="Xinput">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y" type="number">
+                <el-input v-model="address.Y" type="number" @input="Yinput">
                     <template slot="prepend">Y</template>
                 </el-input>
-                <el-input v-model="positionForm.Z" type="number">
+                <el-input v-model="address.Z" type="number" @input="Zinput">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
-            <el-form-item label="吊钩位置" prop="position">
-                <el-input v-model="positionForm.X2" type="number">
+            <el-form-item label="吊钩位置" prop="hookAddress">
+                <el-input v-model="baseForm.X2" type="number" @input="X2input">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y2" type="number">
+                <el-input v-model="baseForm.Y2" type="number" @input="Y2input">
                     <template slot="prepend">Y</template>
                 </el-input>
-                <el-input v-model="positionForm.Z2" type="number">
+                <el-input v-model="baseForm.Z2" type="number" @input="Z2input">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
-            <el-form-item label="回位点" prop="position">
-                <el-input v-model="positionForm.X3" type="number">
+            <el-form-item label="回位点" prop="resetAddress">
+                <el-input v-model="baseForm.X3" type="number" @input="X3input">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y3" type="number">
+                <el-input v-model="baseForm.Y3" type="number" @input="Y3input">
                     <template slot="prepend">Y</template>
                 </el-input>
-                <el-input v-model="positionForm.Z3" type="number">
+                <el-input v-model="baseForm.Z3" type="number" @input="Z3input">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
         </el-form>
-        <el-form :rules="rules" label-width="86px" class="form_params">
+        <el-form :model="baseForm" label-width="86px" class="form_params">
             <el-form-item label="设备参数" prop="params">
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.turn" >
                     <template slot="prepend">回转角度</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.luff">
                     <template slot="prepend">变幅距离</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.winch">
                     <template slot="prepend">卷扬高度</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.towerType">
                     <template slot="prepend">塔基类型</template> <!-- 设置选择框-->
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.arm">
                     <template slot="prepend">臂长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.height">
                     <template slot="prepend">高度</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.vertical">
                     <template slot="prepend">水平垂直同步因子</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.leve">
                     <template slot="prepend">水平面径回转同步因子</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.turnSpeed">
                     <template slot="prepend">回转速率</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.promoteSpeed">
                     <template slot="prepend">提升速率</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.safe">
                     <template slot="prepend">安全距离</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.power">
                     <template slot="prepend">倍率</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.priority">
                     <template slot="prepend">通行优先级</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.down">
                     <template slot="prepend">停机时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.free">
                     <template slot="prepend">空闲时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.idlerWait">
                     <template slot="prepend">空载运输前等待时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.idler">
                     <template slot="prepend">空载运输时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.loadWait">
                     <template slot="prepend">装载前等待时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.load">
                     <template slot="prepend">装载时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.loadAfterWait">
                     <template slot="prepend">装载后运输前等待时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.loadAfter">
                     <template slot="prepend">装载后运输时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.installWait">
                     <template slot="prepend">安装前等待时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.uninstall">
                     <template slot="prepend">卸载时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.turnWait">
                     <template slot="prepend">回位前等待时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.turnTime">
                     <template slot="prepend">回位时长</template>
                 </el-input>
             </el-form-item>
@@ -174,16 +169,7 @@
     </div>
     <!-- 表单页面 -- 无人汽车起重机 -->
     <div v-show="this.show =='无人汽车起重机'">
-        <el-form :model="baseForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-            <el-form-item label="设备名称" prop="name">
-                <el-input v-model="baseForm.name"></el-input>
-            </el-form-item>
-            <el-form-item label="设备类型" prop="type">
-                <el-select v-model="baseForm.type" placeholder="请选择" @change="filter">
-                    <el-option v-for="item in type" :key="item.value" :label="item.label" :value="item.value">
-                    </el-option>
-                </el-select>
-            </el-form-item>
+        <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
                     <el-option v-for="item in CraneWorkStatus" :key="item.value" :label="item.label"
@@ -191,104 +177,104 @@
                     </el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item label="当前任务" prop="executece">
-                <el-input v-model="baseForm.executece">
-                    <el-button slot="append" icon="el-icon-search"></el-button>
+            <el-form-item label="当前任务" prop="task">
+                <el-input v-model="baseForm.task" @focus="openflag">
+                    <el-button slot="append" icon="el-icon-search" @click="openflag"></el-button>
                 </el-input>
             </el-form-item>
         </el-form>
-        <el-form :model="positionForm" :rules="rules" label-width="100px" class="form_base">
-            <el-form-item label="当前位置" prop="position">
-                <el-input v-model="positionForm.X" type="number">
+        <el-form :model="baseForm" label-width="100px" class="form_base">
+            <el-form-item label="当前位置" prop="address">
+                <el-input v-model="address.X" type="number" @input="Xinput">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y" type="number">
+                <el-input v-model="address.Y" type="number" @input="Yinput">
                     <template slot="prepend">Y</template>
                 </el-input>
-                <el-input v-model="positionForm.Z" type="number">
+                <el-input v-model="address.Z" type="number" @input="Zinput">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
-            <el-form-item label="吊钩位置" prop="position">
-                <el-input v-model="positionForm.X2" type="number">
+            <el-form-item label="吊钩位置" prop="hookAddress">
+                <el-input v-model="baseForm.X2" type="number" @input="X2input">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y2" type="number">
+                <el-input v-model="baseForm.Y2" type="number" @input="Z2input">
                     <template slot="prepend">Y</template>
                 </el-input>
-                <el-input v-model="positionForm.Z2" type="number">
+                <el-input v-model="baseForm.Z2" type="number" @input="Y2input">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
-            <el-form-item label="回位点" prop="position">
-                <el-input v-model="positionForm.X3" type="number">
+            <el-form-item label="回位点" prop="resetAddress">
+                <el-input v-model="baseForm.X3" type="number" @input="X3input">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y3" type="number">
+                <el-input v-model="baseForm.Y3" type="number" @input="Y3input">
                     <template slot="prepend">Y</template>
                 </el-input>
-                <el-input v-model="positionForm.Z3" type="number">
+                <el-input v-model="baseForm.Z3" type="number" @input="Z3input">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
         </el-form>
-        <el-form :rules="rules" label-width="86px" class="form_params">
+        <el-form :model="baseForm" label-width="86px" class="form_params">
             <el-form-item label="设备参数" prop="params">
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.turn">
                     <template slot="prepend">回转角度</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.luff">
                     <template slot="prepend">变幅距离</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.winch">
                     <template slot="prepend">卷扬高度</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.arm">
                     <template slot="prepend">臂长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.height">
                     <template slot="prepend">高度</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.Speed">
                     <template slot="prepend">移动速度</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.priority">
                     <template slot="prepend">通行优先权</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.down">
                     <template slot="prepend">停机时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.free">
                     <template slot="prepend">空闲时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.idlerWait">
                     <template slot="prepend">空载运输前等待时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.idler">
                     <template slot="prepend">空载运输时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.loadWait">
                     <template slot="prepend">装载前等待时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.load">
                     <template slot="prepend">装载时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.loadAfterWait">
                     <template slot="prepend">装载后运输前等待时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.loadAfter">
                     <template slot="prepend">装载后运输时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.installWait">
                     <template slot="prepend">安装前等待时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.uninstall">
                     <template slot="prepend">卸载时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.turnWait">
                     <template slot="prepend">回位前等待时长</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.turnTime">
                     <template slot="prepend">回位时长</template>
                 </el-input>
             </el-form-item>
@@ -296,16 +282,7 @@
     </div>
     <!-- 表单页面 -- 挂钩机器人 -->
     <div v-show="this.show == '挂钩机器人'">
-        <el-form :model="baseForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-            <el-form-item label="设备名称" prop="name">
-                <el-input v-model="baseForm.name"></el-input>
-            </el-form-item>
-            <el-form-item label="设备类型" prop="type">
-                <el-select v-model="baseForm.type" placeholder="请选择" @change="filter">
-                    <el-option v-for="item in type" :key="item.value" :label="item.label" :value="item.value">
-                    </el-option>
-                </el-select>
-            </el-form-item>
+        <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
                     <el-option v-for="item in HookRobotWorkStatus" :key="item.value" :label="item.label"
@@ -313,21 +290,21 @@
                     </el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item label="当前任务" prop="executece">
-                <el-input v-model="baseForm.executece">
-                    <el-button slot="append" icon="el-icon-search"></el-button>
+            <el-form-item label="当前任务" prop="task">
+                <el-input v-model="baseForm.task" @focus="openflag">
+                    <el-button slot="append" icon="el-icon-search" @click="openflag"></el-button>
                 </el-input>
             </el-form-item>
         </el-form>
-        <el-form :model="positionForm" :rules="rules" label-width="100px" class="form_base">
-            <el-form-item label="当前位置" prop="position">
-                <el-input v-model="positionForm.X" type="number">
+        <el-form :model="baseForm" label-width="100px" class="form_base">
+            <el-form-item label="当前位置" prop="address">
+                <el-input v-model="address.X" type="number" @input="Xinput">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y" type="number">
+                <el-input v-model="address.Y" type="number" @input="Yinput">
                     <template slot="prepend">Y</template>
-                </el-input>
-                <el-input v-model="positionForm.Z" type="number">
+                </el-input> 
+                <el-input v-model="address.Z" type="number" @input="Zinput">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
@@ -335,16 +312,7 @@
     </div>
     <!-- 表单页面 -- 卸钩机器人 -->
     <div v-show="this.show == '卸钩机器人'">
-        <el-form :model="baseForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-            <el-form-item label="设备名称" prop="name">
-                <el-input v-model="baseForm.name"></el-input>
-            </el-form-item>
-            <el-form-item label="设备类型" prop="type">
-                <el-select v-model="baseForm.type" placeholder="请选择" @change="filter">
-                    <el-option v-for="item in type" :key="item.value" :label="item.label" :value="item.value">
-                    </el-option>
-                </el-select>
-            </el-form-item>
+        <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
                     <el-option v-for="item in HookRobotWorkStatus" :key="item.value" :label="item.label"
@@ -352,21 +320,21 @@
                     </el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item label="当前任务" prop="executece">
-                <el-input v-model="baseForm.executece">
-                    <el-button slot="append" icon="el-icon-search"></el-button>
+            <el-form-item label="当前任务" prop="task">
+                <el-input v-model="baseForm.task" @focus="openflag">
+                    <el-button slot="append" icon="el-icon-search" @click="openflag"></el-button>
                 </el-input>
             </el-form-item>
         </el-form>
-        <el-form :model="positionForm" :rules="rules" label-width="100px" class="form_base">
-            <el-form-item label="当前位置" prop="position">
-                <el-input v-model="positionForm.X" type="number">
+        <el-form :model="baseForm" label-width="100px" class="form_base">
+            <el-form-item label="当前位置" prop="address">
+                <el-input v-model="address.X" type="number" @input="Xinput">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y" type="number">
+                <el-input v-model="address.Y" type="number" @input="Yinput">
                     <template slot="prepend">Y</template>
-                </el-input>
-                <el-input v-model="positionForm.Z" type="number">
+                </el-input> 
+                <el-input v-model="address.Z" type="number" @input="Zinput">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
@@ -374,16 +342,7 @@
     </div>
     <!-- 表单页面 -- 无人泵车 -->
     <div v-show="this.show == '无人泵车'">
-        <el-form :model="baseForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-            <el-form-item label="设备名称" prop="name">
-                <el-input v-model="baseForm.name"></el-input>
-            </el-form-item>
-            <el-form-item label="设备类型" prop="type">
-                <el-select v-model="baseForm.type" placeholder="请选择" @change="filter">
-                    <el-option v-for="item in type" :key="item.value" :label="item.label" :value="item.value">
-                    </el-option>
-                </el-select>
-            </el-form-item>
+        <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
                     <el-option v-for="item in PumpTruckWorkStatus" :key="item.value" :label="item.label"
@@ -391,57 +350,57 @@
                     </el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item label="当前任务" prop="executece">
-                <el-input v-model="baseForm.executece">
-                    <el-button slot="append" icon="el-icon-search"></el-button>
+            <el-form-item label="当前任务" prop="task">
+                <el-input v-model="baseForm.task" @focus="openflag">
+                    <el-button slot="append" icon="el-icon-search" @click="openflag"></el-button>
                 </el-input>
             </el-form-item>
         </el-form>
-        <el-form :model="positionForm" :rules="rules" label-width="100px" class="form_base">
-            <el-form-item label="当前位置" prop="position">
-                <el-input v-model="positionForm.X" type="number">
+        <el-form :model="baseForm" label-width="100px" class="form_base">
+            <el-form-item label="当前位置" prop="address">
+                <el-input v-model="address.X" type="number" @input="Xinput">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y" type="number">
+                <el-input v-model="address.Y" type="number" @input="Yinput">
                     <template slot="prepend">Y</template>
                 </el-input>
-                <el-input v-model="positionForm.Z" type="number">
+                <el-input v-model="address.Z" type="number" @input="Zinput">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
-            <el-form-item label="臂架末端位置" prop="position">
-                <el-input v-model="positionForm.X2" type="number">
+            <el-form-item label="臂架末端位置" prop="armAddress">
+                <el-input v-model="baseForm.X2" type="number" @input="X2input">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y2" type="number">
+                <el-input v-model="baseForm.Y2" type="number" @input="Y2input">
                     <template slot="prepend">Y</template>
                 </el-input>
-                <el-input v-model="positionForm.Z2" type="number">
+                <el-input v-model="baseForm.Z2" type="number" @input="Z2input">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
         </el-form>
-        <el-form :rules="rules" label-width="86px" class="form_params">
+        <el-form :model="baseForm" label-width="86px" class="form_params">
             <el-form-item label="设备参数" prop="params">
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.carFace">
                     <template slot="prepend">车身朝向</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.arm1">
                     <template slot="prepend">臂架角度1</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.arm2">
                     <template slot="prepend">臂架角度2</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.arm3">
                     <template slot="prepend">臂架角度3</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.arm4">
                     <template slot="prepend">臂架角度4</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.arm5">
                     <template slot="prepend">臂架角度5</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.arm6">
                     <template slot="prepend">臂架角度6</template>
                 </el-input>
             </el-form-item>
@@ -449,16 +408,7 @@
     </div>
     <!-- 表单页面 -- 无人挖机 -->
     <div v-show="this.show == '无人挖机'">
-        <el-form :model="baseForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-            <el-form-item label="设备名称" prop="name">
-                <el-input v-model="baseForm.name"></el-input>
-            </el-form-item>
-            <el-form-item label="设备类型" prop="type">
-                <el-select v-model="baseForm.type" placeholder="请选择" @change="filter">
-                    <el-option v-for="item in type" :key="item.value" :label="item.label" :value="item.value">
-                    </el-option>
-                </el-select>
-            </el-form-item>
+        <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
                     <el-option v-for="item in ExcavatorWorkStatus" :key="item.value" :label="item.label"
@@ -466,37 +416,37 @@
                     </el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item label="当前任务" prop="executece">
-                <el-input v-model="baseForm.executece">
-                    <el-button slot="append" icon="el-icon-search"></el-button>
+            <el-form-item label="当前任务" prop="task">
+                <el-input v-model="baseForm.task" @focus="openflag">
+                    <el-button slot="append" icon="el-icon-search" @click="openflag"></el-button>
                 </el-input>
             </el-form-item>
         </el-form>
-        <el-form :model="positionForm" :rules="rules" label-width="100px" class="form_base">
-            <el-form-item label="当前位置" prop="position">
-                <el-input v-model="positionForm.X" type="number">
+        <el-form :model="baseForm" label-width="100px" class="form_base">
+            <el-form-item label="当前位置" prop="address">
+                <el-input v-model="address.X" type="number" @input="Xinput">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y" type="number">
+                <el-input v-model="address.Y" type="number" @input="Yinput">
                     <template slot="prepend">Y</template>
                 </el-input>
-                <el-input v-model="positionForm.Z" type="number">
+                <el-input v-model="address.Z" type="number" @input="Zinput">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
         </el-form>
-        <el-form :rules="rules" label-width="86px" class="form_params">
+        <el-form :model="baseForm" label-width="86px" class="form_params">
             <el-form-item label="设备参数" prop="params">
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.turn">
                     <template slot="prepend">回转角度</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.armAngle">
                     <template slot="prepend">动臂角度</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.rodAngle">
                     <template slot="prepend">抖杆角度</template>
                 </el-input>
-                <el-input type="number">
+                <el-input type="number" v-model="baseForm.scraperAngle">
                     <template slot="prepend">铲斗角度</template>
                 </el-input>
             </el-form-item>
@@ -504,16 +454,7 @@
     </div>
     <!-- 表单页面 -- 无人搅拌车 -->
     <div v-show="this.show =='无人搅拌车'">
-        <el-form :model="baseForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-            <el-form-item label="设备名称" prop="name">
-                <el-input v-model="baseForm.name"></el-input>
-            </el-form-item>
-            <el-form-item label="设备类型" prop="type">
-                <el-select v-model="baseForm.type" placeholder="请选择" @change="filter">
-                    <el-option v-for="item in type" :key="item.value" :label="item.label" :value="item.value">
-                    </el-option>
-                </el-select>
-            </el-form-item>
+        <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
                     <el-option v-for="item in MixerTruckWorkStatus" :key="item.value" :label="item.label"
@@ -521,21 +462,21 @@
                     </el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item label="当前任务" prop="executece">
-                <el-input v-model="baseForm.executece">
-                    <el-button slot="append" icon="el-icon-search"></el-button>
+            <el-form-item label="当前任务" prop="task">
+                <el-input v-model="baseForm.task" @focus="openflag">
+                    <el-button slot="append" icon="el-icon-search" @click="openflag"></el-button>
                 </el-input>
             </el-form-item>
         </el-form>
-        <el-form :model="positionForm" :rules="rules" label-width="100px" class="form_base">
-            <el-form-item label="当前位置" prop="position">
-                <el-input v-model="positionForm.X" type="number">
+        <el-form :model="baseForm" label-width="100px" class="form_base">
+            <el-form-item label="当前位置" prop="address">
+                <el-input v-model="address.X" type="number" @input="Xinput">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y" type="number">
+                <el-input v-model="address.Y" type="number" @input="Yinput">
                     <template slot="prepend">Y</template>
                 </el-input>
-                <el-input v-model="positionForm.Z" type="number">
+                <el-input v-model="address.Z" type="number" @input="Zinput">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
@@ -543,16 +484,7 @@
     </div>
     <!-- 表单页面 -- 高机玻璃安装 -->
     <div v-show="this.show == '玻璃安装高机'">
-        <el-form :model="baseForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-            <el-form-item label="设备名称" prop="name">
-                <el-input v-model="baseForm.name"></el-input>
-            </el-form-item>
-            <el-form-item label="设备类型" prop="type">
-                <el-select v-model="baseForm.type" placeholder="请选择" @change="filter">
-                    <el-option v-for="item in type" :key="item.value" :label="item.label" :value="item.value">
-                    </el-option>
-                </el-select>
-            </el-form-item>s
+        <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
                     <el-option v-for="item in AerialWorkStatus" :key="item.value" :label="item.label"
@@ -560,26 +492,66 @@
                     </el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item label="当前任务" prop="executece">
-                <el-input v-model="baseForm.executece">
-                    <el-button slot="append" icon="el-icon-search"></el-button>
+            <el-form-item label="当前任务" prop="task">
+                <el-input v-model="baseForm.task" @focus="openflag">
+                    <el-button slot="append" icon="el-icon-search" @click="openflag"></el-button>
                 </el-input>
             </el-form-item>
         </el-form>
-        <el-form :model="positionForm" :rules="rules" label-width="100px" class="form_base">
-            <el-form-item label="当前位置" prop="position">
-                <el-input v-model="positionForm.X" type="number">
+        <el-form :model="baseForm" label-width="100px" class="form_base">
+            <el-form-item label="当前位置" prop="address">
+                <el-input v-model="address.X" type="number" @input="Xinput">
                     <template slot="prepend">X</template>
                 </el-input>
-                <el-input v-model="positionForm.Y" type="number">
+                <el-input v-model="address.Y" type="number" @input="Yinput">
                     <template slot="prepend">Y</template>
                 </el-input>
-                <el-input v-model="positionForm.Z" type="number">
+                <el-input v-model="address.Z" type="number" @input="Zinput">
                     <template slot="prepend">Z</template>
                 </el-input>
             </el-form-item>
         </el-form>
     </div>
+    <el-dialog
+      width="70%"
+      title="选择"
+      :visible.sync="flag"
+      append-to-body>
+      <el-table
+      :data="flagData"
+      style="width: 100%"
+      @select="select" 
+      @select-all="selectAll"
+      ref="flagData"
+      @row-click="checkBox"
+      >
+      <el-table-column type="selection" width="55">
+          </el-table-column>
+      <el-table-column
+        prop="name"
+        label="任务名称"
+        width="180">
+      </el-table-column>
+      <el-table-column
+        prop="type"
+        label="任务类型"
+        width="180">
+      </el-table-column>
+      <el-table-column
+        prop="planStr"
+        label="计划开始时间">
+      </el-table-column>
+      <el-table-column
+        prop="planEnd"
+        label="计划结束时间">
+      </el-table-column>
+    </el-table>
+    <span slot="footer" class="dialog-footer">
+        <el-button type="info" @click="back" icon="el-icon-circle-close">关闭</el-button>
+        <el-button type="danger" @click="clearName" icon="el-icon-circle-close">清除</el-button>
+        <el-button type="primary" @click="getName" icon="el-icon-search">选择</el-button>
+    </span>
+    </el-dialog>
 </div>
 </template>
 <script>
@@ -588,32 +560,30 @@ export default {
     props: {
         baseForm: {
             type: Object,
-            default: {
-                //表单容器-对象
-                name: '',
-                type: '',
-                state: '',
-                address: '',
-            },
         },
-        // 基础的位置信息
-        positionForm: {
-            type: Object,
-            default: {
-                X: '',
-                Y: '',
-                Z: '',
-                X2: '',
-                Y2: '',
-                Z2: '',
-                X3: '',
-                Y3: '',
-                Z3: '',
-            }
+        address:{
+            type:Object
         },
     },
     data() {
         return {
+            // 表单数据
+            flagData: [{
+                name: '111',
+                type:'塔机吊装',
+                planStr:'',
+                planEnd: ''
+                }, {
+                name: '222',
+                type:'塔机吊装',
+                planStr:'',
+                planEnd: ''
+                },
+            ],
+            // 用于存储当前任务的名称
+            taskName:'',
+            // 控制二级表单的展示与隐藏
+            flag:false,
             // 根据不同类型控制表单的页面显示
             show: '',
             // 设备类型
@@ -876,16 +846,11 @@ export default {
                     value: '自动安装结束',
                 },
             ],
-            //  检验规则
+            // 校验规则
             rules: {
-                //校验规则
-                name: [
-                    { required: true, message: "请输入区域名称", trigger: "blur" },
-                    { min: 0, max: 20, message: "长度在 2 到 8 个字符", trigger: "blur" },
-                ],
-                type: [{ required: true, message: "请选择区域类型", trigger: 'blur' }],
-                state: [{ required: true, message: "请选择状态类型", trigger: 'blur' }],
-            },
+                name: [{ required: true, message: '请输入设备名称', trigger: 'blur' },],
+                type: [{ required: true, message: '请选择设备类型', trigger: 'blur' }],
+            }
         }
     },
     methods: {
@@ -895,6 +860,88 @@ export default {
             this.show = row
             console.log(this.show)
         },
+        // 控制表单坐标不能以零开头
+        Xinput(val) { this.address.X = val.replace(/\D/g, '').replace(/^0{1,}/g, ''); },
+        Yinput(val) { this.address.Y = val.replace(/\D/g, '').replace(/^0{1,}/g, ''); },
+        Zinput(val) { this.address.Z = val.replace(/\D/g, '').replace(/^0{1,}/g, ''); },
+        X2input(val) { this.baseForm.X2 = val.replace(/\D/g, '').replace(/^0{1,}/g, ''); },
+        Y2input(val) { this.baseForm.Y2 = val.replace(/\D/g, '').replace(/^0{1,}/g, ''); },
+        Z2input(val) { this.baseForm.Z2 = val.replace(/\D/g, '').replace(/^0{1,}/g, ''); },
+        X3input(val) { this.baseForm.X3 = val.replace(/\D/g, '').replace(/^0{1,}/g, ''); },
+        Y3input(val) { this.baseForm.Y3 = val.replace(/\D/g, '').replace(/^0{1,}/g, ''); },
+        Z3input(val) { this.baseForm.Z3 = val.replace(/\D/g, '').replace(/^0{1,}/g, ''); },
+        // 内弹框事件
+        openflag(){
+            // console.log('----this',this)
+            // 关闭外弹窗
+            this.$parent.$parent.dialogVisible = false
+            // 打开内弹窗
+            this.flag = true
+        },
+        // 实现单选事件
+        checkBox(val){
+            // console.log('------box',val)
+            // 存储选中行的信息
+            this.taskName = val
+            // 判断是否多选
+            if (val) {
+                // 清空选项
+                this.$refs.flagData.clearSelection();
+                // 选中某项
+                this.$refs.flagData.toggleRowSelection(val);
+                return;
+            }
+        },  
+        // 选项框事件
+        select(val) {
+            // console.log(val)
+            // 存储选中行的信息
+            this.taskName = val
+            // 判断是否多选
+            if (val.length > 1) {
+                // 清空选项
+                this.$refs.flagData.clearSelection();
+                // 选中某项
+                this.$refs.flagData.toggleRowSelection(val.pop());
+                return;
+            }
+        },
+        // 全选框事件
+        selectAll(){
+            alert("不可全选")
+            // 清空选项
+            this.$refs.flagData.clearSelection();
+        },  
+        // 关闭事件
+        back(){
+            // 打开外弹窗
+            this.$parent.$parent.dialogVisible = true
+            // 关闭内弹窗
+            this.flag = false
+        },
+        // 清除事件
+        clearName(){
+            // 清空选项
+            this.$refs.flagData.clearSelection();
+            // 将当前任务名称设为空
+            this.baseForm.task = ''
+            // 打开外弹窗
+            this.$parent.$parent.dialogVisible = true
+            // 关闭内弹窗
+            this.flag = false
+        },
+        // 选择事件
+        getName(){
+            // 判断是选项框事件还是点击行事件
+            if(this.taskName.length){
+                // 将选中的行的名称赋值给当前任务
+                this.baseForm.task = this.taskName[0].name
+            } else{  this.baseForm.task = this.taskName.name  }
+            // 打开外弹窗
+            this.$parent.$parent.dialogVisible = true
+            // 关闭内弹窗
+            this.flag = false
+        }
     }
 }
 </script>
@@ -937,5 +984,12 @@ export default {
    }
      .el-date-editor.el-input, .el-date-editor.el-input__inner{
       width: 100%;
+     }
+     ::v-deep .el-form-item__label{
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        text-align: left;
+        padding: 0 0 0 5px;
      }
   </style>

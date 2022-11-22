@@ -19,33 +19,33 @@
       <el-button type="success" icon="el-icon-plus" @click="openBox">新建</el-button>
       <el-button type="primary" icon="el-icon-edit" @click="Edition">编辑</el-button>
       <el-button type="danger" icon="el-icon-close" @click="Delete">删除</el-button>
-      <el-button type="primary" icon="el-icon-tickets">任务排序</el-button>
+      <el-button type="primary" icon="el-icon-tickets" @click="openTask">任务排序</el-button>
     </div>
     <div class="list">
       <template>
         <el-table :data="tableData" border height="100%" style="max-width: 100%" @select="select" @select-all="selectAll">
-          <el-table-column type="selection" width="55">
+          <el-table-column type="selection" width="35">
           </el-table-column>
-          <el-table-column prop="name" label="任务名称" width="150" :filters="filters" :filter-method="filterHandler"
-            sortable show-overflow-tooltip fixed style="background: #001030">
+          <el-table-column prop="name" label="任务名称" width="180" :filters="filters" :filter-method="filterHandler"
+            sortable show-overflow-tooltip fixed="left">
           </el-table-column>
-          <el-table-column prop="taskType" label="任务类型" sortable show-overflow-tooltip>
+          <el-table-column prop="taskType" label="任务类型" width="180" sortable show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="executece" label="执行设备" sortable show-overflow-tooltip>
+          <el-table-column prop="executece" label="执行设备" width="160" sortable show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="planStart" label="计划开始时间" sortable show-overflow-tooltip>
+          <el-table-column prop="planStart" label="计划开始时间" width="180" sortable show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="planEnd" label="计划结束时间" sortable show-overflow-tooltip>
+          <el-table-column prop="planEnd" label="计划结束时间" width="180" sortable show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="actStart" label="实际开始时间" sortable show-overflow-tooltip>
+          <el-table-column prop="actStart" label="实际开始时间" width="180" sortable show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="actEnd" label="实际结束时间" sortable show-overflow-tooltip>
+          <el-table-column prop="actEnd" label="实际结束时间" width="180" sortable show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="state" label="状态" sortable show-overflow-tooltip>
+          <el-table-column prop="state" label="状态" width="180" sortable show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="now" label="当前阶段" show-overflow-tooltip>
+          <el-table-column prop="now" label="当前阶段" width="180" show-overflow-tooltip>
           </el-table-column>
-          <el-table-column label="操作" show-overflow-tooltip>
+          <el-table-column label="操作" show-overflow-tooltip width="200" fixed="right">
             <template slot-scope="scope">
               <el-button size="mini" type="primary" @click="handleEdit(scope.$index, scope.row)"
                 style="margin-right:20px" icon="el-icon-edit">编辑</el-button>
@@ -58,7 +58,7 @@
       </template>
       <ViewPage />
     </div>
-    <TaskBox ref="dialog" :title="title" :rowData='rowData' @addList="addList" />
+    <TaskBox ref="dialog" :title="title" @addList="addList" />
   </div>
 </template>
 
@@ -70,12 +70,11 @@ export default {
   data() {
     return {
       title: '新建窗口',
+      evenData:[], //存储选项的数据
       Search: {
         input: '',
         select: '',
       },
-      title: '',
-      rowData: {},
       tableData: [{
         name: '123',   //任务名称
         taskType: '塔机吊装',   //任务类型
@@ -249,14 +248,12 @@ export default {
       this.$refs.dialog.dialogVisible = true;
       // 弹窗名称
       this.title = '编辑窗口'
-      // 将原有的type重新赋值给show 在进行表单页面的判断
-                  /**
-                   * 初始化表单时 -- ref失效
-                   */
-      this.$refs.dialog.$refs.dialog.show = row.taskType
-      // console.log('----show----',this.$refs.dialog.$refs.dialog)
+      //  异步
+      setTimeout(() => {
+        // 将原有的type重新赋值给show 在进行表单页面的判断
+        this.$refs.dialog.$refs.dialog.show = row.taskType
+      }, 100);
       this.$refs.dialog.baseForm = row;
-      // console.log(index)
     },
     // 表单内的删除按钮事件
     handleDelete(index, row) {
@@ -278,13 +275,14 @@ export default {
         // 在列表前添加一项
         this.tableData.unshift(val)
         this.list = this.tableData
-        // console.log('增加后',this.$refs.dialog.$refs.dialog.show)
       }
+      this.isEdit = false
     },
     // 表格的选项框事件
     select(value) {
       // 将选中内容放在一个容器内
       this.evenData = value
+      console.log("----select", value)
     },
     // 表格的全选框事件
     selectAll(value) {
@@ -299,8 +297,12 @@ export default {
         this.$refs.dialog.dialogVisible = true;
         // 弹窗名称
         this.title = '编辑窗口'
-        // 将表单的判断选项 show 重置
-        this.$refs.dialog.$refs.dialog.show = this.evenData[0].taskType
+        // 防止连跨两级访问this.$refs
+        setTimeout(() => {
+          // 将表单的判断选项 show 重置
+          // console.log('----show',this.$refs.dialog.$refs.dialog.show)
+          this.$refs.dialog.$refs.dialog.show = this.evenData[0].taskType
+        }, 100);
         this.$refs.dialog.baseForm = this.evenData[0];
         // console.log('------表单',this.tableData)
       } else {
@@ -333,6 +335,10 @@ export default {
       this.Search.input = ''
       this.Search.select = ''
       this.tableData = this.list
+    },
+    openTask(){
+      this.$refs.dialog.taskSort = true;
+      this.title = '任务排序'
     }
   }
 }
@@ -419,9 +425,15 @@ export default {
 .el-table--border::after, .el-table--group::after, .el-table::before{
     background-color: transparent;
   }
-  ::v-deep .el-table--enable-row-hover .el-table__body tr:hover > td {
-    // background-color: #00A2FF !important;
-    background-color: transparent !important;
-    color: #00A2FF !important;
+  ::v-deep .el-table__fixed{
+  background-color: #001030;
+}
+::v-deep .el-table__fixed-right{
+  background-color: #001030;
+}
+
+::v-deep .el-table__body .el-table__row.hover-row td {
+  background-color: transparent !important;
+  color: #00A2FF !important;
 }
 </style>  

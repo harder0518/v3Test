@@ -47,7 +47,7 @@
       </template>
       <ViewPage />
     </div>
-    <EquipmentBox ref="dialog" :title="title" :rowData='rowData' @addList="addList" />
+    <EquipmentBox ref="dialog" :title="title" @addList="addList" />
   </div>
 </template>
 
@@ -61,39 +61,40 @@ export default {
       title:'新建窗口',
       // 判断是否为编辑按钮
       isEdit:false,
+      evenData:[], //存储选项的数据
       Search:{
         input:'',
         select:'',  
       },
-      rowData:{},
       // 表单数据
       tableData: [{
-          name: '王小虎',
+          name: '8238',
           type:'',
           state:'',
-          address: '上海市普陀区金沙江路 1518 弄'
+          address: 'x:346,y:675,z:432'
         }, {
-          name: '王小虎',
+          name: '634',
           type:'',
           state:'',
-          address: '上海市普陀区金沙江路 1518 弄'
+          address: 'x:82345,y:44,z:44'
         },{
-          name: '王小虎',
+          name: '432',
           type:'',
           state:'',
-          address: '上海市普陀区金沙江路 1518 弄'
+          address: 'x:72345,y:44,z:333'
         },{
-          name: '王小虎',
+          name: '123d',
           type:'',
           state:'',
-          address: '上海市普陀区金沙江路 1518 弄'
+          address: 'x:123,y:321,z:222'
         },{
-          name: '王小虎',
+          name: 'eqwq',
           type:'',
           state:'',
-          address: '上海市普陀区金沙江路 1518 弄'
+          address: 'x:333,y:222,z:1111'
         },
       ],
+      // 筛选选项
       filters:[
           {
             text: '2016-05-01', 
@@ -145,30 +146,30 @@ export default {
       ], 
       // 用于初始化列表
       list: [{
-          name: '王小虎',
+          name: '8238',
           type:'',
           state:'',
-          address: '上海市普陀区金沙江路 1518 弄'
+          address: 'x:346,y:675,z:432'
         }, {
-          name: '王小虎',
+          name: '634',
           type:'',
           state:'',
-          address: '上海市普陀区金沙江路 1518 弄'
+          address: 'x:82345,y:44,z:44'
         },{
-          name: '王小虎',
+          name: '432',
           type:'',
           state:'',
-          address: '上海市普陀区金沙江路 1518 弄'
+          address: 'x:72345,y:44,z:333'
         },{
-          name: '王小虎',
+          name: '123d',
           type:'',
           state:'',
-          address: '上海市普陀区金沙江路 1518 弄'
+          address: 'x:123,y:321,z:222'
         },{
-          name: '王小虎',
+          name: 'eqwq',
           type:'',
           state:'',
-          address: '上海市普陀区金沙江路 1518 弄'
+          address: 'x:333,y:222,z:1111'
         },
       ],
     }
@@ -185,21 +186,26 @@ export default {
       this.$refs.dialog.dialogVisible = true;
       // 弹窗名称
       this.title = '编辑窗口'
-      // 将原有的type重新赋值给show 在进行表单页面的判断
-      this.$refs.dialog.$refs.dialog.show = row.type
-      // console.log(this.$refs.dialog.$refs.dialog.show)
+      // 异步
+      setTimeout(() => {
+        // 将原有的type重新赋值给show 在进行表单页面的判断
+        this.$refs.dialog.$refs.dialog.show = row.type
+      }, 100);
       /**
        * 将位置坐标的数据处理返回给表单
        */
+      // console.log('-----row',row)
       let obj = {}
-      row.address.split(';').forEach(item => {
+      row.address.split(',').forEach(item => {
         let arr1 = item.split(':')
+        // arr1[1] = parseInt(arr1[1])
         obj[arr1[0]] = arr1[1]
-        // console.log(obj)
+        console.log(obj)
       });
-      this.$refs.dialog.positionForm.X = obj.x
-      this.$refs.dialog.positionForm.Y = obj.y
-      this.$refs.dialog.positionForm.Z = obj.z
+      console.log('-----------dialog.address',this.$refs.dialog.address)
+      this.$refs.dialog.address.X = obj.x
+      this.$refs.dialog.address.Y = obj.y
+      this.$refs.dialog.address.Z = obj.z
       this.$refs.dialog.baseForm = row;
       // console.log(index)
     },
@@ -225,16 +231,17 @@ export default {
         this.tableData.unshift(val)
         this.list = this.tableData
       }
+      this.isEdit = false
     },
     // 表格的选项框事件
     select(value) {
-      console.log(value)
+      console.log('----select',value)
+      console.log('--------eventdata',this.evenData)
       // 将选中内容放在一个容器内
       this.evenData = value
     },
     // 表格的全选框事件
     selectAll(value) {
-      // console.log(value)
       // 将选中的内容放在一个容器
       this.evenData = value
     },
@@ -246,27 +253,29 @@ export default {
         this.$refs.dialog.dialogVisible = true;
         // 弹窗名称
         this.title = '编辑窗口'
-        // 将表单的判断选项 show 重置
-        this.$refs.dialog.$refs.dialog.show = this.evenData[0].type
-        /**
-         * 将位置坐标的数据处理返回给表单
-         */
-        let obj = {}
-        this.evenData[0].address.split(';').forEach(item => {
-          let arr1 = item.split(':')
-          obj[arr1[0]] = arr1[1]
-          // console.log(obj)
-        });
-        this.$refs.dialog.positionForm.X = obj.x
-        this.$refs.dialog.positionForm.Y = obj.y
-        this.$refs.dialog.positionForm.Z = obj.z
-        this.$refs.dialog.baseForm = this.evenData[0];
-        // console.log('------表单',this.tableData)
+        // 防止连跨两级访问this.$refs
+        setTimeout(() => {
+          // 将表单的判断选项 show 重置
+          this.$refs.dialog.$refs.dialog.show = this.evenData[0].type
+        }, 100);
+      /**
+       * 将位置坐标的数据处理返回给表单
+       */
+      let obj = {}
+      this.evenData[0].address.split(',').forEach(item => {
+        let arr1 = item.split(':')
+        obj[arr1[0]] = arr1[1]
+        console.log(obj)
+      });
+      this.$refs.dialog.address.X = obj.x
+      this.$refs.dialog.address.Y = obj.y
+      this.$refs.dialog.address.Z = obj.z
+      this.$refs.dialog.baseForm = this.evenData[0];
       } else {
-        alert('无选项')
+        alert('无选项 或 选项过多')
       }
     },
-    // 删除按钮 -- (单项,多项,全部)
+    // 删除按钮 -- (单选，多选，全选)
     Delete() {
       for (var i = 0; i < this.evenData.length; i++) {
         // console.log('---evenData[i]',this.evenData[i])
@@ -275,22 +284,22 @@ export default {
     },
     // 搜索按钮
     searchList(name, type) {
+      // 获取最新的表格内容
       this.tableData = this.list
-      // console.log(name, type)
-      // console.log('-------', this.tableData)
+      // 根据搜索框的内容进行过滤
       let newList = this.tableData.filter(function (value) {
         if (value.name.includes(name)) {
           if (value.type.includes(type)) { return value }
         }
       })
-      // console.log(newList)
+      // 展示过滤后的数据
       this.tableData = newList
-      console.log(this.tableData)
     },
     // 清空搜索的按钮
     clearSearch() {
       this.Search.input = ''
       this.Search.select = ''
+      // 重置表格内容
       this.tableData = this.list
     }
   }

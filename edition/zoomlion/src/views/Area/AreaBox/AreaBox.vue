@@ -1,8 +1,8 @@
 <template>
   <div class="content">
-    <el-dialog :title="title" :visible.sync="dialogVisible" width="70%" :before-close="clearForm">
+    <el-dialog :title="title" :visible.sync="dialogVisible" width="70%" :before-close="clearForm" :rules="rules">
       <!-- 内容区域 -->
-      <el-form :model="baseForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
+      <el-form :model="baseForm" :rules="rules" ref="baseForm" label-width="100px" class="demo-ruleForm">
         <el-form-item label="区域名称" prop="name">
           <el-input v-model="baseForm.name"></el-input>
         </el-form-item>
@@ -22,22 +22,22 @@
           <el-input v-model="baseForm.face" type="number"></el-input>
         </el-form-item>
       </el-form>
-      <el-form :model="address" :rules="rules" label-width="100px" class="form_position">
-        <el-form-item label="位置坐标" prop="position">
-          <el-input v-model="address.X" type="number">
+      <el-form :model="baseForm" label-width="100px" class="form_position">
+        <el-form-item label="位置坐标" prop="address">
+          <el-input v-model="address.X" type="number" @input="Xinput">
             <template slot="prepend">X</template>
           </el-input>
-          <el-input v-model="address.Y" type="number">
+          <el-input v-model="address.Y" type="number" @input="Yinput">
             <template slot="prepend">Y</template>
           </el-input>
-          <el-input v-model="address.Z" type="number">
+          <el-input v-model="address.Z" type="number" @input="Zinput">
             <template slot="prepend">Z</template>
           </el-input>
         </el-form-item>
       </el-form>
-      <el-form :model="baseForm" :rules="rules" label-width="86px">
+      <el-form :model="baseForm" label-width="86px">
         <el-form-item label="边界点" prop="pale">
-          <el-input v-model="baseForm.range"></el-input>
+          <el-input v-model="baseForm.pale"></el-input>
         </el-form-item>
       </el-form>
       <!-- 弹框底部区域 -->
@@ -63,16 +63,12 @@ export default {
       dialogVisible: false, //外弹框
       //    表单基本数据
       baseForm: {
-        name: '',
+        name: "",
         type: '',
         state: '',
         face: '',
         pale: '',
         address:'',
-        X:'0',
-        Y:'0',
-        Z:'0',
-        range:''
       },
       // 位置坐标
       address:{X:'0',Y:'0',Z:'0'},
@@ -100,28 +96,48 @@ export default {
       ],
       // 校验规则
       rules: {
-        //校验规则
         name: [
-          { required: true, message: "请输入区域名称", trigger: "blur" },
-          { min: 0, max: 20, message: "长度在 2 到 8 个字符", trigger: "blur" },
+          { required: true, message: '请输入区域名称', trigger: 'blur' },
         ],
-        type: [{ required: true, message: "请选择区域类型", trigger: 'blur' }],
-        state: [{ required: true, message: "请选择状态类型", trigger: 'blur' }],
-      },
+        type: [
+          { required: true, message: '请选择区域类型', trigger: 'blur' }
+        ],
+        state: [
+          { required: true, message: '请选择区域状态', trigger: 'blur' }
+        ],
+      }
     };
   },
   methods: {
+    // 控制表单坐标不能以零开头
+    Xinput(val) {
+				this.address.X = val.replace(/\D/g, '').replace(/^0{1,}/g, '');
+			},
+    Yinput(val) {
+				this.address.Y = val.replace(/\D/g, '').replace(/^0{1,}/g, '');
+			},
+    Zinput(val) {
+				this.address.Z = val.replace(/\D/g, '').replace(/^0{1,}/g, '');
+			},
     /**
      * 添加表单数据
      */
     submitForm() {
       // 处理位置坐标的数据格式
-      this.baseForm.address = 'x:'+this.address.X +';y:'+ this.address.Y +';z:'+ this.address.Z
+      this.baseForm.address = 'x:'+this.address.X +',y:'+ this.address.Y +',z:'+ this.address.Z
       console.log("获取输入的信息", this.baseForm,);
-      // 自定义事件,通知父组件Area进行添加表单
-      this.$emit('addList',this.baseForm)
-      // 清空表单数据
-      this.clearForm()
+      // 检验表单是否通过
+      this.$refs.baseForm.validate((valid) => {
+          if (valid) {
+            // 自定义事件,通知父组件Area进行添加表单
+            this.$emit('addList',this.baseForm)
+            // 清空表单数据
+            this.clearForm()
+          } else {
+            return false;
+          }
+        });
+      
     },
     /**
      * 清空表单数据列表
@@ -136,9 +152,12 @@ export default {
         face: '',
         pale: '',
         address:'',
-        range:''
       };
-      this.address = {X:'0',Y:'0',Z:'0'};
+      this.address = {
+        X:'0',
+        Y:'0',
+        Z:'0',
+      };
     },
   },
 };
@@ -170,4 +189,11 @@ export default {
    float: left;
  }
 }
+::v-deep .el-form-item__label{
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        text-align: left;
+        padding: 0 0 0 5px;
+     }
 </style>

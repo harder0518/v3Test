@@ -22,7 +22,14 @@
     </div>
     <div class="list">
       <template>
-        <el-table :data="tableData" border height="100%" style="width: 100%" @select="select" @select-all="selectAll">
+        <el-table 
+        :data="tableData" 
+        border 
+        height="100%" 
+        style="width: 100%" 
+        @select="select" 
+        @select-all="selectAll"
+        >
           <el-table-column type="selection" width="55">
           </el-table-column>
           <el-table-column 
@@ -79,6 +86,47 @@ export default {
     return {
       title:'', //弹窗名称初始化
       isEdit:false,  //判断是否为编辑状态
+      // 选项框的数据初始化
+      eventData:[],
+      // 用于初始化列表
+      list:[{
+          name: 'area1',
+          type:'供应区',
+          state:'忙碌',
+          face:'',
+          address: 'x:222,y:222,z:222'
+        }, {
+          name: 'area2',
+          type:'供应区',
+          state:'忙碌',
+          face:'',
+          address: 'x:22,y:22,z:22'
+        },{
+          name: 'area3',
+          type:'需求区',
+          state:'忙碌',
+          face:'',
+          address: 'x:122,y:212,z:223'
+        },{
+          name: 'area4',
+          type:'需求区',
+          state:'空闲',
+          face:'',
+          address: 'x:2,y:32,z:22'
+        },{
+          name: 'area5',
+          type:'供应区',
+          state:'忙碌',
+          face:'',
+          address: 'x:62,y:322,z:444'
+        },{
+          name: 'area6',
+          type:'需求区',
+          state:'空闲',
+          face:'',
+          address: 'x:333,y:44,z:111'
+        },
+      ],
       Search:{
         input:'',
         select:'',  
@@ -89,44 +137,44 @@ export default {
           type:'供应区',
           state:'忙碌',
           face:'',
-          address: 'x:222;y:222;z:222'
+          address: 'x:222,y:222,z:222'
         }, {
           name: 'area2',
           type:'供应区',
           state:'忙碌',
           face:'',
-          address: 'x:22;y:22;z:22'
+          address: 'x:22,y:22,z:22'
         },{
           name: 'area3',
           type:'需求区',
           state:'忙碌',
           face:'',
-          address: 'x:122;y:212;z:223'
+          address: 'x:122,y:212,z:223'
         },{
           name: 'area4',
           type:'需求区',
           state:'空闲',
           face:'',
-          address: 'x:2;y:32;z:22'
+          address: 'x:2,y:32,z:22'
         },{
           name: 'area5',
           type:'供应区',
           state:'忙碌',
           face:'',
-          address: 'x:62;y:322;z:444'
+          address: 'x:62,y:322,z:444'
         },{
           name: 'area6',
           type:'需求区',
           state:'空闲',
           face:'',
-          address: 'x:333;y:44;z:111'
+          address: 'x:333,y:44,z:111'
         },
       ],
       // 过滤条件
       filters:[
           {
-            text: '2016-05-01', 
-            value: '2016-05-01'
+            text: 'area', 
+            value: 'area'
           }, {
             text: '2016-05-02', 
             value: '2016-05-02'
@@ -136,47 +184,6 @@ export default {
           }, {
             text: '2016-05-04', 
             value: '2016-05-04'}
-      ],
-      // 选项框的数据初始化
-      eventData:[],
-      // 用于初始化列表
-      list:[{
-          name: 'area1',
-          type:'供应区',
-          state:'忙碌',
-          face:'',
-          address: 'x:222;y:222;z:222'
-        }, {
-          name: 'area2',
-          type:'供应区',
-          state:'忙碌',
-          face:'',
-          address: 'x:22;y:22;z:22'
-        },{
-          name: 'area3',
-          type:'需求区',
-          state:'忙碌',
-          face:'',
-          address: 'x:122;y:212;z:223'
-        },{
-          name: 'area4',
-          type:'需求区',
-          state:'空闲',
-          face:'',
-          address: 'x:2;y:32;z:22'
-        },{
-          name: 'area5',
-          type:'供应区',
-          state:'忙碌',
-          face:'',
-          address: 'x:62;y:322;z:444'
-        },{
-          name: 'area6',
-          type:'需求区',
-          state:'空闲',
-          face:'',
-          address: 'x:333;y:44;z:111'
-        },
       ],
     }
   },
@@ -196,14 +203,16 @@ export default {
        * 将位置坐标的数据处理返回给表单
        */
       let obj = {}
-      row.address.split(';').forEach(item => {
+      row.address.split(',').forEach(item => {
         let arr1 = item.split(':')
         obj[arr1[0]] = arr1[1]
       });
+      console.log(row)
       this.$refs.dialog.address.X = obj.x
       this.$refs.dialog.address.Y = obj.y
       this.$refs.dialog.address.Z = obj.z
       this.$refs.dialog.baseForm = row;
+      this.list = this.tableData
     },
     // 表格内的删除按钮事件
     handleDelete(index, row) {
@@ -216,6 +225,7 @@ export default {
       //  打开弹窗
       this.$refs.dialog.dialogVisible = true;
       this.title = '新建窗口'
+      this.isEdit = false
     },
     // 接收来自子组件AreaBox的列表
     addList(val) {
@@ -244,12 +254,12 @@ export default {
         this.$refs.dialog.dialogVisible = true;
         // 弹窗名称
         this.title = '编辑窗口'
-        // console.log(' -- evenData--',this.evenData)
+        // console.log(' -- evenData--',this.evenData[0])
         /**
          * 将位置坐标的数据处理返回给表单
          */
         let obj = {}
-        this.evenData[0].address.split(';').forEach(item => {
+        this.evenData[0].address.split(',').forEach(item => {
           let arr1 = item.split(':')
           obj[arr1[0]] = arr1[1]
         });
@@ -257,7 +267,7 @@ export default {
         this.$refs.dialog.address.Y = obj.y
         this.$refs.dialog.address.Z = obj.z
         this.$refs.dialog.baseForm = this.evenData[0];
-        // console.log('------表单', this.tableData)
+        this.list = this.tableData
       } else {
         alert('无选项 或 选项过多')
       }
@@ -272,8 +282,6 @@ export default {
     // 搜索按钮
     searchList(name, state) {
       this.tableData = this.list
-      console.log(name, state)
-      console.log('-------', this.tableData)
       let newList = this.tableData.filter(function (value) {
         if (value.name.includes(name)) {
           if (value.state.includes(state)) { return value }
@@ -281,7 +289,6 @@ export default {
       })
       // console.log(newList)
       this.tableData = newList
-      console.log(this.tableData)
     },
     // 清空搜索的按钮
     clearSearch() {

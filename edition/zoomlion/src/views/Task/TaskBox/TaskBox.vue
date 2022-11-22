@@ -9,6 +9,13 @@
         <el-button type="primary" @click="submitForm">确 定</el-button>
       </span>
     </el-dialog>
+    <el-dialog :title="title" :visible.sync="taskSort" width="70%" :before-close="clearForm">
+      <!-- 弹框底部区域 -->
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="clearForm">取 消</el-button>
+        <el-button type="primary" @click="submitForm">确 定</el-button>
+      </span>
+    </el-dialog>
   </div>
 </template>
     
@@ -21,16 +28,11 @@ export default {
       type: String,
       default: "新建窗口",
     },
-    rowData: {
-      type: Object,
-      default: function () {
-        return {};
-      },
-    },
   },
   data() {
     return {
-      dialogVisible: false, //控制弹框
+      dialogVisible: false, //控制新建弹框
+      taskSort:false,    //控制任务排序弹框
       // 表单基本数据
       baseForm: {
         //表单容器-对象
@@ -43,7 +45,32 @@ export default {
         actStart: '',   //实际开始时间
         actEnd: '',     //实际结束时间
         now: '',        //当前阶段
-        memberType: '',      //构件类型
+        member:'',      //构件
+        weight:'',      //构件重量
+        baffle:'',      //挡板方向
+        memberType: '', //构件类型
+        longs: '',      //挖沟长度
+        widths: '',     //挖沟宽度
+        deeps: '',      //挖沟深度
+        heights: '',      //限高
+        gear: '',      //泵送挡位
+        slop: '',      //坡度
+        slopHeight: '', //坡高
+        spot:'2',        //区域
+        spot1:'2',     //具体坐标
+        spot2:'2',        //区域
+        face:'',        //朝向角度
+        face1:'',        //朝向角度
+        face2:'',        //朝向角度
+        X:'0',
+        Y:'0',
+        Z:'0',
+        X1:'0',
+        Y1:'0',
+        Z1:'0',
+        X2:'0',
+        Y2:'0',
+        Z2:'0',
       },
     };
   },
@@ -51,10 +78,18 @@ export default {
     submitForm() {
       console.log("获取输入的信息", this.baseForm,);
       // console.log("---时间---",this.baseForm.planStart.Data())
-      // 自定义事件,通知父组件Area进行添加表单
-      this.$emit('addList', this.baseForm)
-      // 清空表单数据
-      this.clearForm()
+      // 设置表单检验
+      this.$refs.dialog.$refs.baseForm.validate((valid) => {
+        console.log('-----valid',valid)
+          if (valid) {
+              // 自定义事件,通知父组件进行添加表单
+              this.$emit('addList',this.baseForm)
+              // 清空表单数据
+              this.clearForm()
+            } else {
+              return false;
+            }
+          });
     },
     /**
      * 清空表单数据列表
@@ -73,7 +108,32 @@ export default {
         actStart: '',   //实际开始时间
         actEnd: '',     //实际结束时间
         now: '',        //当前阶段
-        memberType: '',      //构件类型
+        member:'',      //构件
+        weight:'',      //构件重量
+        baffle:'',      //挡板方向
+        memberType: '', //构件类型
+        longs: '',      //挖沟长度
+        widths: '',     //挖沟宽度
+        deeps: '',      //挖沟深度
+        heights: '',      //限高
+        gear: '',      //泵送挡位
+        slop: '',      //坡度
+        slopHeight: '', //坡高
+        spot:'2',        //区域
+        spot1:'2',     //具体坐标
+        spot2:'2',        //区域
+        face:'',        //朝向角度
+        face1:'',        //朝向角度
+        face2:'',        //朝向角度
+        X:'0',
+        Y:'0',
+        Z:'0',
+        X1:'0',
+        Y1:'0',
+        Z1:'0',
+        X2:'0',
+        Y2:'0',
+        Z2:'0',
       };
       this.$refs.dialog.show = '';
     },

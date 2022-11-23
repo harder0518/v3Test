@@ -9,13 +9,6 @@
         <el-button type="primary" @click="submitForm">确 定</el-button>
       </span>
     </el-dialog>
-    <el-dialog :title="title" :visible.sync="taskSort" width="70%" :before-close="clearForm">
-      <!-- 弹框底部区域 -->
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="clearForm">取 消</el-button>
-        <el-button type="primary" @click="submitForm">确 定</el-button>
-      </span>
-    </el-dialog>
   </div>
 </template>
     
@@ -141,5 +134,6 @@ export default {
 };
 </script>
     
-<style lang="less" scoped>
+<style>
+
 </style>

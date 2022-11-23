@@ -76,22 +76,22 @@ export default {
       areaType: [
         {
           label: '供应区',
-          value: '供应区'
+          value: 1
         },
         {
           label: '需求区',
-          value: '需求区'
+          value: 2
         },
       ],
       // 区域状态
       areaState: [
         {
           label: '空闲',
-          value: '空闲'
+          value: 1
         },
         {
           label: '忙碌',
-          value: '忙碌'
+          value: 2
         },
       ],
       // 校验规则

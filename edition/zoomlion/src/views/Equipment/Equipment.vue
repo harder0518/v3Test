@@ -28,9 +28,9 @@
           <el-table-column prop="name" label="设备名称" width="180" :filters="filters" :filter-method="filterHandler"
             sortable show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="type" label="设备类型" sortable show-overflow-tooltip>
+          <el-table-column prop="type" :formatter="typeFilter" label="设备类型" sortable show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="state" label="设备状态" show-overflow-tooltip>
+          <el-table-column prop="state" :formatter="stateFilter" label="设备状态" show-overflow-tooltip>
           </el-table-column>
           <el-table-column prop="address" label="当前位置" show-overflow-tooltip>
           </el-table-column>
@@ -301,6 +301,15 @@ export default {
       this.Search.select = ''
       // 重置表格内容
       this.tableData = this.list
+    },
+    typeFilter(row){
+      // console.log('-----row',row)
+      // if(row.type){
+      //   return ''
+      // }
+    },
+    stateFilter(row){
+
     }
   }
 }

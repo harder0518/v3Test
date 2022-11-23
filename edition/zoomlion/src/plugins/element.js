@@ -8,9 +8,9 @@ import {
     Option , Table , TableColumn,
     Pagination , DatePicker , Dialog,
     FormItem , Form , TimePicker , 
-    Radio
+    Radio , Message
     } from 'element-ui'
-
+Vue.prototype.$message = Message
 Vue.use(Radio)
 Vue.use(Button)
 Vue.use(Col)

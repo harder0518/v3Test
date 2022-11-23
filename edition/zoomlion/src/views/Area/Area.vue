@@ -8,8 +8,8 @@
       <div class="left">
         <span>区域状态：</span>
         <el-select v-model="Search.select" slot="prepend" placeholder="请选择">
-          <el-option label="空闲" value="空闲"></el-option>
-          <el-option label="忙碌" value="忙碌"></el-option>
+          <el-option label="空闲" value="1"></el-option>
+          <el-option label="忙碌" value="2"></el-option>
         </el-select>
         <el-button type="primary" slot="append" icon="el-icon-search" @click="searchList(Search.input,Search.select)">搜索</el-button>
         <el-button type="info" slot="append" icon="el-icon-delete" @click="clearSearch(Search.input,Search.select)">清空搜索</el-button>
@@ -42,9 +42,9 @@
             show-overflow-tooltip
             >
           </el-table-column>
-          <el-table-column prop="type" label="区域类型" sortable show-overflow-tooltip>
+          <el-table-column prop="type" :formatter="typeFilter" label="区域类型" sortable show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="state" label="区域状态" sortable show-overflow-tooltip>
+          <el-table-column prop="state" :formatter="stateFilter" label="区域状态" sortable show-overflow-tooltip>
           </el-table-column>
           <el-table-column prop="face" label="区域朝向" sortable show-overflow-tooltip>
           </el-table-column>
@@ -87,42 +87,42 @@ export default {
       title:'', //弹窗名称初始化
       isEdit:false,  //判断是否为编辑状态
       // 选项框的数据初始化
-      eventData:[],
+      evenData:[],
       // 用于初始化列表
       list:[{
           name: 'area1',
-          type:'供应区',
-          state:'忙碌',
+          type:1,
+          state:1,
           face:'',
           address: 'x:222,y:222,z:222'
         }, {
           name: 'area2',
-          type:'供应区',
-          state:'忙碌',
+          type:1,
+          state:1,
           face:'',
           address: 'x:22,y:22,z:22'
         },{
           name: 'area3',
-          type:'需求区',
-          state:'忙碌',
+          type:2,
+          state:2,
           face:'',
           address: 'x:122,y:212,z:223'
         },{
           name: 'area4',
-          type:'需求区',
-          state:'空闲',
+          type:2,
+          state:1,
           face:'',
           address: 'x:2,y:32,z:22'
         },{
           name: 'area5',
-          type:'供应区',
-          state:'忙碌',
+          type:1,
+          state:2,
           face:'',
           address: 'x:62,y:322,z:444'
         },{
           name: 'area6',
-          type:'需求区',
-          state:'空闲',
+          type:1,
+          state:1,
           face:'',
           address: 'x:333,y:44,z:111'
         },
@@ -134,38 +134,38 @@ export default {
       // 表单数据
       tableData: [{
           name: 'area1',
-          type:'供应区',
-          state:'忙碌',
+          type:1,
+          state:1,
           face:'',
           address: 'x:222,y:222,z:222'
         }, {
           name: 'area2',
-          type:'供应区',
-          state:'忙碌',
+          type:1,
+          state:1,
           face:'',
           address: 'x:22,y:22,z:22'
         },{
           name: 'area3',
-          type:'需求区',
-          state:'忙碌',
+          type:2,
+          state:2,
           face:'',
           address: 'x:122,y:212,z:223'
         },{
           name: 'area4',
-          type:'需求区',
-          state:'空闲',
+          type:2,
+          state:1,
           face:'',
           address: 'x:2,y:32,z:22'
         },{
           name: 'area5',
-          type:'供应区',
-          state:'忙碌',
+          type:1,
+          state:2,
           face:'',
           address: 'x:62,y:322,z:444'
         },{
           name: 'area6',
-          type:'需求区',
-          state:'空闲',
+          type:1,
+          state:1,
           face:'',
           address: 'x:333,y:44,z:111'
         },
@@ -274,17 +274,21 @@ export default {
     },
     // 删除按钮 -- (单项,多项,全部)
     Delete() {
-      for (var i = 0; i < this.evenData.length; i++) {
-        console.log(this.evenData[i])
-        this.tableData.splice(this.evenData[i], 1)
-      }
+      for(var x in this.evenData){
+        for(var y in this.tableData){
+          if(this.evenData[x] == this.tableData[y]){
+            this.tableData.splice(y,1);
+          }
+        };
+      }; 
     },
     // 搜索按钮
     searchList(name, state) {
       this.tableData = this.list
+      console.log('-----state',state)
       let newList = this.tableData.filter(function (value) {
         if (value.name.includes(name)) {
-          if (value.state.includes(state)) { return value }
+          if (value.state.toString().includes(state)) { return value }
         }
       })
       // console.log(newList)
@@ -295,6 +299,21 @@ export default {
       this.Search.input = ''
       this.Search.select = ''
       this.tableData = this.list
+    },
+    typeFilter(row){
+      if(row.type == 1){
+        return '供应区'
+      }else if(row.type == 2){
+        return '需求区'
+      }
+      return row.type
+    },
+    stateFilter(row){
+      if(row.state == 1){
+        return '空闲'
+      }else if(row.state == 2){
+        return '忙碌'
+      }
     }
   }
 }

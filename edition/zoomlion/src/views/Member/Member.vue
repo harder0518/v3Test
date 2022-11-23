@@ -8,18 +8,20 @@
       <div class="middle">
         <span>构件类型：</span>
         <el-select v-model="Search.select" slot="prepend" placeholder="请选择">
-          <el-option label="墙板" value="墙板"></el-option>
-          <el-option label="楼板" value="楼板"></el-option>
-          <el-option label="窗户" value="窗户"></el-option>
-          <el-option label="基槽" value="基槽"></el-option>
-          <el-option label="3D打印构件" value="3D打印构件"></el-option>
+          <el-option label="墙板" value=1></el-option>
+          <el-option label="楼板" value=2></el-option>
+          <el-option label="窗户" value=3></el-option>
+          <el-option label="基槽" value=4></el-option>
+          <el-option label="3D打印构件" value=5></el-option>
+          <el-option label="柱子" value=6></el-option>
         </el-select>
       </div>
       <div class="left">
         <span>构件状态：</span>
         <el-select v-model="Search.select1" slot="prepend" placeholder="请选择">
-          <el-option label="已安装" value="已安装"></el-option>
-          <el-option label="未安装" value="未安装"></el-option>
+          <el-option label="未安装" value=2></el-option>
+          <el-option label="吊装中" value=3></el-option>
+          <el-option label="吊装完成" value=4></el-option>
         </el-select>
         <el-button type="primary" slot="append" icon="el-icon-search" @click="searchList(Search.input,Search.select,Search.select1)">搜索</el-button>
         <el-button type="info" slot="append" icon="el-icon-delete" @click="clearSearch">清空搜索</el-button>
@@ -51,7 +53,7 @@
           fixed="left"
           >
           </el-table-column>
-          <el-table-column prop="type" label="构件类型" width="110" sortable show-overflow-tooltip >
+          <el-table-column prop="type" :formatter="typeFilter" label="构件类型" width="110" sortable show-overflow-tooltip >
           </el-table-column>
           <el-table-column prop="strAddress" label="初始位置" width="150" show-overflow-tooltip>
           </el-table-column>
@@ -69,7 +71,7 @@
           </el-table-column>
           <el-table-column prop="needArea" label="需求区域" width="150" show-overflow-tooltip>
           </el-table-column>
-          <el-table-column prop="state" label="构件状态"  width="120" show-overflow-tooltip>
+          <el-table-column prop="state" :formatter="stateFilter" label="构件状态"  width="120" show-overflow-tooltip>
           </el-table-column>
           <el-table-column label="操作" show-overflow-tooltip fixed="right" width="120">
             <template slot-scope="scope">
@@ -94,7 +96,7 @@ export default {
     return {
       title:'',  //弹窗名称初始化
       isEdit:false,  //判断是否为编辑状态
-      eventData:[],  // 选项框的数据初始化
+      evenData:[],  // 选项框的数据初始化
       Search:{
         input:'',
         select:'',  
@@ -102,7 +104,7 @@ export default {
       },
       tableData: [{
           name:'213',
-          type:'墙板',
+          type:1,
           strAddress:'x:123,y:321,z:22',
           endAddress:'x:123,y:321,z:22',
           unit:'0',
@@ -111,10 +113,10 @@ export default {
           weight:'87',
           feedArea:'',
           needArea:'',
-          state:'',
+          state:2,
         },{
           name:'1211',
-          type:'楼板',
+          type:2,
           strAddress:'x:333,y:2,z:1',
           endAddress:'x:546,y:7,z:5',
           unit:'0',
@@ -123,10 +125,10 @@ export default {
           weight:'87',
           feedArea:'',
           needArea:'',
-          state:'',
+          state:3,
         },{
           name:'11111',
-          type:'墙板',
+          type:3,
           strAddress:'x:2123,y:234,z:234324',
           endAddress:'x:12453,y:323421,z:234',
           unit:'0',
@@ -135,10 +137,10 @@ export default {
           weight:'87',
           feedArea:'',
           needArea:'',
-          state:'',
+          state:3,
         },{
           name:'你好',
-          type:'窗户',
+          type:4,
           strAddress:'x:7343,y:32321,z:222',
           endAddress:'x:86,y:23,z:3',
           unit:'0',
@@ -147,7 +149,7 @@ export default {
           weight:'87',
           feedArea:'',
           needArea:'',
-          state:'',
+          state:3,
         },
       ],
       filters:[
@@ -166,7 +168,7 @@ export default {
       ],
       list: [{
           name:'213',
-          type:'墙板',
+          type:1,
           strAddress:'x:123,y:321,z:22',
           endAddress:'x:123,y:321,z:22',
           unit:'0',
@@ -175,10 +177,10 @@ export default {
           weight:'87',
           feedArea:'',
           needArea:'',
-          state:'',
+          state:2,
         },{
           name:'1211',
-          type:'楼板',
+          type:2,
           strAddress:'x:333,y:2,z:1',
           endAddress:'x:546,y:7,z:5',
           unit:'0',
@@ -187,10 +189,10 @@ export default {
           weight:'87',
           feedArea:'',
           needArea:'',
-          state:'',
+          state:3,
         },{
           name:'11111',
-          type:'墙板',
+          type:3,
           strAddress:'x:2123,y:234,z:234324',
           endAddress:'x:12453,y:323421,z:234',
           unit:'0',
@@ -199,10 +201,10 @@ export default {
           weight:'87',
           feedArea:'',
           needArea:'',
-          state:'',
+          state:3,
         },{
           name:'你好',
-          type:'窗户',
+          type:4,
           strAddress:'x:7343,y:32321,z:222',
           endAddress:'x:86,y:23,z:3',
           unit:'0',
@@ -211,7 +213,7 @@ export default {
           weight:'87',
           feedArea:'',
           needArea:'',
-          state:'',
+          state:3,
         },
       ],
     }
@@ -256,19 +258,19 @@ export default {
     // 表格的选项框事件
     select(value) {
       // 将选中的内容放在一个容器内
-      this.eventData = value
+      this.evenData = value
       console.log(value)
     },
     // 表格的全选框事件
     selectAll(value) {
       // 将选中的内容放在一个容器内
-      this.eventData = value
+      this.evenData = value
     },
     // 编辑按钮 -- (选项框编辑)
     Edition() {
-      console.log('这是编辑按钮')
-      console.log(this.eventData[0])
-      if (this.eventData.length == 1) {
+      // console.log('这是编辑按钮')
+      // console.log(this.eventData[0])
+      if (this.evenData.length == 1) {
         this.isEdit = true
         // 打开弹窗
         this.$refs.dialog.dialogVisible = true;
@@ -279,12 +281,12 @@ export default {
          */
         let obj = {}
         let obj1 ={}
-        this.eventData[0].strAddress.split(',').forEach(item => {
+        this.evenData[0].strAddress.split(',').forEach(item => {
           let arr = item.split(':')
           obj[arr[0]] = arr[1]
           // console.log('obj-------',obj)
         });
-        this.eventData[0].endAddress.split(',').forEach(item => {
+        this.evenData[0].endAddress.split(',').forEach(item => {
           let arr1 = item.split(':')
           obj1[arr1[0]] = arr1[1]
           // console.log('obj1------',obj1)
@@ -295,7 +297,7 @@ export default {
         this.$refs.dialog.positionForm.X1 = obj1.x
         this.$refs.dialog.positionForm.Y1 = obj1.y
         this.$refs.dialog.positionForm.Z1 = obj1.z
-        this.$refs.dialog.baseForm = this.eventData[0];
+        this.$refs.dialog.baseForm = this.evenData[0];
         this.list = this.tableData
         // console.log('------表单',this.tableData)
       } else {
@@ -307,8 +309,8 @@ export default {
       this.tableData = this.list
       let newList = this.tableData.filter(function (value) {
         if (value.name.includes(name)) {
-          if (value.type.includes(type)) {
-            if (value.state.includes(state)) {
+          if (value.type.toString().includes(type)) {
+            if (value.state.toString().includes(state)) {
               return value
             }
           }
@@ -322,7 +324,31 @@ export default {
       this.Search.select = ''
       this.Search.select1 = ''
       this.tableData = this.list
-    }
+    },
+    typeFilter(row){
+      if(row.type == 1){
+        return '墙板'
+      }else if(row.type == 2){
+        return '楼板'
+      }else if(row.type == 3){
+        return '窗户'
+      }else if(row.type == 4){
+        return '基槽'
+      }else if(row.type == 5){
+        return '3D打印构件'
+      }else if(row.type == 6){
+        return '柱子'
+      }
+    },
+    stateFilter(row){
+      if(row.state == 2){
+        return '未安装'
+      }else if(row.state == 3){
+        return '吊装中'
+      }else if(row.state == 4){
+        return '吊装完成'
+      }
+    },
   }
 }
 </script>

@@ -516,6 +516,7 @@
       width="70%"
       title="选择"
       :visible.sync="flag"
+      :before-close="back"
       append-to-body>
       <el-table
       :data="flagData"
@@ -590,35 +591,35 @@ export default {
             type: [
                 {
                     label: '无人塔机',
-                    value: '无人塔机',
+                    value: 1,
                 },
                 {
                     label: '无人汽车起重机',
-                    value: '无人汽车起重机',
+                    value: 2,
                 },
                 {
                     label: '挂钩机器人',
-                    value: '挂钩机器人',
+                    value: 3,
                 },
                 {
                     label: '卸钩机器人',
-                    value: '卸钩机器人',
+                    value: 4,
                 },
                 {
                     label: '无人泵车',
-                    value: '无人泵车',
+                    value: 5,
                 },
                 {
                     label: '无人挖机',
-                    value: '无人挖机',
+                    value: 6,
                 },
                 {
                     label: '无人搅拌车',
-                    value: '无人搅拌车',
+                    value: 7,
                 },
                 {
                     label: '玻璃安装高机',
-                    value: '玻璃安装高机',
+                    value: 8,
                 },
             ],
             // 塔机类型
@@ -636,214 +637,214 @@ export default {
             CraneWorkStatus: [
                 {
                     label: '空闲',
-                    value: '空闲',
+                    value: 0,
                 },
                 {
                     label: '前往放置点规划',
-                    value: '前往放置点规划',
+                    value: 1,
                 },
                 {
                     label: '前往放置点',
-                    value: '前往放置点',
+                    value: 2,
                 },
                 {
                     label: '构建二维码识别',
-                    value: '构建二维码识别',
+                    value: 3,
                 },
                 {
                     label: '装钩调姿等待',
-                    value: '装钩调姿等待',
+                    value: 4,
                 },
                 {
                     label: '装钩等待',
-                    value: '装钩等待',
+                    value: 5,
                 },
                 {
                     label: '前往安装点规划',
-                    value: '前往安装点规划',
+                    value: 6,
                 },
                 {
                     label: '前往安装点',
-                    value: '前往安装点',
+                    value: 7,
                 },
                 {
                     label: '卸钩调姿等待',
-                    value: '卸钩调姿等待',
+                    value: 8,
                 },
                 {
                     label: '装配等待',
-                    value: '装配等待',
+                    value: 9,
                 },
                 {
                     label: '卸钩等待',
-                    value: '卸钩等待',
+                    value: 10,
                 },
                 {
                     label: '前往安全点规划',
-                    value: '前往安全点规划',
+                    value: 11,
                 },
                 {
                     label: '前往安全点',
-                    value: '前往安全点',
+                    value: 12,
                 },
                 {
                     label: '吊钩位置调整规划',
-                    value: '吊钩位置调整规划',
+                    value: 13,
                 },
                 {
                     label: '吊钩位置调整',
-                    value: '吊钩位置调整',
+                    value: 14,
                 },
                 {
                     label: '前往避让点规划',
-                    value: '前往避让点规划',
+                    value: 15,
                 },
                 {
                     label: '前往避让点',
-                    value: '前往避让点',
+                    value: 16,
                 },
                 {
                     label: '避让等待',
-                    value: '避让等待',
+                    value: 17,
                 },
                 {
                     label: '失败',
-                    value: '失败',
+                    value: 18,
                 },
                 {
                     label: '塔基急停',
-                    value: '塔基急停',
+                    value: 19,
                 },
                 {
                     label: '展臂(汽车起重机)',
-                    value: '展臂(汽车起重机)',
+                    value: 20,
                 },
                 {
                     label: '收臂(汽车起重机)',
-                    value: '收臂(汽车起重机)',
+                    value: 21,
                 },
                 {
                     label: '行驶(汽车起重机)',
-                    value: '行驶(汽车起重机)',
+                    value: 22,
                 },
             ],
             //  挂钩机器人 、 卸钩机器人 -- 设备状态
             HookRobotWorkStatus: [
                 {
                     label: '空闲',
-                    value: '空闲',
+                    value: 0,
                 },
                 {
                     label: '安全检查',
-                    value: '安全检查',
+                    value: 1,
                 },
                 {
                     label: '行驶中',
-                    value: '行驶中',
+                    value: 2,
                 },
                 {
                     label: '扫码中',
-                    value: '扫码中',
+                    value: 3,
                 },
                 {
                     label: '挂钩中',
-                    value: '挂钩中',
+                    value: 4,
                 },
                 {
                     label: '卸钩中',
-                    value: '卸钩中',
+                    value: 5,
                 },
             ],
             //  无人挖机 -- 设备状态
             ExcavatorWorkStatus: [
                 {
                     label: '空闲',
-                    value: '空闲',
+                    value: 0,
                 },
                 {
                     label: '行驶',
-                    value: '行驶',
+                    value: 1,
                 },
                 {
                     label: '挖掘',
-                    value: '挖掘',
+                    value: 2,
                 },
                 {
                     label: '回转',
-                    value: '回转',
+                    value: 3,
                 },
                 {
                     label: '卸载',
-                    value: '卸载',
+                    value: 4,
                 },
             ],
             // 无人泵车 -- 设备状态
             PumpTruckWorkStatus: [
                 {
                     label: '空闲',
-                    value: '空闲',
+                    value: 0,
                 },
                 {
                     label: '行驶',
-                    value: '行驶',
+                    value: 1,
                 },
                 {
                     label: '展臂',
-                    value: '展臂',
+                    value: 2,
                 },
                 {
                     label: '收臂',
-                    value: '收臂',
+                    value: 3,
                 },
                 {
                     label: '搅拌车对接',
-                    value: '搅拌车对接',
+                    value: 4,
                 },
                 {
                     label: '泵送',
-                    value: '泵送',
+                    value: 5,
                 },
             ],
             // 无人搅拌车 -- 设备状态
             MixerTruckWorkStatus: [
                 {
                     label: '空闲',
-                    value: '空闲',
+                    value: 0,
                 },
                 {
                     label: '行驶',
-                    value: '行驶',
+                    value: 1,
                 },
                 {
                     label: '搅拌',
-                    value: '搅拌',
+                    value: 2,
                 },
                 {
                     label: '对接泵车',
-                    value: '对接泵车',
+                    value: 3,
                 },
                 {
                     label: '输送泵车',
-                    value: '输送泵车',
+                    value: 4,
                 },
             ],
             // 玻璃安装高机 --设备状态
             AerialWorkStatus: [
                 {
                     label: '空闲',
-                    value: '空闲',
+                    value: 0,
                 },
                 {
                     label: '就绪状态',
-                    value: '就绪状态',
+                    value: 1,
                 },
                 {
                     label: '自动安装开始',
-                    value: '自动安装开始',
+                    value: 2,
                 },
                 {
                     label: '自动安装结束',
-                    value: '自动安装结束',
+                    value: 3,
                 },
             ],
             // 校验规则

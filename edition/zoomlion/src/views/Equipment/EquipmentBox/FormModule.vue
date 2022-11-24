@@ -37,7 +37,7 @@
         </el-form>
     </div>
     <!-- 表单页面 -- 无人塔机 -->
-    <div v-show="this.show == '无人塔机'">
+    <div v-show="this.show == 1">
         <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
@@ -168,7 +168,7 @@
         </el-form>
     </div>
     <!-- 表单页面 -- 无人汽车起重机 -->
-    <div v-show="this.show =='无人汽车起重机'">
+    <div v-show="this.show ==2">
         <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
@@ -281,7 +281,7 @@
         </el-form>
     </div>
     <!-- 表单页面 -- 挂钩机器人 -->
-    <div v-show="this.show == '挂钩机器人'">
+    <div v-show="this.show == 3">
         <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
@@ -311,7 +311,7 @@
         </el-form>
     </div>
     <!-- 表单页面 -- 卸钩机器人 -->
-    <div v-show="this.show == '卸钩机器人'">
+    <div v-show="this.show == 4">
         <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
@@ -341,7 +341,7 @@
         </el-form>
     </div>
     <!-- 表单页面 -- 无人泵车 -->
-    <div v-show="this.show == '无人泵车'">
+    <div v-show="this.show == 5">
         <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
@@ -407,7 +407,7 @@
         </el-form>
     </div>
     <!-- 表单页面 -- 无人挖机 -->
-    <div v-show="this.show == '无人挖机'">
+    <div v-show="this.show == 6">
         <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
@@ -453,7 +453,7 @@
         </el-form>
     </div>
     <!-- 表单页面 -- 无人搅拌车 -->
-    <div v-show="this.show =='无人搅拌车'">
+    <div v-show="this.show ==7">
         <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
@@ -483,7 +483,7 @@
         </el-form>
     </div>
     <!-- 表单页面 -- 高机玻璃安装 -->
-    <div v-show="this.show == '玻璃安装高机'">
+    <div v-show="this.show == 8">
         <el-form :model="baseForm" label-width="100px" class="demo-ruleForm">
             <el-form-item label="设备状态" prop="state">
                 <el-select v-model="baseForm.state" placeholder="请选择">
@@ -712,7 +712,7 @@ export default {
                     value: 18,
                 },
                 {
-                    label: '塔基急停',
+                    label: '塔机急停',
                     value: 19,
                 },
                 {
@@ -755,29 +755,6 @@ export default {
                     value: 5,
                 },
             ],
-            //  无人挖机 -- 设备状态
-            ExcavatorWorkStatus: [
-                {
-                    label: '空闲',
-                    value: 0,
-                },
-                {
-                    label: '行驶',
-                    value: 1,
-                },
-                {
-                    label: '挖掘',
-                    value: 2,
-                },
-                {
-                    label: '回转',
-                    value: 3,
-                },
-                {
-                    label: '卸载',
-                    value: 4,
-                },
-            ],
             // 无人泵车 -- 设备状态
             PumpTruckWorkStatus: [
                 {
@@ -803,6 +780,29 @@ export default {
                 {
                     label: '泵送',
                     value: 5,
+                },
+            ],
+            //  无人挖机 -- 设备状态
+            ExcavatorWorkStatus: [
+                {
+                    label: '空闲',
+                    value: 0,
+                },
+                {
+                    label: '行驶',
+                    value: 1,
+                },
+                {
+                    label: '挖掘',
+                    value: 2,
+                },
+                {
+                    label: '回转',
+                    value: 3,
+                },
+                {
+                    label: '卸载',
+                    value: 4,
                 },
             ],
             // 无人搅拌车 -- 设备状态

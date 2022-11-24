@@ -3,7 +3,7 @@
     <div class="top">
       <div class="right">
         <div class="rightHead">
-          <h1>设备概况</h1>
+          设备概况
         </div>
         <div class="rightBottom">
           <ul>
@@ -28,7 +28,7 @@
       </div>
       <div class="middle">
         <div class="middleHead">
-          <h1>任务概况</h1>
+          任务概况
         </div>
         <div class="middleBottom">
           <ul>
@@ -53,7 +53,7 @@
       </div>
       <div class="left">
         <div class="leftHead">
-          <h1>构件概况</h1>
+          构件概况
         </div>
         <div class="leftBottom">
           <ul>
@@ -67,46 +67,179 @@
     </div>
     <div class="bottom">
       <div class="right">
+        <div class="RightHead">设备类型</div>
         <div class="RightList">
-          <div class="listHead">
-            <h5>自定义颜色</h5>
-          </div>
-          <div class="listBottom">
-            <el-col :span="3">
-              <el-menu default-active="2" 
-              class="el-menu-vertical-demo" 
-              background-color="#545c64" 
-              text-color="#fff"
-              active-text-color="#ffd04b">
-                <el-submenu index="1">
-                  <template slot="title">
-                    <i class="el-icon-location"></i>
-                    <span>导航一</span>
-                  </template>
-                  <el-menu-item-group>
-                    <el-menu-item index="1-1">选项1</el-menu-item>
-                    <el-menu-item index="1-2">选项2</el-menu-item>
-                  </el-menu-item-group>
-                </el-submenu>
-              </el-menu>
-            </el-col>
-          </div>
+          <el-tree 
+            ref="tree"
+            :data="data" 
+            show-checkbox 
+            node-key="id" 
+            :props="defaultProps">
+          </el-tree>
         </div>
       </div>
       <div class="middle"></div>
-      <div class="left"></div>
+      <div class="left">
+        <div class="LeftHead">
+          <div class="nav" :class="{'active':isActive == 0}" @click="finish">今日已完成任务</div>
+          <div class="nav" :class="{'active':isActive == 1}" @click="newtask">新建临时任务</div>
+        </div>
+        <div class="LeftTable">
+          <div class="finish" v-show="this.isActive == 0">
+          <div class="list">
+            
+          </div>
+        </div>
+        <div class="nestask" v-show="this.isActive == 1">
+          <div class="head">
+            <el-button icon="el-icon-plus" @click="build">创建任务</el-button>
+          </div>
+          <div class="list">
+
+          </div>
+        </div>
+        </div>
+      </div>
     </div>
+    <HomeBox ref='dialog' :title="title" @addList="addList"/>
   </div>
 </template>
 
 <script>
+import HomeBox from './HomeBox/HomeBox.vue';
 export default {
-  data(){
-    return{
+  components: { HomeBox },
+    data() {
+      return {
+        title:'',
+        isActive:0,
+        data: [
+          {
+            id: 1,
+            label: '无人塔机',
+            children: [{
+              id: 4,
+              label: '123',
+            }]
+          }, {
+            id: 2,
+            label: '无人汽车起重机',
+            children: [{
+              id: 5,
+              label: '1111'
+            }, {
+              id: 6,
+              label: 'qweq'
+            }]
+          }, {
+            id: 3,
+            label: '挂钩机器人',
+            children: [{
+              id: 7,
+              label: '自行车'
+            }, {
+              id: 8,
+              label: '彩色'
+            }]
+          }, {
+            id: 4,
+            label: '卸钩机器人',
+            children: [{
+              id: 5,
+              label: '1111'
+            }, {
+              id: 6,
+              label: 'qweq'
+            }]
+          },{
+            id: 5,
+            label: '无人泵车',
+            children: [{
+              id: 5,
+              label: '1111'
+            }, {
+              id: 6,
+              label: 'qweq'
+            }]
+          },{
+            id: 6,
+            label: '无人挖机',
+            children: [{
+              id: 5,
+              label: '1111'
+            }, {
+              id: 6,
+              label: 'qweq'
+            }]
+          },{
+            id: 7,
+            label: '无人搅拌车',
+            children: [{
+              id: 5,
+              label: '1111'
+            }, {
+              id: 6,
+              label: 'qweq'
+            }]
+          },{
+            id: 8,
+            label: '玻璃安装高机',
+            children: [{
+              id: 5,
+              label: '1111'
+            }, {
+              id: 6,
+              label: 'qweq'
+            }]
+          },],
+        defaultProps: {
+          children: 'children',
+          label: 'label'
+        }
+      };
+    },
+    methods:{
+      finish(){
+        this.isActive = 0
+      },
+      newtask(){
+        this.isActive = 1
+      },
+      build(){
+        //打开弹窗
+      this.$refs.dialog.dialogVisible = true;
+      this.title = '新建临时任务'
+      },
+      /**
+       *     尚未创建可拖动列表
+       */
+    //   typeFilter(row) {
+    //   if(row.taskType == 2){
+    //     return '塔机吊装'
+    //   }else if(row.taskType ==3){
+    //     return '起重机吊装'
+    //   }else if(row.taskType ==4){
+    //     return '挖机挖沟'
+    //   }else if(row.taskType ==5){
+    //     return '场地扫描'
+    //   }else if(row.taskType ==6){
+    //     return '泵车泵送'
+    //   }else if(row.taskType ==7){
+    //     return '搅拌车对接'
+    //   }else if(row.taskType ==8){
+    //     return '高机玻璃安装'
+    //   }else if(row.taskType ==9){
+    //     return '挖机倒运'
+    //   }else if(row.taskType ==10){
+    //     return '挖机刷坡'
+    //   }
+    //     return row.taskType;
+    // },
+    addList(){
 
+    },
     }
-  }
-}
+  };
 </script>
 
 <style lang="less" scoped>
@@ -120,15 +253,23 @@ export default {
     flex-wrap:wrap;
     height: 120px;
     .right{
-      // background: #001030;
+      background: #001030;
       border: 1px solid #004f8a;
       border-top: none;
-      flex-grow: 1;
+      flex-grow: 3;
       flex-shrink: 0;
       margin-right: 20px;
       .rightHead{
-        color: #fff;
+        color: #40A3FF;
+        height: 34%;
+        line-height: 2.5;
         text-align: center;
+        background-image:url('@/assets/imgs/BJB-02.png');
+        // background-repeat: no-repeat;
+        background-size: 80% 38px;
+        background-position: center 3px;
+        font-size: 15px;
+        margin-top: -6px;
       }
       .rightBottom{
         color: #fff;
@@ -155,8 +296,16 @@ export default {
       border-top: none;
       margin-right: 20px;
       .middleHead{
-        color: #fff;
+        color: #40A3FF;
+        height: 34%;
+        line-height: 2.5;
         text-align: center;
+        background-image:url('@/assets/imgs/BJB-02.png');
+        // background-repeat: no-repeat;
+        background-size: 80% 38px;
+        background-position: center 3px;
+        font-size: 15px;
+        margin-top: -6px;
       }
       .middleBottom{
         color: #fff;
@@ -181,8 +330,16 @@ export default {
       border: 1px solid #004f8a;
       border-top: none;
       .leftHead{
-        color: #fff;
+        color: #40A3FF;
+        height: 34%;
+        line-height: 2.5;
         text-align: center;
+        background-image:url('@/assets/imgs/BJB-02.png');
+        // background-repeat: no-repeat;
+        background-size: 100% 38px;
+        background-position: center 3px;
+        font-size: 15px;
+        margin-top: -6px;
       }
       .leftBottom{
         color: #fff;
@@ -208,18 +365,88 @@ export default {
     margin-top: 20px;
     .right{
       border: 1px solid #004f8a;
-      .listHead{
-          h5{
-          color: #fff;
-        }
+      background: transparent !important;
+      width: 22%;
+      height: 100%;
+      .RightHead{
+        color: #40A3FF;
+        height: 20%;
+        line-height: 2.5;
+        text-align: center;
+        background-image:url('@/assets/imgs/BJB-01.png');
+        // background-repeat: no-repeat;
+        background-size: 100% 40px;
+        background-position: center 3px;
+        font-size: 15px;
       }
-      .listBottom{
-
+      .RightList{
+        height: 400px;
+        overflow: auto;
       }
     }
-    .middle{}
-    .left{}
+    .middle{
+      margin: 0 15px;
+      width: 54%;
+      height: 100%;
+    }
+    .left{
+      background: #001030;
+      border: 1px solid #004f8a;
+      color: #fff;
+      width: 22%;
+      height: 100%;
+      .LeftHead{
+        height: 40px;
+        line-height: 40px;
+        display: flex;
+        .nav{
+          width: 50%;
+          text-align: center;
+        }
+        .active{
+          color: #fff;
+          background: #006cd4;
+        }
+      }
+      .LeftTable{
+        height: 400px;
+        .head{
+          margin-bottom: 5px;
+          border-bottom: 2px solid #fff;
+          overflow: hidden;
+        }
+      }
+    }
   }
 }
-
+::v-deep .el-tree {
+  min-width: 100%;
+  height: 100%;
+  display: inline-block;
+  background: transparent !important;
+  color: #fff;
+  // padding: 3px 3px;
+  // border-top: 1px solid #004f8a;
+}
+::v-deep .el-tree-node.is-focusable{
+  border-top: 1px solid #004f8a;
+  margin: 5px;
+}
+.el-button{
+  border: none;
+  background: transparent;
+  color: #fff;
+  float: right;
+}
+::v-deep .el-icon-plus:before{
+  background: rgb(169, 166, 166);
+  border-radius: 2px;
+  padding: 3px;
+}
+::v-deep .el-tree-node__content:hover {   
+         background-color: transparent;
+       }
+::v-deep .el-tree-node:focus > .el-tree-node__content {
+          background-color: transparent;
+        }
 </style>

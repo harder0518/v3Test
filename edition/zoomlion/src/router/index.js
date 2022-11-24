@@ -6,7 +6,6 @@ const Home = ()=>import('@/views/Home/Home.vue')
 const Task  = ()=>import('@/views/Task/Task')
 const Area  = ()=>import('@/views/Area/Area')
 const Events  = ()=>import('@/views/Events/Events')
-const Sets  = ()=>import('@/views/Sets/Sets')
 const Member  = ()=>import('@/views/Member/Member')
 const Equipment  = ()=>import('@/views/Equipment/Equipment')
 const Role  = ()=>import('@/views/Sets/Role/Role.vue')
@@ -51,11 +50,6 @@ const routes = [
         path:'/equipment',
         name:'设备管理',
         component:Equipment
-      },
-      {
-        path:'/sets',
-        name:'系统设置',
-        component:Sets,
       },
       {
         path:'/role',

@@ -43,8 +43,8 @@
           </el-table-column>
           <el-table-column prop="state" :formatter="stateFilter" label="状态" width="180" sortable show-overflow-tooltip>
           </el-table-column>
-          <!-- <el-table-column prop="now" :formatter="nowFilter" label="当前阶段" width="180" show-overflow-tooltip>
-          </el-table-column> -->
+          <el-table-column prop="now" :formatter="nowFilter" label="当前阶段" width="180" show-overflow-tooltip>
+          </el-table-column>
           <el-table-column label="操作" show-overflow-tooltip width="200" fixed="right">
             <template slot-scope="scope">
               <el-button size="mini" type="primary" @click="handleEdit(scope.$index, scope.row)"
@@ -382,7 +382,122 @@ export default {
         return '已完成'
       }
     },
-    
+    nowFilter(row){
+      // console.log('-------row',row)
+      if(row.taskType == 2){
+        if(row.now == 0){
+          return '等待任务'
+        }else if(row.now == 1){
+          return '任务开始，前往挂载点'
+        }else if(row.now == 2){
+          return '到达挂载点，挂钩开始'
+        }else if(row.now == 3){
+          return '挂钩结束，前往安装点'
+        }else if(row.now == 4){
+          return '到达安装点，卸钩开始'
+        }else if(row.now == 5){
+          return '卸钩结束，前往安装点'
+        }
+      }else if(row.taskType == 3){
+        if(row.now == 0){
+          return '等待任务'
+        }else if(row.now == 1){
+          return '无人驾驶前往挂载点'
+        }else if(row.now == 2){
+          return '无人驾驶到位，展开支腿'
+        }else if(row.now == 3){
+          return '开始自动吊装到挂载点'
+        }else if(row.now == 4){
+          return '自动吊装到位挂载点，开始挂钩'
+        }else if(row.now == 5){
+          return '挂钩结束，收起支腿'
+        }else if(row.now == 6){
+          return '恢复无人驾驶姿态'
+        }else if(row.now == 7){
+          return '无人驾驶前往目标点'
+        }else if(row.now == 8){
+          return '无人驾驶到位目标点，展开支腿'
+        }else if(row.now == 9){
+          return '开始自动吊装到目标点'
+        }else if(row.now == 10){
+          return '自动吊装到位目标点，卸钩开始'
+        }else if(row.now == 11){
+          return '卸钩结束，收起支腿'
+        }
+      }else if(row.taskType == 4){
+        if(row.now == 0){
+          return '等待任务'
+        }else if(row.now == 1){
+          return '挖沟中'
+        }else if(row.now == 2){
+          return '卸载结束，任务完成'
+        }
+      }else if(row.taskType == 5){
+        if(row.now == 0){
+          return '等待任务'
+        }else if(row.now == 1){
+          return '扫描中'
+        }else if(row.now == 2){
+          return '扫描结束'
+        }
+      }else if(row.taskType == 6){
+        if(row.now == 0){
+          return '等待任务'
+        }else if(row.now == 1){
+          return '行驶至目标点'
+        }else if(row.now == 2){
+          return '到达目标点，展臂'
+        }else if(row.now == 3){
+          return '展臂完成，等待搅拌车对接'
+        }else if(row.now == 4){
+          return '搅拌车对接完成，开始泵送'
+        }else if(row.now == 5){
+          return '泵送完成，收臂'
+        }else if(row.now == 6){
+          return '手臂完成，任务完成'
+        }
+      }else if(row.taskType == 7){
+        if(row.now == 0){
+          return '等待任务'
+        }else if(row.now == 1){
+          return '行驶至泵车位置，开始对接'
+        }else if(row.now == 2){
+          return '对接泵车完成，开始运输'
+        }else if(row.now == 3){
+          return '任务完成'
+        }
+      }else if(row.taskType == 8){
+        if(row.now == 0){
+          return '等待任务'
+        }else if(row.now == 1){
+          return '自动驾驶结束，吸附板材开始'
+        }else if(row.now == 2){
+          return '吸附板材完成，框架寻位开始'
+        }else if(row.now == 3){
+          return '框架寻位完成，安装板材开始'
+        }else if(row.now == 4){
+          return '安装板材完成，臂架回位'
+        }else if(row.now == 5){
+          return '任务结束'
+        }
+      }else if(row.taskType == 9){
+        if(row.now == 0){
+          return '等待任务'
+        }else if(row.now == 1){
+          return '倒运中'
+        }else if(row.now == 2){
+          return '卸载结束，任务完成'
+        }
+      }else if(row.taskType == 10){
+        if(row.now == 0){
+          return '等待任务'
+        }else if(row.now == 1){
+          return '刷坡中'
+        }else if(row.now == 2){
+          return '卸载结束，任务完成'
+        }
+      }
+    },  
   }
 }
 </script>

@@ -851,7 +851,7 @@ export default {
                     value: 3,
                 },
                 {
-                    label: '自动吊装到位挂载点。开始挂钩',
+                    label: '自动吊装到位挂载点，开始挂钩',
                     value: 4,
                 },
                 {

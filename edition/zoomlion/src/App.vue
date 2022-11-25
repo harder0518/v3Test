@@ -7,10 +7,12 @@
 
 <script>
 import Layout from '@/views/Layout'
+import Login from '@/views/Login/Login.vue'
 export default {
   name: 'app',
   components: {
     Layout,
+    Login
   }
 }
 </script>

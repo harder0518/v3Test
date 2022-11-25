@@ -94,10 +94,10 @@
               </el-form-item>
           </el-form>
           <!-- 弹框底部区域 -->
-          <span slot="footer" class="dialog-footer">
-              <el-button @click="clearForm">取 消</el-button>
-              <el-button type="primary" @click="submitForm">确 定</el-button>
-          </span>
+        <span slot="footer" class="dialog-footer">
+            <el-button type="info" @click="clearForm" icon="el-icon-close">关闭</el-button>
+            <el-button type="primary" @click="submitForm" icon="el-icon-document-checked">保存</el-button>
+        </span>
       </el-dialog>
       <el-dialog width="70%" title="选择" :visible.sync="flag" :before-close="back" append-to-body>
           <el-table :data="flagData" style="width: 100%" @select="select" @select-all="selectAll" ref="flagData"

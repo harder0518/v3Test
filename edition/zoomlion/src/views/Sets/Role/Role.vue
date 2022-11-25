@@ -1,80 +1,65 @@
 <template>
   <div class="list">
-      <template>
-        <el-table 
-        :data="tableData" 
-        border 
-        height="100%" 
-        style="width: 100%" 
-        >
-          <el-table-column 
-            prop="user" 
-            label="角色名" 
-            width="600px" 
-            :filters="filters" 
-            :filter-method="filterHandler" 
-            sortable
-            show-overflow-tooltip
-            >
-          </el-table-column>
-          <el-table-column prop="userCode" width="600px" label="角色编码" sortable show-overflow-tooltip>
-          </el-table-column>
-          <el-table-column label="操作" show-overflow-tooltip>
-            <template slot-scope="scope">
-              <el-button 
-                size="mini" 
-                type="primary" 
-                @click="lookUser(scope.$index, scope.row)" 
-                style="margin-right:20px"
-                icon="el-icon-edit"
-                >查看用户
-              </el-button>
-            </template>
-          </el-table-column>
-        </el-table>
-      </template>
-      <ViewPage />
-    </div>
-    
+    <el-table :data="tableData" border height="100%" style="width: 100%">
+      <el-table-column prop="user" label="角色名" width="600px" sortable show-overflow-tooltip>
+      </el-table-column>
+      <el-table-column prop="userCode" width="600px" label="角色编码" sortable show-overflow-tooltip>
+      </el-table-column>
+      <el-table-column label="操作" show-overflow-tooltip>
+        <template slot-scope="scope">
+          <el-button size="mini" type="primary" @click="lookUser(scope.$index, scope.row)" style="margin-right:20px"
+            icon="el-icon-edit">查看用户
+          </el-button>
+        </template>
+      </el-table-column>
+    </el-table>
+    <RoleBox ref="dialog" :title="title" />
+  </div>
 </template>
 
 <script>
+import RoleBox from './RoleBox/RoleBox.vue';
 export default {
-data(){
-    return{
-        tableData:[
-            {
-                user:'任务管理员',
-                userCode:'TaskManager'
-            },
-            {
-                user:'构件管理员',
-                userCode:'PrefabManager'
-            },
-            {
-                user:'设备管理员',
-                userCode:'MachineManager'
-            },
-            {
-                user:'普通用户',
-                userCode:'Normal'
-            },
-            {
-                user:'区域管理员',
-                userCode:'AreaManager'
-            },
-            {
-                user:'超级管理员',
-                userCode:'Administrator'
-            },
-        ]
-    }
-},
-methods:{
-    lookUser(index,row){
-
-    }
-}
+    components: { RoleBox },
+    data() {
+        return {
+            title: "",
+            tableData: [
+                {
+                    user: "任务管理员",
+                    userCode: "TaskManager"
+                },
+                {
+                    user: "构件管理员",
+                    userCode: "PrefabManager"
+                },
+                {
+                    user: "设备管理员",
+                    userCode: "MachineManager"
+                },
+                {
+                    user: "普通用户",
+                    userCode: "Normal"
+                },
+                {
+                    user: "区域管理员",
+                    userCode: "AreaManager"
+                },
+                {
+                    user: "超级管理员",
+                    userCode: "Administrator"
+                },
+            ]
+        };
+    },
+    methods: {
+        lookUser(index, row) {
+            console.log("-------row", row);
+            //  打开弹窗
+            this.$refs.dialog.dialogVisible = true;
+            this.title = "角色《" + row.user + "》用户";
+        }
+    },
 }
 </script>
 
@@ -102,6 +87,7 @@ methods:{
 }
 ::v-deep .el-table--border {
   border: 1px solid #004f8a;
+  border-right: none;
 }
 ::v-deep .el-table th.is-leaf {
   // border: 1px solid #004f8a;

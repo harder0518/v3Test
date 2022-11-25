@@ -7,6 +7,7 @@
                 <el-table-column prop="name"  label="名称" align="center" width="650" />
                 <el-table-column prop="taskType" :formatter="filterType" label="类型" align="center" />
             </el-table>
+            <!-- 弹框的底部 -->
             <span slot="footer" class="dialog-footer">
                 <el-button type="info" @click="closeSort" icon="el-icon-close">关闭</el-button>
                 <el-button type="primary" @click="saveSort" icon="el-icon-document-checked">保存排序</el-button>

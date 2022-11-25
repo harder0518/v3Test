@@ -31,6 +31,7 @@
     
     <style lang="less" scoped>      
     .layout{
+        // background-image: url('@/assets/imgs/bg.jpg');
             .sidebar{
             background: #001030 !important;
             position: fixed;

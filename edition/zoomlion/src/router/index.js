@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 import Layout from '@/views/Layout'
+import Login from '@/views/Login/Login.vue';
 
 const Home = ()=>import('@/views/Home/Home.vue')
 const Task  = ()=>import('@/views/Task/Task')
@@ -18,7 +19,7 @@ Vue.use(VueRouter)
 
 const routes = [
   {
-    path:'',
+    path:'/',
     component:Layout,
     children:[
       {
@@ -67,6 +68,11 @@ const routes = [
         component:Nature,
       }
     ]
+  },
+  {
+    path:'/login',
+    name:'Login',
+    component:Login
   }
 ]
 

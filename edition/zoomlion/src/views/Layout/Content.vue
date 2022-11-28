@@ -73,11 +73,11 @@ export default {
     // 当当前路由是首页时，添加首页到store，并设置激活状态
     
     if (this.$route.path !== '' && this.$route.path !== '/') {
-    //   this.$store.commit('MenuLink/add_tabs', {route: '/' , name: '智能调度台'})
+      this.$store.commit('MenuLink/add_tabs', {route: '/' , name: '智能调度台'})
       this.$store.commit('MenuLink/add_tabs', {route: this.$route.path , name: this.$route.name })
       this.$store.commit('MenuLink/set_active_index', this.$route.path)   
     //   console.log(this.openTab)   
-    } else {
+    } else if(this.openTab == ''){
       this.$store.commit('MenuLink/add_tabs', {route: '/', name: '智能调度台'})
       this.$store.commit('MenuLink/set_active_index', '/')      
     //   console.log(this.openTab)
@@ -103,18 +103,7 @@ export default {
 <style lang="less" scoped>
 .tabs{
     background: #001030;
-    // border: none;
 }
-// .el-tab-pane:hover {
-//   background: #006cd4 !important;
-//   color: #fff !important;
-//   border-radius: 10px;
-// }
-// .el-tab-pane.is-active {
-//   background: #006cd4 !important;
-//   color: #fff !important;
-//   border-radius: 10px;
-// }
 ::v-deep.el-tabs--card>.el-tabs__header {
     border-bottom: 1px solid #004f8a;
     border-right: 1px solid #004f8a;

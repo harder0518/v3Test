@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
 import MenuLink from './Modules/MenuLink'
+import UserTab from './Modules/UserTab';
 Vue.use(Vuex)
 
 export default new Vuex.Store({
@@ -13,6 +14,7 @@ export default new Vuex.Store({
   actions: {
   },
   modules: {
-    MenuLink
+    MenuLink,
+    UserTab
   }
 })

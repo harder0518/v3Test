@@ -126,7 +126,8 @@ export default {
           user:'123',
           name: 'area1',
           time:'',
-          explain:''
+          explain:'',
+          password:'123'
         },{
           user:'11111',
           name: 'area2',
@@ -194,12 +195,14 @@ export default {
       this.title = '新建用户'
       this.isEdit = false
     },
-    // 接收来自子组件AreaBox的列表
+    // 接收来自子组件的列表
     addList(val) {
       // 给表单进行添加
       if (!this.isEdit) {
         this.tableData.unshift(val)
         this.list = this.tableData
+        this.$store.state.UserTab.Users = this.tableData
+        console.log('-------USers',this.$store.state.UserTab.Users)
       }
       this.isEdit = false
     },

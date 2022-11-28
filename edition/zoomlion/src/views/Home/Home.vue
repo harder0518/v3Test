@@ -66,7 +66,7 @@
       </div>
     </div>
     <div class="bottom">
-      <div class="right">
+      <div class="left">
         <div class="RightHead">设备类型</div>
         <div class="RightList">
           <el-tree 
@@ -74,12 +74,18 @@
             :data="data" 
             show-checkbox 
             node-key="id" 
-            :props="defaultProps">
+            :props="defaultProps"
+            @check-change="checkBox"
+            >
           </el-tree>
         </div>
       </div>
-      <div class="middle"></div>
-      <div class="left">
+      <div class="middle">
+        <div v-for="(item,index) in this.midcard" :key="index">
+          <Card :name="item.label"/>
+        </div>
+      </div>
+      <div class="right">
         <div class="LeftHead">
           <div class="nav" :class="{'active':isActive == 0}" @click="finish">今日已完成任务</div>
           <div class="nav" :class="{'active':isActive == 1}" @click="newtask">新建临时任务</div>
@@ -106,9 +112,10 @@
 </template>
 
 <script>
+import Card from './Card/Card.vue';
 import HomeBox from './HomeBox/HomeBox.vue';
 export default {
-  components: { HomeBox },
+  components: { HomeBox, Card },
     data() {
       return {
         title:'',
@@ -195,7 +202,8 @@ export default {
         defaultProps: {
           children: 'children',
           label: 'label'
-        }
+        },
+        midcard:[],
       };
     },
     methods:{
@@ -213,30 +221,28 @@ export default {
       /**
        *     尚未创建可拖动列表
        */
-    //   typeFilter(row) {
-    //   if(row.taskType == 2){
-    //     return '塔机吊装'
-    //   }else if(row.taskType ==3){
-    //     return '起重机吊装'
-    //   }else if(row.taskType ==4){
-    //     return '挖机挖沟'
-    //   }else if(row.taskType ==5){
-    //     return '场地扫描'
-    //   }else if(row.taskType ==6){
-    //     return '泵车泵送'
-    //   }else if(row.taskType ==7){
-    //     return '搅拌车对接'
-    //   }else if(row.taskType ==8){
-    //     return '高机玻璃安装'
-    //   }else if(row.taskType ==9){
-    //     return '挖机倒运'
-    //   }else if(row.taskType ==10){
-    //     return '挖机刷坡'
-    //   }
-    //     return row.taskType;
-    // },
     addList(){
 
+    },
+    checkBox(val,check){
+      if(check){
+        if (val.children != undefined) {
+          val.children.forEach(element => {
+            this.midcard.push(element)
+          });
+        } else {
+          this.midcard.push(val)
+        }
+      }else{
+        if (val.children != undefined) {
+          val.children.forEach(element => {
+            this.midcard.splice(this.midcard.indexOf(element.id),1)
+          });
+        } else {
+          this.midcard.splice(this.midcard.indexOf(val.id),1)
+        }
+      }
+      console.log('----------midcard',this.midcard)
     },
     }
   };
@@ -363,9 +369,9 @@ export default {
   .bottom{
     display: flex;
     margin-top: 20px;
-    .right{
+    .left{
       border: 1px solid #004f8a;
-      background: transparent !important;
+      background: #001030;
       width: 22%;
       height: 100%;
       .RightHead{
@@ -387,9 +393,12 @@ export default {
     .middle{
       margin: 0 15px;
       width: 54%;
-      height: 100%;
+      height: 440px;
+      overflow-y: auto;
+      padding-right: 10px;
+      // overflow: auto;
     }
-    .left{
+    .right{
       background: #001030;
       border: 1px solid #004f8a;
       color: #fff;

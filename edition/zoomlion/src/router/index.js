@@ -21,6 +21,10 @@ const routes = [
   {
     path:'/',
     component:Layout,
+    //路由元信息
+    meta:{
+      isLogin:true
+    },
     children:[
       {
         path:'/',

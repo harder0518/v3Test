@@ -8,9 +8,14 @@ import {
     Option , Table , TableColumn,
     Pagination , DatePicker , Dialog,
     FormItem , Form , TimePicker , 
-    Radio , Message , Tree , Card
+    Radio , Message , Tree , Card,
+    DropdownMenu , DropdownItem , 
+    Dropdown
     } from 'element-ui'
 Vue.prototype.$message = Message
+Vue.use(DropdownMenu)
+Vue.use(DropdownItem)
+Vue.use(Dropdown)
 Vue.use(Card)
 Vue.use(Tree)
 Vue.use(Radio)

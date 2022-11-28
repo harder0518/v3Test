@@ -1,64 +1,149 @@
 <template>
   <div class="content">
-    <iframe src="Layout/1.html" style="width: 100%; height: 800px;" id="tempHtml" ref="tempHtml" frameborder="0"></iframe>
-    <div class="container login">
+    <iframe src="Layout/1.html" style="width: 100%; height: 800px;" id="tempHtml" ref="tempHtml" frameborder="0" ></iframe>
+    <div class="container login" v-show="this.login">
         <form >
             <h1 class="title">欢迎登录</h1>
             <div class="form-item form-input">
-                <i class="fas fa-user-tie"></i>
-                <input asp-for="Username" placeholder="请输入用户名" autocomplete="off" />
+                <i class="el-icon-s-custom"></i>
+                <input v-model="loginForm.user" type="Username" placeholder="请输入用户名" autocomplete="off" />
             </div>
             <div class="form-item form-input">
-                <i class="fas fa-lock"></i>
-                <input asp-for="Password" placeholder="请输入密码" />
+                <i class="el-icon-lock"></i>
+                <input v-model="loginForm.password" type="Password" placeholder="请输入密码" />
             </div>
             <div class="form-item">
                 <div class="remember-check">
-                    <input asp-for="RememberLogin" value="true" checked="checked" />
+                    <input type="checkbox" value="true" checked="checked" />
                     <label for="RememberLogin">自动登录</label>
                 </div>
-                <a href="~/Account/Register" class="register-btn">注册</a>
+                <a href="javascript:;" class="register-btn" @click="Register">注册</a>
+            </div>
+            <div class="err">
+
             </div>
             <div class="form-item">
-                <button type="submit">登录</button>
+                <button type="submit" @click="Loginsubmit">登录</button>
             </div>
         </form>
     </div>
-
-    <!-- <div class="container register">
+    <div class="container register" v-show="this.register">
         <form >
             <h1 class="title">注册</h1>
             <div class="form-item form-input">
-                <i class="fas fa-user-tie"></i>
-                <input asp-for="UserName" placeholder="请输入用户名" autocomplete="off" />
+                <i class="el-icon-s-custom"></i>
+                <input v-model="regForm.user" type="UserName" placeholder="请输入用户名" autocomplete="off" />
             </div>
             <div class="form-item form-input">
-                <i class="fas fa-lock"></i>
-                <input asp-for="Password" placeholder="请输入密码" />
+                <i class="el-icon-lock"></i>
+                <input v-model="regForm.password" type="Password" placeholder="请输入密码" />
             </div>
             <div class="form-item form-input">
-                <i class="fas fa-lock"></i>
-                <input asp-for="ConfirmPassword" placeholder="请输入确认密码" />
+                <i class="el-icon-lock"></i>
+                <input v-model="regForm.Ispassword" type="Password" placeholder="请输入确认密码" />
             </div>
             <div class="form-item">
-                <button type="submit">注册</button>
+                <a href="javascript:;" class="register-btn" @click="Login">返回登录</a>
+            </div>
+            <div class="form-item">
+                <button type="submit" @click="Registersubmit">注册</button>
             </div>
         </form>
-    </div> -->
+    </div>
   </div>
 </template>
 
 <script>
-
+import { mapState , mapMutations } from "vuex";
 export default {
-
+    computed: {
+    ...mapState("UserTab", ["Users"]),
+  },
 data(){
     return{
- 
+        login:true,
+        register:false,
+        loginForm:{
+            user:'admin',
+            password:'1234',    
+        },
+        regForm:{
+            user:'',
+            password:'',
+            Ispassword:'',
+        }
     }
 },
 mounted(){
 
+},
+methods:{
+    ...mapMutations('UserTab',['setUser']),
+    Register(){
+        this.login = false
+        this.register = true
+    },
+    Login(){
+        this.login = true
+        this.register = false
+    },
+    Loginsubmit(){
+        if(this.loginForm.user == ''){
+            this.$message({
+                message: '请输入用户名',
+                type: 'warning'
+            });
+        }else if(this.loginForm.password == ''){
+            this.$message({
+                message: '请输入密码',
+                type: 'warning'
+            });
+        }else if(this.loginForm.user == this.$store.state.UserTab.Users.user && this.loginForm.password == this.$store.state.UserTab.Users.password){
+            //存储本地
+            localStorage.setItem('user',JSON.stringify(this.loginForm))
+            //跳转
+            this.$router.push('/').catch(() => true)
+        }else{
+            this.$message({
+                message: '用户名或密码不正确',
+                type: 'warning'
+            });
+        }
+    },
+    Registersubmit(){
+        if(this.regForm.regUser == ''){
+            this.$message({
+                message: '请输入用户名',
+                type: 'warning'
+            });
+        }else if(this.regForm.regPwd == ''){
+            this.$message({
+                message: '请输入密码',
+                type: 'warning'
+            });
+        }else if(this.regForm.regPwd != this.regForm.regIsPwd){
+            this.$message({
+                message: '确认密码必须与密码一致',
+                type: 'warning'
+            });
+        }else{
+            this.setUser(this.regForm)
+            this.$message({
+                message: '注册成功',
+                type: 'success'
+            });
+            this.login = true
+            this.register = false
+            this.clearFrom()
+        }
+    },
+    clearFrom(){
+        this.regForm = {
+            user:'',
+            password:'',
+            Ispassword:'',
+        }
+    }
 }
 }
 </script>

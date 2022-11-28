@@ -5,6 +5,7 @@ import store from './store'
 import './plugins/element.js'
 import '@/assets/css/base.css'
 import '@/assets/css/clearfix.less'
+import './router/Islogin'
 
 Vue.config.productionTip = false
 

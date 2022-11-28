@@ -12,8 +12,8 @@ export default  {
       mutations: {
         add_tabs (state, data) {
             // console.log(data)
-            console.log(state)
-          state.openTab.push(data)
+            // console.log('------stateopen',state.openTab)
+            state.openTab.push(data)
           
         },
         delete_tabs (state, route) {

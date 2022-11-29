@@ -75,14 +75,14 @@
             show-checkbox 
             node-key="id" 
             :props="defaultProps"
-            @check-change="checkBox"
+            @check="check"
             >
           </el-tree>
         </div>
       </div>
       <div class="middle">
         <div v-for="(item,index) in this.midcard" :key="index">
-          <Card :name="item.label"/>
+          <Card :name="item.label" :type="item.type"/>
         </div>
       </div>
       <div class="right">
@@ -125,78 +125,93 @@ export default {
             id: 1,
             label: '无人塔机',
             children: [{
-              id: 4,
+              id: 11,
               label: '123',
+              type:'1'
             }]
           }, {
             id: 2,
             label: '无人汽车起重机',
             children: [{
-              id: 5,
-              label: '1111'
+              id: 21,
+              label: '1111',
+              type:'2'
             }, {
-              id: 6,
-              label: 'qweq'
+              id: 22,
+              label: 'qweq',
+              type:'2'
             }]
           }, {
             id: 3,
             label: '挂钩机器人',
             children: [{
-              id: 7,
-              label: '自行车'
+              id: 31,
+              label: '自行车',
+              type:'3'
             }, {
-              id: 8,
-              label: '彩色'
+              id: 32,
+              label: '彩色',
+              type:'3'
             }]
           }, {
             id: 4,
             label: '卸钩机器人',
             children: [{
-              id: 5,
-              label: '1111'
+              id: 41,
+              label: '1111',
+              type:'4'
             }, {
-              id: 6,
-              label: 'qweq'
+              id: 42,
+              label: 'qweq',
+              type:'4'
             }]
           },{
             id: 5,
             label: '无人泵车',
             children: [{
-              id: 5,
-              label: '1111'
+              id: 51,
+              label: '1111',
+              type:'5'
             }, {
-              id: 6,
-              label: 'qweq'
+              id: 52,
+              label: 'qweq',
+              type:'5'
             }]
           },{
             id: 6,
             label: '无人挖机',
             children: [{
-              id: 5,
-              label: '1111'
+              id: 61,
+              label: '1111',
+              type:'6'
             }, {
-              id: 6,
-              label: 'qweq'
+              id: 62,
+              label: 'qweq',
+              type:'6'
             }]
           },{
             id: 7,
             label: '无人搅拌车',
             children: [{
-              id: 5,
-              label: '1111'
+              id: 71,
+              label: '1111',
+              type:'7'
             }, {
-              id: 6,
-              label: 'qweq'
+              id: 71,
+              label: 'qweq',
+              type:'7'
             }]
           },{
             id: 8,
             label: '玻璃安装高机',
             children: [{
-              id: 5,
-              label: '1111'
+              id: 81,
+              label: '1111',
+              type:'8'
             }, {
-              id: 6,
-              label: 'qweq'
+              id: 82,
+              label: 'qweq',
+              type:'8'
             }]
           },],
         defaultProps: {
@@ -204,47 +219,47 @@ export default {
           label: 'label'
         },
         midcard:[],
+        svgType:''
       };
     },
-    methods:{
-      finish(){
-        this.isActive = 0
-      },
-      newtask(){
-        this.isActive = 1
-      },
-      build(){
-        //打开弹窗
+  methods: {
+    finish() {
+      this.isActive = 0
+    },
+    newtask() {
+      this.isActive = 1
+    },
+    build() {
+      //打开弹窗
       this.$refs.dialog.dialogVisible = true;
       this.title = '新建临时任务'
-      },
-      /**
-       *     尚未创建可拖动列表
-       */
-    addList(){
+    },
+    /**
+     *     尚未创建可拖动列表
+     */
+    addList() {
 
     },
-    checkBox(val,check){
-      if(check){
-        if (val.children != undefined) {
-          val.children.forEach(element => {
-            this.midcard.push(element)
+    check(ele, val) {
+      console.log('-----------check1',val)
+      let arr = []
+      if (ele) {
+        if (val.checkedNodes) {
+          val.checkedNodes.forEach(ele => {
+            if (!ele.children) {
+              arr.push(ele)
+            }
           });
-        } else {
-          this.midcard.push(val)
-        }
-      }else{
-        if (val.children != undefined) {
-          val.children.forEach(element => {
-            this.midcard.splice(this.midcard.indexOf(element.id),1)
-          });
-        } else {
-          this.midcard.splice(this.midcard.indexOf(val.id),1)
         }
       }
-      console.log('----------midcard',this.midcard)
+      this.midcard = arr
+      console.log('-------midcard',this.midcard)
     },
-    }
+    // node(a,b,c){
+    //   console.log('---a',a,'---b',b)
+    //   b.checked = true
+    // },
+  }
   };
 </script>
 

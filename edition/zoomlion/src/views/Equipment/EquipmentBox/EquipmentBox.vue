@@ -178,6 +178,9 @@ import FormModule from './FormModule.vue';
     };
 </script>
 
-<style>
-
+<style lang="less" scoped>
+::v-deep .el-dialog>.el-dialog__body{
+  height: 50vh;
+  overflow: auto;
+}
 </style>

@@ -560,7 +560,11 @@ methods:{
 </script>
   
 <style lang="less" scoped>
-  .demo-ruleForm{
+::v-deep .el-dialog>.el-dialog__body{
+  height: 50vh;
+  overflow: auto;
+}
+.demo-ruleForm{
             display: flex;
             flex-wrap: wrap;
             .el-form{

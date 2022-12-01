@@ -13,7 +13,7 @@ import {
     Dropdown , MessageBox
     } from 'element-ui'
 Vue.prototype.$message = Message
-Vue.prototype.$confirm = MessageBox
+Vue.prototype.$confirm = MessageBox.confirm
 // Vue.use(MessageBox)
 Vue.use(DropdownMenu)
 Vue.use(DropdownItem)

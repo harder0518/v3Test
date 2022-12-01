@@ -82,7 +82,7 @@
       </div>
       <div class="middle">
         <div v-for="(item,index) in this.midcard" :key="index">
-          <Card :name="item.label" :type="item.type"/>
+          <Card :item="item" :name="item.label" :type="item.type" @retList="retList" @Remove="Remove"/>
         </div>
       </div>
       <div class="right">
@@ -92,16 +92,22 @@
         </div>
         <div class="LeftTable">
           <div class="finish" v-show="this.isActive == 0">
-          <div class="list">
-            
-          </div>
+            <div class="lists">
+              <div class="">
+              </div>
+            </div>
+  
         </div>
         <div class="nestask" v-show="this.isActive == 1">
           <div class="head">
             <el-button icon="el-icon-plus" @click="build">创建任务</el-button>
           </div>
           <div class="list">
-
+            <draggable class="draggable-list" :list="list" group="my-group" :move="onMove">
+              <div class="list-item" v-for="element in list" :key="element.__ob__.dep.id">
+                <span>待分配</span>{{ element.name }}
+              </div>
+          </draggable>
           </div>
         </div>
         </div>
@@ -114,8 +120,9 @@
 <script>
 import Card from './Card/Card.vue';
 import HomeBox from './HomeBox/HomeBox.vue';
+import draggable from "vuedraggable";
 export default {
-  components: { HomeBox, Card },
+  components: { HomeBox, Card , draggable},
     data() {
       return {
         title:'',
@@ -127,19 +134,34 @@ export default {
             children: [{
               id: 11,
               label: '123',
-              type:'1'
+              type:'1',
+              list1:[
+                { 
+                  name:'无人塔机' ,
+                }
+              ],
+              now:'2',
+              executing:'塔机1'
             }]
           }, {
             id: 2,
             label: '无人汽车起重机',
             children: [{
               id: 21,
-              label: '1111',
-              type:'2'
+              label: '无人汽车起重机1',
+              type:'2',
+              list1:[
+                { name:'无人汽车起重机1' }
+              ],
+              now:'3',
             }, {
               id: 22,
-              label: 'qweq',
-              type:'2'
+              label: '无人汽车起重机2',
+              type:'2',
+              list1:[
+                { name:'无人汽车起重机2' }
+              ],
+              now:'6',
             }]
           }, {
             id: 3,
@@ -147,71 +169,119 @@ export default {
             children: [{
               id: 31,
               label: '自行车',
-              type:'3'
+              type:'3',
+              list1:[
+                { name:'自行车' }
+              ],
+              now:'3',
             }, {
               id: 32,
               label: '彩色',
-              type:'3'
+              type:'3',
+              list1:[
+                { name:'彩色自行车' }
+              ],
+              now:'1',
             }]
           }, {
             id: 4,
             label: '卸钩机器人',
             children: [{
               id: 41,
-              label: '1111',
-              type:'4'
+              label: '卸钩root1',
+              type:'4',
+              list1:[
+                { name:'卸钩root1' }
+              ],
+              now:'0',
             }, {
               id: 42,
-              label: 'qweq',
-              type:'4'
+              label: '卸钩root2',
+              type:'4',
+              list1:[
+                { name:'卸钩root2' }
+              ],
+              now:'1',
             }]
           },{
             id: 5,
             label: '无人泵车',
             children: [{
               id: 51,
-              label: '1111',
-              type:'5'
+              label: '无人泵车1',
+              type:'5',
+              list1:[
+                { name:'无人泵车1' }
+              ],
+              now:'2',
             }, {
               id: 52,
-              label: 'qweq',
-              type:'5'
+              label: '无人泵车2',
+              type:'5',
+              list1:[
+                { name:'无人泵车2' }
+              ],
+              now:'1',
             }]
           },{
             id: 6,
             label: '无人挖机',
             children: [{
               id: 61,
-              label: '1111',
-              type:'6'
+              label: '无人挖机1',
+              type:'6',
+              list1:[
+                { name:'无人挖机1' }
+              ],
+              now:'0',
             }, {
               id: 62,
-              label: 'qweq',
-              type:'6'
+              label: '无人挖机2',
+              type:'6',
+              list1:[
+                { name:'无人挖机2' }
+              ],
+              now:'1',
             }]
           },{
             id: 7,
             label: '无人搅拌车',
             children: [{
               id: 71,
-              label: '1111',
-              type:'7'
+              label: '无人搅拌车1',
+              type:'7',
+              list1:[
+                { name:'无人搅拌车1' }
+              ],
+              now:'2',
             }, {
               id: 71,
-              label: 'qweq',
-              type:'7'
+              label: '无人搅拌车2',
+              type:'7',
+              list1:[
+                { name:'无人搅拌车2' }
+              ],
+              now:'1',
             }]
           },{
             id: 8,
             label: '玻璃安装高机',
             children: [{
               id: 81,
-              label: '1111',
-              type:'8'
+              label: '玻璃安装高机1',
+              type:'8',
+              list1:[
+                { name:'玻璃安装高机1' }
+              ],
+              now:'2',
             }, {
               id: 82,
-              label: 'qweq',
-              type:'8'
+              label: '玻璃安装高机2',
+              type:'8',
+              list1:[
+                { name:'玻璃安装高机2' }
+              ],
+              now:'0',
             }]
           },],
         defaultProps: {
@@ -219,7 +289,9 @@ export default {
           label: 'label'
         },
         midcard:[],
-        svgType:''
+        svgType:'',
+        list:[],
+        draIndex:'',  //定义拖拽列表下标
       };
     },
   methods: {
@@ -237,11 +309,11 @@ export default {
     /**
      *     尚未创建可拖动列表
      */
-    addList() {
-
+    addList(val) {
+      this.list.push(val) 
+      console.log('--------list',this.list)
     },
     check(ele, val) {
-      console.log('-----------check1',val)
       let arr = []
       if (ele) {
         if (val.checkedNodes) {
@@ -255,10 +327,19 @@ export default {
       this.midcard = arr
       console.log('-------midcard',this.midcard)
     },
-    // node(a,b,c){
-    //   console.log('---a',a,'---b',b)
-    //   b.checked = true
-    // },
+    onMove(val){
+      // console.log('--------move',val)
+      this.draIndex = val.draggedContext.index
+    },
+    retList(val){
+      // console.log('----------retList',val)
+      this.list.push(val)
+    },
+    Remove(val){
+      // console.log('---------remove',val)
+      // console.log('---------list',this.list)
+      this.list = this.list.filter(item => item.__ob__.dep.id != val )
+    }
   }
   };
 </script>
@@ -441,6 +522,17 @@ export default {
         }
       }
     }
+  }
+}
+.list-item{
+  height: 50px;
+  line-height: 50px;
+  background: #000b21;
+  margin: 10px;
+  span{
+    padding: 10px;
+    margin-right: 8px;
+    background: #027db4;
   }
 }
 ::v-deep .el-tree {

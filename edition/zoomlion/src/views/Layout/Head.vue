@@ -127,29 +127,23 @@ export default {
     font-weight: bold;
     overflow: hidden;
     padding: 0 20px;
-    // position: relative;
     height: 50px;
-    line-height: 50px;
-    .left{
-        float: left;
-        // height: 50px;
-        .iconfont{
-            padding: 5px 8px;
-            background: #aadb1e;
-            border-radius: 5px;
-            // transform: .5s;
-            // .iconfont:active{
-            //     transform: rotateZ(90deg);
-            // }
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+        .left{
+            .iconfont{
+                padding: 5px 8px;
+                background: #aadb1e;
+                border-radius: 5px;
+            }
+            img{
+                width: 40%;
+                padding-left: 15px;
+                vertical-align: middle;
+            }
         }
-        img{
-            width: 40%;
-            padding-left: 15px;
-            // line-height: 50px;
-        }
-    }
     .right{
-        float: right;
         .el-dropdown-link{
             color: #fff;
             display: flex;

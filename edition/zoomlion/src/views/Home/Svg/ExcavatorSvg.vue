@@ -1,87 +1,482 @@
 <template>
-  <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="none" x="0px" y="0px" viewBox="0 0 500 100">
-    <defs>
-        <g id="Excavator_G_6">
-            <path class="path-excavator" d="M.44,9.77C.81,8.06,1.73,6.71,3.26,6.71H6.35c0-.78,0-1.58,0-2.37,0-1.09,0-2.18,0-3.25A.83.83,0,0,1,7.2.27h0c1.57,0,3.68,0,5.58,0h2.44A.82.82,0,0,1,16,.73C17.09,2.49,18.51,5,19.72,7.09l.74,1.3,1.79-2.5c.94-1.33,1.9-2.64,2.55-3.53A2.65,2.65,0,0,1,27.11,1a3.51,3.51,0,0,1,2.25,1.46l4.29,5a.86.86,0,0,1,0,1c-.26.39-.44.72-.65,1.07a18.46,18.46,0,0,1-1.21,1.91.83.83,0,0,1-1.15.18,1.14,1.14,0,0,1-.22-.22l-1-1.24c-.67-.85-1.35-1.7-2.07-2.57-.21-.26-.17-.44-.23-.41A6.18,6.18,0,0,0,26,8.79l-4.91,7.53a.86.86,0,0,1-.71.37c-5.67.09-11.42,0-17.1,0C1.77,16.69.82,15.3.45,13.53a9,9,0,0,1-.2-1.89A9.41,9.41,0,0,1,.44,9.77ZM9,7.11a.83.83,0,0,0,.84.83h5.8A.79.79,0,0,0,16,7.83a.82.82,0,0,0,.31-1.12l-2-3.57a.83.83,0,0,0-.76-.5H9.83A.84.84,0,0,0,9,3.47Z" />
-            <path class="path-excavator" d="M25.76,18.42a9.29,9.29,0,0,0,4.14-1.68,5.5,5.5,0,0,0,1.76-3.64.67.67,0,0,1,.15-.37L34,9.31a.81.81,0,0,1,1.15-.24.87.87,0,0,1,.11.09c2.35,2,4.14,4.46,3.46,7.73a6.19,6.19,0,0,1-1.39,2.79,7,7,0,0,1-2.5,1.93c-2.6,1.18-6.11,1-9.48-1.73a.83.83,0,0,1-.13-1.16A.85.85,0,0,1,25.76,18.42Z" />
-            <path class="path-excavator" d="M10.47,20.09a1.4,1.4,0,0,1,1.39,1.39,1.38,1.38,0,0,1-1.39,1.38,1.37,1.37,0,0,1-1.38-1.38A1.38,1.38,0,0,1,10.47,20.09Z" />
-            <path class="path-excavator" d="M14.56,20.09a1.39,1.39,0,1,1-1.39,1.39A1.4,1.4,0,0,1,14.56,20.09Z" />
-            <path class="path-excavator" d="M2.62,18.78s0,0,0,0a3.94,3.94,0,0,1,2.76-1.15H19.62a3.91,3.91,0,0,1,2.76,1.15,3.85,3.85,0,0,1,0,5.43s0,0,0,.06a3.9,3.9,0,0,1-2.76,1.14H5.41a3.91,3.91,0,0,1-2.7-1.08l-.06-.06a3.89,3.89,0,0,1-1.14-2.75A3.84,3.84,0,0,1,2.62,18.78Zm1.22,4.27,0,0a2.19,2.19,0,0,0,1.54.63H19.62a2.24,2.24,0,0,0,1.58-.66,0,0,0,0,0,0,0,2.17,2.17,0,0,0,.63-1.53,2.22,2.22,0,0,0-2.24-2.22H5.41a2.21,2.21,0,0,0-1.57.64l0,0a2.21,2.21,0,0,0-.63,1.54A2.18,2.18,0,0,0,3.84,23.05Z" />
-            <path class="path-excavator" d="M6.37,20.09a1.39,1.39,0,0,1,1.39,1.39,1.39,1.39,0,0,1-2.78,0A1.4,1.4,0,0,1,6.37,20.09Z" />
-            <path class="path-excavator" d="M18.66,20.09a1.4,1.4,0,0,1,1.39,1.39,1.38,1.38,0,0,1-1.39,1.38,1.37,1.37,0,0,1-1.38-1.38A1.38,1.38,0,0,1,18.66,20.09Z" />
-        </g>
-
-        <path id="Excavator_Path_1" stroke="#999999" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="
-            M 39.7 70.8
-            L 39.7 28.3 458.8 28.3 458.65 71.1 39.7 70.8 Z" />
-    </defs>
-
-    <g transform="matrix( 1, 0, 0, 1, 0,0) ">
-        <use xlink:href="#Excavator_Path_1" />
-    </g>
-
-    <g transform="matrix(1,0,0,1,-53,0)" >
-        <path fill="#FFCC00" stroke="none" d="
-            M 110.5 65.35
-            Q 108.3 63.05 105.2 63.05
-            L 79.9 63.05
-            Q 76.85 63.05 74.7 65.35 72.5 67.75 72.5 71.1 72.5 74.45 74.7 76.75 76.85 79.15 79.9 79.15
-            L 105.2 79.15
-            Q 108.3 79.15 110.5 76.75 112.65 74.45 112.65 71.1 112.65 67.75 110.5 65.35 Z" />
-        <g transform="matrix(1, 0, 0, 1, 80,73) ">
-            <text writing-mode="lr">
-                <tspan x="0" y="0" baseline-shift="0%" font-family="等线" font-weight="bold" font-size="6.5" fill="#000000" xml:space="preserve">等待任务</tspan>
-            </text>
-        </g>
-    </g>
-
-    <g transform="matrix(1,0,0,1,225,0)" >
-        <path fill="#AACE39" stroke="none" d="
-            M 110.5 65.35
-            Q 108.3 63.05 105.2 63.05
-            L 79.9 63.05
-            Q 76.85 63.05 74.7 65.35 72.5 67.75 72.5 71.1 72.5 74.45 74.7 76.75 76.85 79.15 79.9 79.15
-            L 105.2 79.15
-            Q 108.3 79.15 110.5 76.75 112.65 74.45 112.65 71.1 112.65 67.75 110.5 65.35 Z" />
-        <g transform="matrix(1, 0, 0, 1, 86, 73) ">
-            <text writing-mode="lr">
-                <tspan x="0" y="0" baseline-shift="0%" font-family="等线" font-weight="bold" font-size="6.5" fill="#000000" xml:space="preserve">刷坡</tspan>
-            </text>
-        </g>
-    </g>
-
-    <g transform="matrix(1,0,0,1,366,0)" >
-        <path fill="#AACE39" stroke="none" d="
-            M 110.5 65.35
-            Q 108.3 63.05 105.2 63.05
-            L 79.9 63.05
-            Q 76.85 63.05 74.7 65.35 72.5 67.75 72.5 71.1 72.5 74.45 74.7 76.75 76.85 79.15 79.9 79.15
-            L 105.2 79.15
-            Q 108.3 79.15 110.5 76.75 112.65 74.45 112.65 71.1 112.65 67.75 110.5 65.35 Z" />
-        <g transform="matrix(1, 0, 0, 1, 86, 73) ">
-            <text writing-mode="lr">
-                <tspan x="0" y="0" baseline-shift="0%" font-family="等线" font-weight="bold" font-size="6.5" fill="#000000" xml:space="preserve">卸载</tspan>
-            </text>
-        </g>
-    </g>
-
-    <g transform="matrix(0.5,0,0,0.5,33,43)" >
-        <use xlink:href="#Excavator_G_6" />
-    </g>
-</svg>
+  <div class="card">
+    <div class="right">
+        <div class="top">
+            <div class="top-left">
+                <input type="checkbox" value="false"><span>{{name}}</span>
+            </div>
+            <div class="top-right">
+                <span>设备正常</span>
+                <a  @click="openTask" >
+                    <span v-show="this.task == 0" style="color:green" class="el-icon-video-play">发布任务</span>
+                    <span v-show="this.task == 1" style="color:red" class="el-icon-video-pause">停止任务</span>
+                </a>
+                <a  @click="openStop" >
+                    <span v-show="this.stop == 1" style="color:green" class="el-icon-video-play">开始任务</span>
+                    <span v-show="this.stop == 0" style="color:red" class="el-icon-video-pause">紧急停止</span>
+                </a>
+                
+            </div>
+        </div>
+      <div class="mid">
+          <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink"
+              preserveAspectRatio="none" x="0px" y="0px" viewBox="0 0 500 100">
+              <defs>
+                  <g id="Excavator_G_6">
+                      <path class="path-excavator"
+                          d="M.44,9.77C.81,8.06,1.73,6.71,3.26,6.71H6.35c0-.78,0-1.58,0-2.37,0-1.09,0-2.18,0-3.25A.83.83,0,0,1,7.2.27h0c1.57,0,3.68,0,5.58,0h2.44A.82.82,0,0,1,16,.73C17.09,2.49,18.51,5,19.72,7.09l.74,1.3,1.79-2.5c.94-1.33,1.9-2.64,2.55-3.53A2.65,2.65,0,0,1,27.11,1a3.51,3.51,0,0,1,2.25,1.46l4.29,5a.86.86,0,0,1,0,1c-.26.39-.44.72-.65,1.07a18.46,18.46,0,0,1-1.21,1.91.83.83,0,0,1-1.15.18,1.14,1.14,0,0,1-.22-.22l-1-1.24c-.67-.85-1.35-1.7-2.07-2.57-.21-.26-.17-.44-.23-.41A6.18,6.18,0,0,0,26,8.79l-4.91,7.53a.86.86,0,0,1-.71.37c-5.67.09-11.42,0-17.1,0C1.77,16.69.82,15.3.45,13.53a9,9,0,0,1-.2-1.89A9.41,9.41,0,0,1,.44,9.77ZM9,7.11a.83.83,0,0,0,.84.83h5.8A.79.79,0,0,0,16,7.83a.82.82,0,0,0,.31-1.12l-2-3.57a.83.83,0,0,0-.76-.5H9.83A.84.84,0,0,0,9,3.47Z" />
+                      <path class="path-excavator"
+                          d="M25.76,18.42a9.29,9.29,0,0,0,4.14-1.68,5.5,5.5,0,0,0,1.76-3.64.67.67,0,0,1,.15-.37L34,9.31a.81.81,0,0,1,1.15-.24.87.87,0,0,1,.11.09c2.35,2,4.14,4.46,3.46,7.73a6.19,6.19,0,0,1-1.39,2.79,7,7,0,0,1-2.5,1.93c-2.6,1.18-6.11,1-9.48-1.73a.83.83,0,0,1-.13-1.16A.85.85,0,0,1,25.76,18.42Z" />
+                      <path class="path-excavator"
+                          d="M10.47,20.09a1.4,1.4,0,0,1,1.39,1.39,1.38,1.38,0,0,1-1.39,1.38,1.37,1.37,0,0,1-1.38-1.38A1.38,1.38,0,0,1,10.47,20.09Z" />
+                      <path class="path-excavator" d="M14.56,20.09a1.39,1.39,0,1,1-1.39,1.39A1.4,1.4,0,0,1,14.56,20.09Z" />
+                      <path class="path-excavator"
+                          d="M2.62,18.78s0,0,0,0a3.94,3.94,0,0,1,2.76-1.15H19.62a3.91,3.91,0,0,1,2.76,1.15,3.85,3.85,0,0,1,0,5.43s0,0,0,.06a3.9,3.9,0,0,1-2.76,1.14H5.41a3.91,3.91,0,0,1-2.7-1.08l-.06-.06a3.89,3.89,0,0,1-1.14-2.75A3.84,3.84,0,0,1,2.62,18.78Zm1.22,4.27,0,0a2.19,2.19,0,0,0,1.54.63H19.62a2.24,2.24,0,0,0,1.58-.66,0,0,0,0,0,0,0,2.17,2.17,0,0,0,.63-1.53,2.22,2.22,0,0,0-2.24-2.22H5.41a2.21,2.21,0,0,0-1.57.64l0,0a2.21,2.21,0,0,0-.63,1.54A2.18,2.18,0,0,0,3.84,23.05Z" />
+                      <path class="path-excavator"
+                          d="M6.37,20.09a1.39,1.39,0,0,1,1.39,1.39,1.39,1.39,0,0,1-2.78,0A1.4,1.4,0,0,1,6.37,20.09Z" />
+                      <path class="path-excavator"
+                          d="M18.66,20.09a1.4,1.4,0,0,1,1.39,1.39,1.38,1.38,0,0,1-1.39,1.38,1.37,1.37,0,0,1-1.38-1.38A1.38,1.38,0,0,1,18.66,20.09Z" />
+                  </g>
+      
+                  <path id="Excavator_Path_1" stroke="#999999" stroke-width="0.5" stroke-linejoin="round"
+                      stroke-linecap="round" fill="none" d="
+                  M 39.7 70.8
+                  L 39.7 28.3 458.8 28.3 458.65 71.1 39.7 70.8 Z" />
+              </defs>
+      
+              <g transform="matrix( 1, 0, 0, 1, 0,0) ">
+                  <use xlink:href="#Excavator_Path_1" />
+              </g>
+      
+              <g :transform="matrix(1,1,-53,0)">
+                  <path :fill="(stage() > 33 ? '#666' : '#FFCC00')" stroke="none" d="
+                  M 110.5 65.35
+                  Q 108.3 63.05 105.2 63.05
+                  L 79.9 63.05
+                  Q 76.85 63.05 74.7 65.35 72.5 67.75 72.5 71.1 72.5 74.45 74.7 76.75 76.85 79.15 79.9 79.15
+                  L 105.2 79.15
+                  Q 108.3 79.15 110.5 76.75 112.65 74.45 112.65 71.1 112.65 67.75 110.5 65.35 Z" />
+                  <g transform="matrix(1, 0, 0, 1, 80,73) ">
+                      <text writing-mode="lr">
+                          <tspan x="0" y="0" baseline-shift="0%" font-family="等线" font-weight="bold" font-size="6.5"
+                              fill="#000000" xml:space="preserve">等待任务</tspan>
+                      </text>
+                  </g>
+              </g>
+      
+              <g :transform="matrix(1,1,225,0)">
+                  <path :fill="(stage() > 310 ? '#666' : '#AACE39')" stroke="none" d="
+                  M 110.5 65.35
+                  Q 108.3 63.05 105.2 63.05
+                  L 79.9 63.05
+                  Q 76.85 63.05 74.7 65.35 72.5 67.75 72.5 71.1 72.5 74.45 74.7 76.75 76.85 79.15 79.9 79.15
+                  L 105.2 79.15
+                  Q 108.3 79.15 110.5 76.75 112.65 74.45 112.65 71.1 112.65 67.75 110.5 65.35 Z" />
+                  <g transform="matrix(1, 0, 0, 1, 86, 73) ">
+                      <text writing-mode="lr">
+                          <tspan x="0" y="0" baseline-shift="0%" font-family="等线" font-weight="bold" font-size="6.5"
+                              fill="#000000" xml:space="preserve">挖沟</tspan>   <!-- {{this.taskType()}} -->
+                      </text>
+                  </g>
+              </g>
+      
+              <g :transform="matrix(1,1,366,0)">
+                  <path :fill="(stage() > 452 ? '#666' : '#AACE39')" stroke="none" d="
+                  M 110.5 65.35
+                  Q 108.3 63.05 105.2 63.05
+                  L 79.9 63.05
+                  Q 76.85 63.05 74.7 65.35 72.5 67.75 72.5 71.1 72.5 74.45 74.7 76.75 76.85 79.15 79.9 79.15
+                  L 105.2 79.15
+                  Q 108.3 79.15 110.5 76.75 112.65 74.45 112.65 71.1 112.65 67.75 110.5 65.35 Z" />
+                  <g transform="matrix(1, 0, 0, 1, 86, 73) ">
+                      <text writing-mode="lr">
+                          <tspan x="0" y="0" baseline-shift="0%" font-family="等线" font-weight="bold" font-size="6.5"
+                              fill="#000000" xml:space="preserve">卸载</tspan>
+                      </text>
+                  </g>
+              </g>
+      
+              <g :transform="matrix(0.5,0.5,stage(),positionY)">
+                  <use xlink:href="#Excavator_G_6" />
+              </g>
+          </svg>
+      </div>
+        <div class="bottom">
+            <h3>任务构建信息</h3>
+            <div class="time">任务开始时间：</div>
+            <div class="time">任务结束时间：</div>
+        </div>
+    </div>
+    <div class="left">
+        <div class="left-top">
+            <h3>正在执行</h3>
+        </div>
+        <div class="left-bottom">
+            <span>任务队列 <span class="ing">{{this.executing()}}</span></span>
+            <draggable class="draggable-list" :list="this.item.list1" group="my-group" @add="add">
+            <div class="list-item" v-for="element in this.item.list1" :key="element.__ob__.dep.id">
+              {{ element.name }}
+              <button @click="remove(element.__ob__.dep.id)">取消任务</button>
+            </div>
+          </draggable>
+        </div>
+    </div>
+  </div>
 </template>
-
+  
 <script>
+import draggable from "vuedraggable";
 export default {
-
+props:{
+    name:{
+        type:String,
+    },
+    type:{
+        type:String,
+    },
+    item:{
+        type:Object
+    }
+},
+components:{
+    draggable
+},
+data(){
+    return{
+        task:0,
+        stop:0,
+      //   list1:[],
+        positionX:[33,310,452],
+        positionY:43
+    }
+},
+methods:{
+    openTask(){
+        if(this.task == 0){
+            this.$confirm('确定是否发布任务?', '发布任务', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+            center: true,
+            customClass:'myBox',
+            showClose:false
+            }).then(() => {
+                this.task = 1
+            this.$message({
+                type: 'success',
+                message: '发布成功!',
+            });
+            }).catch(() => {
+            this.$message({
+                type: 'info',
+                message: '已取消发布'
+            });
+            });
+            console.log('---------',this.$message)
+        }else{
+            this.$confirm('确定是否停止设备执行任务?', '停止任务', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+            center: true,
+            customClass:'myBox',
+            showClose:false
+            }).then(() => {
+                this.task = 0
+            this.$message({
+                type: 'success',
+                message: '停止成功!'
+            });
+            }).catch(() => {
+            this.$message({
+                type: 'info',
+                message: '已取消停止'
+            });
+            });
+        }
+    },
+    openStop(){
+        if(this.stop == 0){
+            this.$confirm('确定是否紧急停止任务?', '紧急停止', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+            center: true,
+            customClass:'myBox',
+            showClose:false
+            }).then(() => {
+                this.stop = 1
+            this.$message({
+                type: 'success',
+                message: '紧急停止成功!'
+            });
+            }).catch(() => {
+            this.$message({
+                type: 'info',
+                message: '已取消暂停'
+            });
+            });
+        }else{
+            this.$confirm('确定是否开始执行任务?', '开始任务', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+            center: true,
+            customClass:'myBox',
+            showClose:false
+            }).then(() => {
+                this.stop = 0
+            this.$message({
+                type: 'success',
+                message: '开始任务成功!'
+            });
+            }).catch(() => {
+            this.$message({
+                type: 'info',
+                message: '已取消任务开始'
+            });
+            });
+        }
+    },
+    remove(val){
+      this.$confirm('确定是否将任务从当前队列中取消?', '任务取消', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+            center: true,
+            customClass:'myBox',
+            showClose:false
+            }).then(() => {
+              this.item.list1 = this.item.list1.filter(item => item.__ob__.dep.id != val)
+            this.$message({
+                type: 'success',
+                message: '取消任务成功!',
+            });
+            })
+    },
+    add(val){
+      let isIndex = val.item._underlying_vm_.__ob__.dep.id
+      let type = val.item._underlying_vm_.taskType
+      let base = val.item._underlying_vm_
+      this.item.list1 = this.item.list1.filter(item => item.__ob__.dep.id != isIndex)
+      this.$emit('retlist',base)
+      console.log('----------type',type)
+      if(type == 4 || type == 9 || type == 10){
+          this.$confirm(`
+                          <div>
+                              <input type="radio" name="line" value="位于队列最后(默认)" checked="checked">位于队列最后(默认)<br>
+                              <input type="radio" name="line" value="优先执行">优先执行    
+                          </div>
+                      `
+          , '任务分配选择', {
+            dangerouslyUseHTMLString: true,
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+            center: true,
+            customClass:'myBox',
+            showClose:false
+            }).then(() => {        
+              this.item.list1.push(base)
+              this.$emit('remove',isIndex)    
+              this.$message({
+                type: 'success',
+                message: '分配任务成功!',
+            });
+          })
+      }else if(type == 2){
+          this.$confirm("'塔机吊装'类型任务不能分配给'无人挖机'", '任务分配错误', {
+            dangerouslyUseHTMLString: true,
+            cancelButtonText: '取消',
+            type: 'error',
+            center: true,
+            customClass:'myBox',
+            showClose:false
+            }).catch(() => {
+          });
+      }else if(type == 3){
+          this.$confirm("'超重机吊装'类型任务不能分配给'无人挖机'", '任务分配错误', {
+            dangerouslyUseHTMLString: true,
+            cancelButtonText: '取消',
+            type: 'error',
+            center: true,
+            customClass:'myBox',
+            showClose:false
+            }).catch(() => {
+          });
+      }else if(type == 5){
+          this.$confirm("'场地扫描'类型任务不能分配给'无人挖机'", '任务分配错误', {
+            dangerouslyUseHTMLString: true,
+            cancelButtonText: '取消',
+            type: 'error',
+            center: true,
+            customClass:'myBox',
+            showClose:false
+            }).catch(() => {
+          });
+      }else if(type == 6){
+          this.$confirm("'泵车泵送'类型任务不能分配给'无人挖机'", '任务分配错误', {
+            dangerouslyUseHTMLString: true,
+            cancelButtonText: '取消',
+            type: 'error',
+            center: true,
+            customClass:'myBox',
+            showClose:false
+            }).catch(() => {
+          });
+      }else if(type == 7){
+          this.$confirm("'搅拌车对接'类型任务不能分配给'无人挖机'", '任务分配错误', {
+            dangerouslyUseHTMLString: true,
+            cancelButtonText: '取消',
+            type: 'error',
+            center: true,
+            customClass:'myBox',
+            showClose:false
+            }).catch(() => {
+          });
+      }else if(type == 8){
+          this.$confirm("'高机玻璃安装'类型任务不能分配给'无人挖机'", '任务分配错误', {
+            dangerouslyUseHTMLString: true,
+            cancelButtonText: '取消',
+            type: 'error',
+            center: true,
+            customClass:'myBox',
+            showClose:false
+            }).catch(() => {
+          });
+      }
+    },
+  //   taskType(){
+  //     if(this.item.list1.taskType == 4){
+  //         return '挖沟'
+  //     }else if(this.item.list1.taskType == 9){
+  //         return '倒运'
+  //     }else if(this.item.list1.taskType == 10){
+  //         return '刷坡'
+  //     }
+  //   }
+  matrix(Sacle1,Sacle2,translateX,translateY){
+    return `matrix(${Sacle1},0,0,${Sacle2},${translateX},${translateY})`
+  },
+  /**
+   * 1、获取设备的当前阶段，
+   * 2、进行判断当前阶段的value值
+   * 3、赋值当前阶段所对应的positionX的坐标
+   * 4、return positionX对应的下标
+   */
+  stage(){
+      if(this.item.now == 0){
+          return this.positionX[0]
+      }else if(this.item.now == 1){
+          return this.positionX[1]
+      }else if(this.item.now == 2){
+          return this.positionX[2]
+      }
+  },
+    executing() {
+        if (this.item.executing) {
+            return `${this.item.executing}`
+        } else {
+            return ''
+        }
+    }
+}
 }
 </script>
-
+  
 <style lang="less" scoped>
-.path-excavator {
-                fill: #aace39;
-                stroke: #fff;
-                stroke-miterlimit: 10;
-                stroke-width: 0.5px;
-            }
-</style>
+  .card{
+      width: 100%;
+      height: 100%;
+      margin-bottom: 20px;
+      border: 1px solid #004f8a;
+      background: #01143a;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 300;
+      .right{
+          width: 60%;
+          padding: 5px;
+          .top{
+              display: flex;
+              justify-content: space-between;
+              .top-right{
+                  span{
+                      margin-left: 20px;
+                  }
+              }
+          }
+          .mid{
+              border-bottom: 1px solid #004f8a;
+          }
+          .bottom{
+              h3{
+                  font-weight: 500;
+                  margin: 10px 0;
+              }
+              .time{
+                  margin-right: 40px;
+                  display: inline-flex;
+              }
+          }
+      }
+      .left{
+          width: 40%;
+          background: #021133;
+          padding: 5px;
+          .left-top{
+              background: #010b21;
+              h3{
+                  color: #02A7F0;
+                  font-size: 15px;
+              }
+          }
+          .left-bottom{
+              height: 80%;
+              margin: 5px;
+          }
+      }
+  }
+  .draggable-list{
+    height: 60%;
+  }
+  .list-item{
+    height: 20px;
+    line-height: 20px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    button{
+        background: transparent !important;
+        border: none;
+        color: rgba(255, 255, 255, 0.541);
+    }
+  }
+  .ing{
+    color: #fff;
+    font-size: 14px;
+    font-weight: 300;
+}
+  </style>
+<style lang="less">
+  
+  .myBox{
+      background-color: rgba(9, 22, 55, .86) !important;
+      border-color: #006cd4 !important;
+      color: #fff !important;
+      .el-message-box__title{
+          color: #fff;
+      }
+      .el-message-box__message{
+          color: #fff;
+      }
+  }
+  .path-excavator {
+    fill: #aace39;
+    stroke: #fff;
+    stroke-miterlimit: 10;
+    stroke-width: 0.5px;
+}
+  </style>

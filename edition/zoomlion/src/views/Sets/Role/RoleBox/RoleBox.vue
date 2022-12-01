@@ -234,6 +234,10 @@ export default {
 </script>
       
 <style lang="less" scoped>
+::v-deep .el-dialog>.el-dialog__body{
+  height: 50vh;
+  overflow: auto;
+}
   .content{
   color: #fff;
   margin-top: 20px;

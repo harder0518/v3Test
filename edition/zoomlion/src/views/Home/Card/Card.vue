@@ -1,151 +1,65 @@
 <template>
-  <div class="card">
-    <div class="right">
-        <div class="top">
-            <div class="top-left">
-                <input type="checkbox" value="false"><span>{{name}}</span>
-            </div>
-            <div class="top-right">
-                <span>设备正常</span>
-                <a href="#" @click="task" style="color:green">
-                    <span >发布任务</span>
-                </a>
-                <a href="#" @click="stop" style="color:red">
-                    <span >紧急停止</span>
-                </a>
-                
-            </div>
-        </div>
-        <div class="mid">
-            <SvgGroup :type="this.type"/>
-        </div>
-        <div class="bottom">
-            <h3>任务构建信息</h3>
-            <div class="time">任务开始时间：</div>
-            <div class="time">任务结束时间：</div>
-        </div>
+    <div class="card">
+      <TowerCraneSvg v-show="this.type == '1'" :name="name" :item="item" @retlist="retlist" @remove="remove"/>
+      <TruckCraneSvg v-show="this.type == '2'" :name="name" :item="item" @retlist="retlist" @remove="remove"/>
+      <HookRobotSvgDown v-show="this.type == '4'" :name="name" :item="item" @retlist="retlist" @remove="remove"/> 
+      <HookRobotSvgUp v-show="this.type == '3'" :name="name" :item="item" @retlist="retlist" @remove="remove"/> 
+      <PumpTruckSvg v-show="this.type == '5'" :name="name" :item="item" @retlist="retlist" @remove="remove"/>
+      <ExcavatorSvg v-show="this.type == '6'" :name="name" :item="item" @retlist="retlist" @remove="remove"/>
+      <MixingTruckSvg v-show="this.type == '7'" :name="name" :item="item" @retlist="retlist" @remove="remove"/>
+      <AerialMachineSvg v-show="this.type == '8'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
     </div>
-    <div class="left">
-        <div class="left-top">
-            <h3>正在执行</h3>
-        </div>
-        <div class="left-bottom">
-            <span>任务队列</span>
-        </div>
-    </div>
-  </div>
-</template>
+  </template>
 
 <script>
-import SvgGroup from '../Svg/SvgGroup.vue';
+import TowerCraneSvg from '../Svg/TowerCraneSvg.vue';  //无人塔机
+import TruckCraneSvg from '../Svg/TruckCraneSvg.vue';  //无人汽车起重机
+import HookRobotSvgDown from '../Svg/HookRobotSvgDown.vue';    //挂钩 ， 卸钩机器人
+import HookRobotSvgUp from '../Svg/HookRobotSvgUp.vue';    //挂钩 ， 卸钩机器人
+import PumpTruckSvg from '../Svg/PumpTruckSvg.vue';    //无人泵车
+import ExcavatorSvg from '../Svg/ExcavatorSvg.vue';    // 无人挖机
+import MixingTruckSvg from '../Svg/MixingTruckSvg.vue'; //无人搅拌车
+import AerialMachineSvg from '../Svg/AerialMachineSvg.vue';  //玻璃安装高机
 export default {
-props:{
-    name:{
+    props: {
+      type:{
+        type:String
+      },
+      name:{
         type:String,
+      },
+      item:{
+        type:Object,
+      }
     },
-    type:{
-        type:String,
-    }
-},
-components:{
-    SvgGroup
-},
-data(){
-    return{
-
-    }
-},
-methods:{
-    task(){
-        this.$confirm('确认是否发布任务?', '发布任务', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          this.$message({
-            type: 'success',
-            message: '发布任务成功!'
-          });
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '发布任务取消'
-          });          
-        });
+    data() {
+        return {
+            translateX: "",
+            translateY: "",
+            scale: "",
+            isCalcTransform: "",
+            calcScale: "",
+            transform: "",
+        };
     },
-    stop(){
-        this.$confirm('确定是否紧急停止设备?', '紧急停止', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          this.$message({
-            type: 'success',
-            message: '紧急停止成功!'
-          });
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '紧急停止失败'
-          });          
-        });
+    components: { 
+      AerialMachineSvg, ExcavatorSvg, 
+      HookRobotSvgUp, MixingTruckSvg, 
+      PumpTruckSvg, TowerCraneSvg, 
+      TruckCraneSvg, HookRobotSvgDown
+    },
+    methods:{
+        retlist(val){
+            this.$emit("retList",val)
+            // console.log('----------card',val)
+        },
+        remove(val){
+            this.$emit("Remove",val)
+        }
     }
-}
 }
 </script>
 
-<style lang="less" scoped>
-.card{
-    width: 100%;
-    height: 100%;
-    margin-bottom: 20px;
-    border: 1px solid #004f8a;
-    background: #01143a;
-    color: #fff;
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    font-weight: 300;
-    .right{
-        width: 60%;
-        padding: 5px;
-        .top{
-            display: flex;
-            justify-content: space-between;
-            .top-right{
-                span{
-                    margin-left: 20px;
-                }
-            }
-        }
-        .mid{
-            border-bottom: 1px solid #004f8a;
-        }
-        .bottom{
-            h3{
-                font-weight: 500;
-                margin: 10px 0;
-            }
-            .time{
-                margin-right: 40px;
-                display: inline-flex;
-            }
-        }
-    }
-    .left{
-        width: 40%;
-        background: #021133;
-        padding: 5px;
-        .left-top{
-            background: #010b21;
-            h3{
-                color: #02A7F0;
-                font-size: 15px;
-            }
-        }
-        .left-bottom{
-            margin: 5px;
-        }
-    }
-}
+<style>
+
 </style>

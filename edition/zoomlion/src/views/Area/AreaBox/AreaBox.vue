@@ -164,6 +164,10 @@ export default {
 </script>
     
 <style lang="less" scoped>
+::v-deep .el-dialog>.el-dialog__body{
+  height: 50vh;
+  overflow: auto;
+}
 .demo-ruleForm {
        display: flex;
        flex-wrap: wrap;

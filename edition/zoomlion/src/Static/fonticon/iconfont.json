@@ -1,0 +1,79 @@
+{
+  "id": "3766135",
+  "name": "zl",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "1320054",
+      "name": "用户管理",
+      "font_class": "yonghuguanli",
+      "unicode": "e620",
+      "unicode_decimal": 58912
+    },
+    {
+      "icon_id": "688253",
+      "name": "机械设备",
+      "font_class": "jixieshebei",
+      "unicode": "e62a",
+      "unicode_decimal": 58922
+    },
+    {
+      "icon_id": "5055858",
+      "name": "角色管理",
+      "font_class": "jiaoseguanli",
+      "unicode": "e62e",
+      "unicode_decimal": 58926
+    },
+    {
+      "icon_id": "6798092",
+      "name": "区域管理",
+      "font_class": "quyuguanli",
+      "unicode": "e673",
+      "unicode_decimal": 58995
+    },
+    {
+      "icon_id": "6880443",
+      "name": "组件-01",
+      "font_class": "zujian-",
+      "unicode": "e60c",
+      "unicode_decimal": 58892
+    },
+    {
+      "icon_id": "8631665",
+      "name": "0_参数_参数设置",
+      "font_class": "_canshu_canshushezhi",
+      "unicode": "e607",
+      "unicode_decimal": 58887
+    },
+    {
+      "icon_id": "10017847",
+      "name": "设备",
+      "font_class": "shebei",
+      "unicode": "e62b",
+      "unicode_decimal": 58923
+    },
+    {
+      "icon_id": "27438085",
+      "name": "事件管理",
+      "font_class": "shijianguanli",
+      "unicode": "e613",
+      "unicode_decimal": 58899
+    },
+    {
+      "icon_id": "5634436",
+      "name": "tasks",
+      "font_class": "tasks",
+      "unicode": "f0f5",
+      "unicode_decimal": 61685
+    },
+    {
+      "icon_id": "15391359",
+      "name": "电脑",
+      "font_class": "diannao",
+      "unicode": "e61e",
+      "unicode_decimal": 58910
+    }
+  ]
+}

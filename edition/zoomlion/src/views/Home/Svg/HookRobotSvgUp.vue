@@ -91,13 +91,13 @@
       </div>
       <div class="left">
           <div class="left-top">
-              <h3>正在执行 <span class="ing">{{this.executing()}}</span></h3>
+              <h3>正在执行 <span class="ing" @click="messageTask">{{this.executing()}}</span></h3>
           </div>
           <div class="left-bottom">
               <span>任务队列</span>
               <draggable class="draggable-list" :list="this.item.list1" group="my-group" @add="add">
               <div class="list-item" v-for="element in this.item.list1" :key="element.__ob__.dep.id">
-                {{ element.name }}
+                <span @click="message(element.__ob__.dep.id)">{{ element.name }}</span>
                 <button @click="remove(element.__ob__.dep.id)">取消任务</button>
               </div>
             </draggable>
@@ -106,267 +106,307 @@
     </div>
   </template>
     
-<script>
-import draggable from "vuedraggable";
-export default {
-props:{
-    name:{
-        type:String,
-    },
-    type:{
-        type:String,
-    },
-    item:{
-      type:Object
-    }
-},
-components:{
-    draggable
-},
-data(){
-    return{
-        task:0,
-        stop:0,
-        list1:[],
-        positionX:[30,170,310,449],
-        positionY:40
-    }
-},
-methods:{
-    openTask(){
-        if(this.task == 0){
-            this.$confirm('确定是否发布任务?', '发布任务', {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
-            type: 'warning',
-            center: true,
-            customClass:'myBox',
-            showClose:false
-            }).then(() => {
-                this.task = 1
-            this.$message({
-                type: 'success',
-                message: '发布成功!',
-            });
-            }).catch(() => {
-            this.$message({
-                type: 'info',
-                message: '已取消发布'
-            });
-            });
-            console.log('---------',this.$message)
-        }else{
-            this.$confirm('确定是否停止设备执行任务?', '停止任务', {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
-            type: 'warning',
-            center: true,
-            customClass:'myBox',
-            showClose:false
-            }).then(() => {
-                this.task = 0
-            this.$message({
-                type: 'success',
-                message: '停止成功!'
-            });
-            }).catch(() => {
-            this.$message({
-                type: 'info',
-                message: '已取消停止'
-            });
-            });
-        }
-    },
-    openStop(){
-        if(this.stop == 0){
-            this.$confirm('确定是否紧急停止任务?', '紧急停止', {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
-            type: 'warning',
-            center: true,
-            customClass:'myBox',
-            showClose:false
-            }).then(() => {
-                this.stop = 1
-            this.$message({
-                type: 'success',
-                message: '紧急停止成功!'
-            });
-            }).catch(() => {
-            this.$message({
-                type: 'info',
-                message: '已取消暂停'
-            });
-            });
-        }else{
-            this.$confirm('确定是否开始执行任务?', '开始任务', {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
-            type: 'warning',
-            center: true,
-            customClass:'myBox',
-            showClose:false
-            }).then(() => {
-                this.stop = 0
-            this.$message({
-                type: 'success',
-                message: '开始任务成功!'
-            });
-            }).catch(() => {
-            this.$message({
-                type: 'info',
-                message: '已取消任务开始'
-            });
-            });
-        }
-    },
-    remove(val){
-      this.$confirm('确定是否将任务从当前队列中取消?', '任务取消', {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
-            type: 'warning',
-            center: true,
-            customClass:'myBox',
-            showClose:false
-            }).then(() => {
-              this.item.list1 = this.item.list1.filter(item => item.__ob__.dep.id != val)
-            this.$message({
-                type: 'success',
-                message: '取消任务成功!',
-            });
-            })
-    },
-    add(val){
-      let isIndex = val.item._underlying_vm_.__ob__.dep.id
-      let type = val.item._underlying_vm_.taskType
-      let base = val.item._underlying_vm_
-      this.item.list1 = this.item.list1.filter(item => item.__ob__.dep.id != isIndex)
-      this.$emit('retlist',base)
-      console.log('----------type',type)
-      if(type == 2){
-          this.$confirm("'塔机吊装'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
-            dangerouslyUseHTMLString: true,
-            cancelButtonText: '取消',
-            type: 'error',
-            center: true,
-            customClass:'myBox',
-            showClose:false
-            }).catch(() => {
-          });
-      }else if(type == 3){
-          this.$confirm("'超重机吊装'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
-            dangerouslyUseHTMLString: true,
-            cancelButtonText: '取消',
-            type: 'error',
-            center: true,
-            customClass:'myBox',
-            showClose:false
-            }).catch(() => {
-          });
-      }else if(type == 4){
-          this.$confirm("'挖机挖沟'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
-            dangerouslyUseHTMLString: true,
-            cancelButtonText: '取消',
-            type: 'error',
-            center: true,
-            customClass:'myBox',
-            showClose:false
-            }).catch(() => {
-          });
-      }else if(type == 5){
-          this.$confirm("'场地扫描'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
-            dangerouslyUseHTMLString: true,
-            cancelButtonText: '取消',
-            type: 'error',
-            center: true,
-            customClass:'myBox',
-            showClose:false
-            }).catch(() => {
-          });
-      }else if(type == 6){
-          this.$confirm("'泵车泵送'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
-            dangerouslyUseHTMLString: true,
-            cancelButtonText: '取消',
-            type: 'error',
-            center: true,
-            customClass:'myBox',
-            showClose:false
-            }).catch(() => {
-          });
-      }else if(type == 7){
-          this.$confirm("'搅拌车对接'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
-            dangerouslyUseHTMLString: true,
-            cancelButtonText: '取消',
-            type: 'error',
-            center: true,
-            customClass:'myBox',
-            showClose:false
-            }).catch(() => {
-          });
-      }else if(type == 8){
-          this.$confirm("'高机玻璃安装'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
-            dangerouslyUseHTMLString: true,
-            cancelButtonText: '取消',
-            type: 'error',
-            center: true,
-            customClass:'myBox',
-            showClose:false
-            }).catch(() => {
-          });
-      }else if(type == 9){
-          this.$confirm("'挖机倒运'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
-            dangerouslyUseHTMLString: true,
-            cancelButtonText: '取消',
-            type: 'error',
-            center: true,
-            customClass:'myBox',
-            showClose:false
-            }).catch(() => {
-          });
-      }else if(type == 10){
-          this.$confirm("'挖机刷坡'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
-            dangerouslyUseHTMLString: true,
-            cancelButtonText: '取消',
-            type: 'error',
-            center: true,
-            customClass:'myBox',
-            showClose:false
-            }).catch(() => {
-          });
-      }
-    },
-    matrix(Sacle1,Sacle2,translateX,translateY){
-    return `matrix(${Sacle1},0,0,${Sacle2},${translateX},${translateY})`
-  },
-  /**
-   * 1、获取设备的当前阶段，
-   * 2、进行判断当前阶段的value值
-   * 3、赋值当前阶段所对应的positionX的坐标
-   * 4、return positionX对应的下标
-   */
-  stage(){
-      if(this.item.now ==0){
-          return this.positionX[0]
-      }else if(this.item.now == 1){
-          return this.positionX[1]
-      }else if(this.item.now == 2){
-          return this.positionX[2]
-      }else if(this.item.now == 3){
-          return this.positionX[3]
+  <script>
+  import draggable from "vuedraggable";
+  export default {
+  props:{
+      name:{
+          type:String,
+      },
+      type:{
+          type:String,
+      },
+      item:{
+        type:Object
       }
   },
-    executing() {
-        if (this.item.executing) {
-            return `${this.item.executing}`
-        } else {
-            return ''
+  components:{
+      draggable
+  },
+  data(){
+      return{
+          task:0,  //用于判断发布任务与停止任务的显示
+          stop:0,  //用于判断紧急停止与开始任务的显示
+          baseForm:{},
+          // list1:[],
+          positionX:[30,170,310,449],  //svg图对应的阶段的X轴坐标 
+          positionY:40                 //svg图对应的阶段的Y轴坐标
+      }
+  },
+  methods:{
+      //发布任务的点击事件
+      openTask(){
+          if(this.task == 0){
+              this.$confirm('确定是否发布任务?', '发布任务', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              type: 'warning',
+              center: true,
+              customClass:'myBox',
+              showClose:false
+              }).then(() => {
+                  this.task = 1
+              this.$message({
+                  type: 'success',
+                  message: '发布成功!',
+              });
+              }).catch(() => {
+              this.$message({
+                  type: 'info',
+                  message: '已取消发布'
+              });
+              });
+              console.log('---------',this.$message)
+          }else{
+              this.$confirm('确定是否停止设备执行任务?', '停止任务', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              type: 'warning',
+              center: true,
+              customClass:'myBox',
+              showClose:false
+              }).then(() => {
+                  this.task = 0
+              this.$message({
+                  type: 'success',
+                  message: '停止成功!'
+              });
+              }).catch(() => {
+              this.$message({
+                  type: 'info',
+                  message: '已取消停止'
+              });
+              });
+          }
+      },
+      //紧急停止的点击事件
+      openStop(){
+          if(this.stop == 0){
+              this.$confirm('确定是否紧急停止任务?', '紧急停止', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              type: 'warning',
+              center: true,
+              customClass:'myBox',
+              showClose:false
+              }).then(() => {
+                  this.stop = 1
+              this.$message({
+                  type: 'success',
+                  message: '紧急停止成功!'
+              });
+              }).catch(() => {
+              this.$message({
+                  type: 'info',
+                  message: '已取消暂停'
+              });
+              });
+          }else{
+              this.$confirm('确定是否开始执行任务?', '开始任务', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              type: 'warning',
+              center: true,
+              customClass:'myBox',
+              showClose:false
+              }).then(() => {
+                  this.stop = 0
+              this.$message({
+                  type: 'success',
+                  message: '开始任务成功!'
+              });
+              }).catch(() => {
+              this.$message({
+                  type: 'info',
+                  message: '已取消任务开始'
+              });
+              });
+          }
+      },
+      //在任务队列中的删除任务事件
+      remove(val){
+        this.$confirm('确定是否将任务从当前队列中取消?', '任务取消', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              type: 'warning',
+              center: true,
+              customClass:'myBox',
+              showClose:false
+              }).then(() => {
+                this.item.list1 = this.item.list1.filter(item => item.__ob__.dep.id != val)
+                this.$emit('retlist',this.baseForm)
+              this.$message({
+                  type: 'success',
+                  message: '取消任务成功!',
+              });
+              })
+      },
+      //拖拽事件完成时的弹窗事件
+      add(val){
+        let isIndex = val.item._underlying_vm_.__ob__.dep.id //获取拖拽元素的参数的id
+        let type = val.item._underlying_vm_.taskType         //获取拖拽元素的类型
+        let base = val.item._underlying_vm_                  //获取拖拽元素的参数
+        this.baseForm = base
+        //先将任务队列中新增的元素删除(因拖拽组件的add是强制执行，所以在拖拽事件完成时先进行删除在判断是否添加)
+        this.item.list1 = this.item.list1.filter(item => item.__ob__.dep.id != isIndex)
+        //通知父组件执行relist函数，让临时任务进行添加数据
+        this.$emit('retlist',base)
+        //   console.log('----------type',type)
+        //进行判断任务类型是否相对应
+        if(type == 2){
+            this.$confirm("'塔机吊装'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
+              dangerouslyUseHTMLString: true,
+              cancelButtonText: '取消',
+              type: 'error',
+              center: true,
+              customClass:'myBox',
+              showClose:false
+              }).catch(() => {
+            });
+        }else if(type == 3){
+            this.$confirm("'超重机吊装'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
+              dangerouslyUseHTMLString: true,
+              cancelButtonText: '取消',
+              type: 'error',
+              center: true,
+              customClass:'myBox',
+              showClose:false
+              }).catch(() => {
+            });
+        }else if(type == 4){
+            this.$confirm("'挖机挖沟'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
+              dangerouslyUseHTMLString: true,
+              cancelButtonText: '取消',
+              type: 'error',
+              center: true,
+              customClass:'myBox',
+              showClose:false
+              }).catch(() => {
+            });
+        }else if(type == 5){
+            this.$confirm("'场地扫描'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
+              dangerouslyUseHTMLString: true,
+              cancelButtonText: '取消',
+              type: 'error',
+              center: true,
+              customClass:'myBox',
+              showClose:false
+              }).catch(() => {
+            });
+        }else if(type == 6){
+            this.$confirm("'泵车泵送'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
+              dangerouslyUseHTMLString: true,
+              cancelButtonText: '取消',
+              type: 'error',
+              center: true,
+              customClass:'myBox',
+              showClose:false
+              }).catch(() => {
+            });
+        }else if(type == 7){
+            this.$confirm("'搅拌车对接'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
+              dangerouslyUseHTMLString: true,
+              cancelButtonText: '取消',
+              type: 'error',
+              center: true,
+              customClass:'myBox',
+              showClose:false
+              }).catch(() => {
+            });
+        }else if(type == 8){
+            this.$confirm("'高机玻璃安装'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
+              dangerouslyUseHTMLString: true,
+              cancelButtonText: '取消',
+              type: 'error',
+              center: true,
+              customClass:'myBox',
+              showClose:false
+              }).catch(() => {
+            });
+        }else if(type == 9){
+            this.$confirm("'挖机倒运'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
+              dangerouslyUseHTMLString: true,
+              cancelButtonText: '取消',
+              type: 'error',
+              center: true,
+              customClass:'myBox',
+              showClose:false
+              }).catch(() => {
+            });
+        }else if(type == 10){
+            this.$confirm("'挖机刷坡'类型任务不能分配给'卸钩机器人'", '任务分配错误', {
+              dangerouslyUseHTMLString: true,
+              cancelButtonText: '取消',
+              type: 'error',
+              center: true,
+              customClass:'myBox',
+              showClose:false
+              }).catch(() => {
+            });
         }
-    }
-}
-}
-</script>
+      },
+      //坐标的动态绑定
+      matrix(Sacle1, Sacle2, translateX, translateY) {
+          return `matrix(${Sacle1},0,0,${Sacle2},${translateX},${translateY})`
+      },
+      /**
+       * 1、获取设备的当前阶段，
+       * 2、进行判断当前阶段的value值
+       * 3、赋值当前阶段所对应的positionX的坐标
+       * 4、return positionX对应的下标
+       */
+      stage() {
+          if (this.item.executing.now == 0) {
+              return this.positionX[0]
+          } else if (this.item.executing.now == 1) {
+              return this.positionX[1]
+          } else if (this.item.executing.now == 2) {
+              return this.positionX[2]
+          } else if (this.item.executing.now == 3) {
+              return this.positionX[3]
+          }
+      },
+      //正在执行任务的数据回显
+      executing() {
+          if (this.item.executing.name) {
+              return `${this.item.executing.name}`
+          } else {
+              return ''
+          }
+      },
+      //正在执行任务的信息弹窗
+      messageTask() {
+          let dialogson = this.$parent.$parent.$refs.dialog
+        //   this.item.list1.forEach(ele => {
+              dialogson.dialogVisible = true  //打开弹窗
+              dialogson.message = true        //判断是否为查看信息
+              dialogson.title = '任务信息'    //设置弹窗标题
+              dialogson.baseForm.name = this.item.executing.name        //将点击信息返回给弹窗表单
+            //   dialogson.baseForm = ele        //将点击信息返回给弹窗表单
+              // dialogson.$refs.dialog.show = this.item.taskType
+        //   });
+      },
+      //任务队列的信息弹窗
+      message(id) {
+          let dialogson = this.$parent.$parent.$refs.dialog
+          // console.log('--------message',this.$parent.$parent.$refs.dialog)
+          // console.log('--------message',this.item.list1)
+          // console.log('--------message id',id)
+          this.item.list1.forEach(ele => {
+              if (ele.__ob__.dep.id == id) {
+                  dialogson.dialogVisible = true  //打开弹窗
+                  dialogson.message = true        //判断是否为查看信息
+                  dialogson.title = '任务信息'    //设置弹窗标题
+                  dialogson.baseForm = ele        //将点击信息返回给弹窗表单
+                  dialogson.$refs.dialog.show = ele.taskType
+              }
+          });
+      }
+  }
+  }
+  </script>
     
-<style lang="less" scoped>
+  <style lang="less" scoped>
     .card{
         width: 100%;
         height: 100%;
@@ -416,7 +456,7 @@ methods:{
                 }
             }
             .left-bottom{
-                height: 80%;
+                height: 120px;
                 margin: 5px;
             }
         }
@@ -437,12 +477,12 @@ methods:{
       }
     }
     .ing{
-    color: #fff;
-    font-size: 14px;
-    font-weight: 300;
-}
+      color: #fff;
+      font-size: 14px;
+      font-weight: 300;
+  }
     </style>
-<style lang="less">
+  <style lang="less">
     
     .myBox{
         background-color: rgba(9, 22, 55, .86) !important;

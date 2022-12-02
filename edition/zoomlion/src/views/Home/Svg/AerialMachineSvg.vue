@@ -163,13 +163,13 @@
     </div>
     <div class="left">
         <div class="left-top">
-            <h3>正在执行 <span class="ing">{{this.executing()}}</span></h3>
+            <h3>正在执行 <span class="ing" @click="messageTask">{{this.executing()}}</span></h3>
         </div>
         <div class="left-bottom">
             <span>任务队列</span>
             <draggable class="draggable-list" :list="this.item.list1" group="my-group" @add="add">
             <div class="list-item" v-for="element in this.item.list1" :key="element.__ob__.dep.id">
-              {{ element.name }}
+              <span @click="message(element.__ob__.dep.id)">{{ element.name }}</span>
               <button @click="remove(element.__ob__.dep.id)">取消任务</button>
             </div>
           </draggable>
@@ -197,14 +197,16 @@ components:{
 },
 data(){
     return{
-        task:0,
-        stop:0,
+        task:0,  //用于判断发布任务与停止任务的显示
+        stop:0,  //用于判断紧急停止与开始任务的显示
+        baseForm:{},
         // list1:[],
-        positionX:[30,107,192,278,362,449,],
-        positionY:37
+        positionX:[30,107,192,278,362,449,],  //svg图对应的阶段的X轴坐标
+        positionY:37                          //svg图对应的阶段的Y轴坐标
     }
 },
   methods: {
+    //发布任务的点击事件
     openTask() {
       if (this.task == 0) {
         this.$confirm('确定是否发布任务?', '发布任务', {
@@ -249,6 +251,7 @@ data(){
         });
       }
     },
+    //紧急停止的点击事件
     openStop() {
       if (this.stop == 0) {
         this.$confirm('确定是否紧急停止任务?', '紧急停止', {
@@ -292,6 +295,7 @@ data(){
         });
       }
     },
+    //任务队列中的删除任务事件
     remove(val) {
       this.$confirm('确定是否将任务从当前队列中取消?', '任务取消', {
         confirmButtonText: '确定',
@@ -302,19 +306,25 @@ data(){
         showClose: false
       }).then(() => {
         this.item.list1 = this.item.list1.filter(item => item.__ob__.dep.id != val)
+        this.$emit('retlist',this.baseForm)
         this.$message({
           type: 'success',
           message: '取消任务成功!',
         });
       })
     },
+    //拖拽事件完成时的弹窗事件
     add(val) {
-      let isIndex = val.item._underlying_vm_.__ob__.dep.id
-      let type = val.item._underlying_vm_.taskType
-      let base = val.item._underlying_vm_
+      let isIndex = val.item._underlying_vm_.__ob__.dep.id  //获取拖拽元素的参数的id
+      let type = val.item._underlying_vm_.taskType          //获取拖拽元素额的类型
+      let base = val.item._underlying_vm_                   //获取拖拽元素的参数
+      this.baseForm = base
+      //先将任务队列中新增的元素删除(因拖拽组件的add是强制执行，所以在拖拽事件完成时先进行删除在判断是否添加)
       this.item.list1 = this.item.list1.filter(item => item.__ob__.dep.id != isIndex)
+      //通知父组件执行relist函数，让临时任务进行添加数据
       this.$emit('retlist', base)
       console.log('----------type', type)
+      //进行判断任务类型是否相对应
       if (type == 8) {
         this.$confirm(`
                             <div>
@@ -420,6 +430,7 @@ data(){
         });
       }
     },
+    //坐标的动态绑定
     matrix(Sacle1,Sacle2,translateX,translateY){
       return `matrix(${Sacle1},0,0,${Sacle2},${translateX},${translateY})`
     },
@@ -430,27 +441,56 @@ data(){
      * 4、return positionX对应的下标
      */
     stage(){
-      if(this.item.now == 0){
+      if(this.item.executing.now == 0){
         return this.positionX[0]
-      }else if(this.item.now == 1){
+      }else if(this.item.executing.now == 1){
         return this.positionX[1]
-      }else if(this.item.now == 2){
+      }else if(this.item.executing.now == 2){
         return this.positionX[2]
-      }else if(this.item.now == 3){
+      }else if(this.item.executing.now == 3){
         return this.positionX[3]
-      }else if(this.item.now == 4){
+      }else if(this.item.executing.now == 4){
         return this.positionX[4]
-      }else if(this.item.now == 5){
+      }else if(this.item.executing.now == 5){
         return this.positionX[5]
       }
     },
-    executing(){
-          if (this.item.executing) {
-            return `${this.item.executing}`
-          } else {
-            return ''
-          }
-  }
+    // 正在执行任务的数据回显
+    executing() {
+      if (this.item.executing.name) {
+        return `${this.item.executing.name}`
+      } else {
+        return ''
+      }
+    },
+    //正在执行任务的信息弹窗
+    messageTask() {
+      let dialogson = this.$parent.$parent.$refs.dialog
+      // this.item.list1.forEach(ele => {
+        dialogson.dialogVisible = true  //打开弹窗
+        dialogson.message = true        //判断是否为查看信息
+        dialogson.title = '任务信息'    //设置弹窗标题
+        dialogson.baseForm.name = this.item.executing.name        //将点击信息返回给弹窗表单
+        // dialogson.baseForm = ele        //将点击信息返回给弹窗表单
+        // dialogson.$refs.dialog.show = this.item.taskType
+      // });
+    },
+    //任务队列的信息弹窗
+    message(id) {
+      let dialogson = this.$parent.$parent.$refs.dialog
+      // console.log('--------message',this.$parent.$parent.$refs.dialog)
+      // console.log('--------message',this.item.list1)
+      // console.log('--------message id',id)
+      this.item.list1.forEach(ele => {
+        if (ele.__ob__.dep.id == id) {
+          dialogson.dialogVisible = true  //打开弹窗
+          dialogson.message = true        //判断是否为查看信息
+          dialogson.title = '任务信息'    //设置弹窗标题
+          dialogson.baseForm = ele        //将点击信息返回给弹窗表单
+          dialogson.$refs.dialog.show = ele.taskType
+        }
+      });
+    }
   }
 }
 </script>
@@ -505,7 +545,7 @@ data(){
               }
           }
           .left-bottom{
-              height: 80%;
+              height: 120px;
               margin: 5px;
           }
       }

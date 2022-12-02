@@ -23,8 +23,8 @@
         </el-form>
         <!-- 弹框底部区域 -->
         <span slot="footer" class="dialog-footer">
-          <el-button @click="clearForm">取 消</el-button>
-          <el-button type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="clearForm">关闭</el-button>
+          <el-button type="primary" @click="submitForm">保存</el-button>
         </span>
       </el-dialog>
       <el-dialog :title="title" :visible.sync="edition" width="40%" :before-close="clearForm" :rules="rules">
@@ -47,8 +47,8 @@
         </el-form>
         <!-- 弹框底部区域 -->
         <span slot="footer" class="dialog-footer">
-          <el-button @click="clearForm">取 消</el-button>
-          <el-button type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="clearForm">关闭</el-button>
+          <el-button type="primary" @click="submitForm">保存</el-button>
         </span>
       </el-dialog>
       <el-dialog :title="title" :visible.sync="reset" width="30%" :before-close="closeReset" :rules="rules">
@@ -63,8 +63,8 @@
         </el-form>
         <!-- 弹框底部区域 -->
         <span slot="footer" class="dialog-footer">
-          <el-button @click="closeReset">取 消</el-button>
-          <el-button type="primary" @click="submitReset">确 定</el-button>
+          <el-button @click="closeReset">关闭</el-button>
+          <el-button type="primary" @click="submitReset">保存</el-button>
         </span>
       </el-dialog>
     </div>
@@ -196,4 +196,23 @@
         text-align: left;
         padding: 0 0 0 5px;
      }
+     ::v-deep ::-webkit-scrollbar  
+{  
+    width: 10px !important;  
+}
+  
+/*定义滚动条轨道 内阴影+圆角*/  
+::v-deep ::-webkit-scrollbar-track  
+{  
+    border-radius: 2.5px;
+  // 设置滚动条滑块样式
+    background: #e2dfdf !important;
+} 
+  
+/*定义滑块 内阴影+圆角*/  
+::v-deep ::-webkit-scrollbar-thumb  
+{  
+    background: #6a6e6f !important;
+    border-radius: 2.5px;
+} 
   </style>

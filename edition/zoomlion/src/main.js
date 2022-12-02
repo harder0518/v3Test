@@ -6,6 +6,10 @@ import './plugins/element.js'
 import '@/assets/css/base.css'
 import '@/assets/css/clearfix.less'
 import './router/Islogin'
+import './Static/fonticon/iconfont.css'
+import 'vbest-ui/dist/vbest-ui.css'
+import VbestUi from 'vbest-ui'
+Vue.use(VbestUi)
 
 Vue.config.productionTip = false
 

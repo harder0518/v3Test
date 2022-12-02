@@ -2,7 +2,7 @@
     <div class="content">
         <!-- 主要内容区域 -->
         <div>
-            <el-form :model="baseForm" :rules="rules" ref="baseForm" label-width="100px" class="demo-ruleForm">
+            <el-form :model="baseForm" :rules="rules" ref="baseForm" label-width="100px" class="demo-ruleForm" :disabled="this.message">
                 <el-form-item label="任务名称" prop="name">
                     <el-input v-model="baseForm.name"></el-input>
                 </el-form-item>
@@ -26,7 +26,7 @@
         </div>
         <!-- 表单页面 -- 塔机吊装 -->
         <div v-show="this.show == 2">
-            <el-form :model="baseForm" label-width="100px" class="form_position">
+            <el-form :model="baseForm" label-width="100px" class="form_position" :disabled="this.message">
                 <el-form-item label="区域位置参数" prop="position">
                     <div class="place">
                         <label>堆放点</label>
@@ -93,7 +93,7 @@
                     </el-input>
                 </el-form-item>
             </el-form>
-            <el-form :model="baseForm" label-width="86px" class="form_params">
+            <el-form :model="baseForm" label-width="86px" class="form_params" :disabled="this.message">
                 <el-form-item label="任务参数" prop="params">
                     <el-input v-model="baseForm.member" @focus="openflag1">
                         <el-button type="primary" slot="append" icon="el-icon-search" @click="openflag1"></el-button>
@@ -114,7 +114,7 @@
         </div>
         <!-- 表单页面 -- 起重机吊装 -->
         <div v-show="this.show == 3">
-            <el-form :model="baseForm" label-width="100px" class="form_position">
+            <el-form :model="baseForm" label-width="100px" class="form_position" :disabled="this.message">
                 <el-form-item label="区域位置参数" prop="position">
                     <div class="place">
                         <label>堆放点</label>
@@ -181,7 +181,7 @@
                     </el-input>
                 </el-form-item>
             </el-form>
-            <el-form :model="baseForm" label-width="86px" class="form_params">
+            <el-form :model="baseForm" label-width="86px" class="form_params" :disabled="this.message">
                 <el-form-item label="任务参数" prop="params">
                     <el-input v-model="baseForm.member" @focus="openflag1">
                         <el-button type="primary" slot="append" icon="el-icon-search" @click="openflag1"></el-button>
@@ -199,7 +199,7 @@
         </div>
         <!-- 表单页面 -- 挖机挖沟 -->
         <div v-show="this.show == 4">
-            <el-form :model="baseForm" label-width="100px" class="form_position">
+            <el-form :model="baseForm" label-width="100px" class="form_position" :disabled="this.message">
                 <el-form-item label="区域位置参数" prop="position">
                     <div class="place">
                         <label>挖沟点</label>
@@ -224,7 +224,7 @@
                     </el-input>
                 </el-form-item>
             </el-form>
-            <el-form :model="baseForm" label-width="86px" class="form_params">
+            <el-form :model="baseForm" label-width="86px" class="form_params" :disabled="this.message">
                 <el-form-item label="任务参数" prop="params">
                     <el-input type="number" v-model="baseForm.longs">
                         <template slot="prepend">挖沟长度</template>
@@ -243,7 +243,7 @@
         </div>
         <!-- 表单页面 -- 泵车泵送 -->
         <div v-show="this.show == 6">
-            <el-form :model="baseForm" label-width="100px" class="form_position">
+            <el-form :model="baseForm" label-width="100px" class="form_position" :disabled="this.message">
                 <el-form-item label="区域位置参数" prop="position">
                     <div class="place">
                         <label>泵送点</label>
@@ -268,7 +268,7 @@
                     </el-input>
                 </el-form-item>
             </el-form>
-            <el-form :model="baseForm" label-width="86px" class="form_params">
+            <el-form :model="baseForm" label-width="86px" class="form_params" :disabled="this.message">
                 <el-form-item label="任务参数" prop="params">
                     <el-input type="number" v-model="baseForm.heights">
                         <template slot="prepend">限高</template>
@@ -281,7 +281,7 @@
         </div>
         <!-- 表单页面 -- 搅拌机对接 -->
         <div v-show="this.show == 7">
-            <el-form :model="baseForm" label-width="100px" class="form_position">
+            <el-form :model="baseForm" label-width="100px" class="form_position" :disabled="this.message">
                 <el-form-item label="区域位置参数" prop="position">
                     <div class="place">
                         <label>对接点</label>
@@ -309,7 +309,7 @@
         </div>
         <!-- 表单页面 -- 高机玻璃安装 -->
         <div v-show="this.show == 8">
-            <el-form :model="baseForm" label-width="100px" class="form_position">
+            <el-form :model="baseForm" label-width="100px" class="form_position" :disabled="this.message">
                 <el-form-item label="区域位置参数" prop="position">
                     <div class="place">
                         <label>行驶点</label>
@@ -358,7 +358,7 @@
         </div>
         <!-- 表单页面 -- 挖机倒运 -->
         <div v-show="this.show == 9">
-            <el-form :model="baseForm" label-width="100px" class="form_position">
+            <el-form :model="baseForm" label-width="100px" class="form_position" :disabled="this.message">
                 <el-form-item label="区域位置参数" prop="position">
                     <div class="place">
                         <label>堆放点</label>
@@ -407,7 +407,7 @@
         </div>
         <!-- 表单页面 -- 挖机刷坡 -->
         <div v-show="this.show == 10">
-            <el-form :model="baseForm" label-width="100px" class="form_position">
+            <el-form :model="baseForm" label-width="100px" class="form_position" :disabled="this.message">
                 <el-form-item label="区域位置参数" prop="position">
                     <div class="place">
                         <label>刷坡点</label>
@@ -432,7 +432,7 @@
                     </el-input>
                 </el-form-item>
             </el-form>
-            <el-form :model="baseForm" label-width="86px" class="form_params">
+            <el-form :model="baseForm" label-width="86px" class="form_params" :disabled="this.message">
                 <el-form-item label="任务参数" prop="params">
                     <el-input type="number" v-model="baseForm.slop">
                         <template slot="prepend">坡度</template>
@@ -486,12 +486,16 @@ export default {
     props: {
         baseForm: {
             type: Object,
+        },
+        message:{
+            type:Boolean
         }
     },
     data() {
         return {
-            flag1: false,
-            flag2: false,
+            flag1: false,   //任务参数：构件的弹窗
+            flag2: false,   //任务参数: 构件类型的弹窗
+            //任务参数：构件的弹窗的数据
             flagData1: [
                 {
                     name: 'qwe',
@@ -522,6 +526,7 @@ export default {
                     weight: '0'
                 },
             ],
+            //任务参数：构件类型的弹窗的数据
             flagData2: [
                 {
                     type: '墙板',
@@ -542,7 +547,7 @@ export default {
                     type: '柱子',
                 },
             ],
-            selectName: [],
+            selectName: [],  //初始化选中数据的名称
             show: 0,   //根据类型不同显示不同表单页面
             // 任务类型
             taskType: [
@@ -598,12 +603,14 @@ export default {
             this.show = row
             console.log(this.show)
         },
+        //构件的弹窗事件
         openflag1() {
             // 关闭外弹窗
             this.$parent.$parent.dialogVisible = false
             // 打开内弹窗
             this.flag1 = true
         },
+        //构件类型的弹窗事件
         openflag2() {
             // 关闭外弹窗
             this.$parent.$parent.dialogVisible = false

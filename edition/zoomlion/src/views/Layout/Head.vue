@@ -22,13 +22,13 @@
         <!-- 内容区域 -->
         <el-form :model="baseForm" :rules="rules"  ref="baseForm" label-width="100px" class="demo-ruleForm">
           <el-form-item label="旧密码" prop="oldPwd">
-            <el-input v-model="baseForm.oldPwd"></el-input>
+            <el-input v-model="baseForm.oldPwd" type="Password"></el-input>
           </el-form-item>
           <el-form-item label="新密码" prop="newPwd">
-            <el-input v-model="baseForm.newPwd"></el-input>
+            <el-input v-model="baseForm.newPwd" type="Password"></el-input>
           </el-form-item>
           <el-form-item label="确认密码" prop="enterPwd">
-            <el-input v-model="baseForm.enterPwd"></el-input>
+            <el-input v-model="baseForm.enterPwd" type="Password"></el-input>
           </el-form-item>
         </el-form>
         <!-- 弹框底部区域 -->

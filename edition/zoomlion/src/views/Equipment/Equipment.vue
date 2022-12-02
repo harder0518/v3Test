@@ -305,6 +305,7 @@ export default {
       // 重置表格内容
       this.tableData = this.list
     },
+    //根据返回的数值返回对应的类型
     typeFilter(row){
       if(row.type == 1){
         return '无人塔机'
@@ -324,6 +325,7 @@ export default {
         return '玻璃安装高机'
       }
     },
+    //根据返回的数值返回对应的状态
     stateFilter(row){
       if(row.type == 1 || row.type == 2){
         if(row.state == 0){

@@ -65,9 +65,11 @@ export default {
       const property = column['property'];
       return row[property] === value;
     },
+    // 搜索按钮事件
     searchList(type,start,end){
       console.log(type,start,end)
     },
+    // 清空搜索的按钮事件
     clearSearch(){
       this.Search.select = ''
       this.Search.value1 = ''

@@ -61,8 +61,8 @@ export default {
   },
 data(){
     return{
-        login:true,
-        register:false,
+        login:true,   //判断是否为登录页面
+        register:false,  //判断是否为注册页面
         loginForm:{
             user:'admin',
             password:'1234',    
@@ -74,19 +74,19 @@ data(){
         }
     }
 },
-mounted(){
-
-},
 methods:{
     ...mapMutations('UserTab',['setUser']),
+    //打开注册页面，关闭登录页面
     Register(){
         this.login = false
         this.register = true
     },
+    //打开登录页面，关闭注册页面
     Login(){
         this.login = true
         this.register = false
     },
+    //登录按钮的事件
     Loginsubmit(){
         if(this.loginForm.user == ''){
             this.$message({
@@ -110,6 +110,7 @@ methods:{
             });
         }
     },
+    //注册按钮的事件
     Registersubmit(){
         if(this.regForm.regUser == ''){
             this.$message({
@@ -137,6 +138,7 @@ methods:{
             this.clearFrom()
         }
     },
+    //清空注册信息
     clearFrom(){
         this.regForm = {
             user:'',

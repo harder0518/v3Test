@@ -2,11 +2,11 @@
     <div class="content">
       <el-dialog :title="title" :visible.sync="dialogVisible" width="70%" :before-close="clearForm">
         <!-- 表单内容区 -->
-        <FormModule ref="dialog" :baseForm="baseForm" />
+        <FormModule ref="dialog" :baseForm="baseForm" :message="message"/>
         <!-- 弹框底部区域 -->
         <span slot="footer" class="dialog-footer">
           <el-button type="info" @click="clearForm" icon="el-icon-close">关闭</el-button>
-          <el-button type="primary" @click="submitForm" icon="el-icon-document-checked">保存</el-button>
+          <el-button type="primary" @click="submitForm" v-show="this.message == false" icon="el-icon-document-checked">保存</el-button>
         </span>
       </el-dialog>
     </div>
@@ -16,16 +16,13 @@
   import FormModule from './FormModule.vue';
   export default {
     components: { FormModule },
-    props: {
-      title: {
-        type: String,
-        default: "新建临时任务",
-      },
-    },
+    props: { },
     data() {
       return {
         dialogVisible: false, //控制新建弹框
         taskSort:false,    //控制任务排序弹框
+        title:'新建临时任务',//弹窗标题
+        message:false,    //控制表单是否可编辑 以及 表单的按钮是否含有保存
         // 表单基本数据
         baseForm: {
           //表单容器-对象
@@ -63,6 +60,7 @@
       };
     },
     methods: {
+      // 表单保存按钮事件
       submitForm() {
         console.log("获取输入的信息", this.baseForm,);
         // console.log("---时间---",this.baseForm.planStart.Data())
@@ -134,4 +132,7 @@
   height: 50vh;
   overflow: auto;
 }
+ ::v-deep .el-input.is-disabled .el-input__inner{
+  color: black !important;
+ }
   </style>

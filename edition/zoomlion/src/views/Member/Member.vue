@@ -223,6 +223,7 @@ export default {
       const property = column['property'];
       return row[property] === value;
     },
+    //表单内的编辑按钮事件
     handleEdit(index, row) {
       this.isEdit = true
         // 打开弹窗
@@ -304,6 +305,7 @@ export default {
         alert('无选项 或 选项过多')
       }
     },
+    //搜索按钮事件
     searchList(name, type, state) {
       console.log(name, type, state)
       this.tableData = this.list
@@ -319,12 +321,14 @@ export default {
       this.tableData = newList
       console.log(this.tableData)
     },
+    //清空搜索按钮事件
     clearSearch() {
       this.Search.input = ''
       this.Search.select = ''
       this.Search.select1 = ''
       this.tableData = this.list
     },
+    //根据判断返回的数值 返回对应的类型
     typeFilter(row){
       if(row.type == 1){
         return '墙板'
@@ -340,6 +344,7 @@ export default {
         return '柱子'
       }
     },
+    //根据判断返回的数值 返回对应的状态
     stateFilter(row){
       if(row.state == 2){
         return '未安装'

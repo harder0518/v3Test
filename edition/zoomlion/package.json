@@ -7,8 +7,11 @@
     "build": "vue-cli-service build"
   },
   "dependencies": {
+    "bootstrap": "^5.2.3",
+    "bootstrap-vue": "^2.23.1",
     "core-js": "^3.8.3",
     "element-ui": "^2.4.5",
+    "jquery": "^3.6.1",
     "sortablejs": "^1.15.0",
     "svg-sprite-loader": "^6.0.11",
     "vbest-ui": "^0.2.9",

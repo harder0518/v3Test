@@ -8,8 +8,12 @@ import '@/assets/css/clearfix.less'
 import './router/Islogin'
 import './Static/fonticon/iconfont.css'
 import 'vbest-ui/dist/vbest-ui.css'
+import 'bootstrap'
 import VbestUi from 'vbest-ui'
+
 Vue.use(VbestUi)
+// Vue.prototype.$ = $
+// Vue.use(jquery)
 
 Vue.config.productionTip = false
 

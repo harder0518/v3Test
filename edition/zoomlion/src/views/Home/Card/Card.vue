@@ -1,13 +1,13 @@
 <template>
   <div class="card">
-    <TowerCraneSvg v-show="this.type == '1'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
-    <TruckCraneSvg v-show="this.type == '2'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
-    <HookRobotSvgDown v-show="this.type == '4'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
-    <HookRobotSvgUp v-show="this.type == '3'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
-    <PumpTruckSvg v-show="this.type == '5'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
-    <ExcavatorSvg v-show="this.type == '6'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
-    <MixingTruckSvg v-show="this.type == '7'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
-    <AerialMachineSvg v-show="this.type == '8'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
+    <TowerCraneSvg v-if="this.type == '1'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
+    <TruckCraneSvg v-if="this.type == '2'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
+    <HookRobotSvgDown v-if="this.type == '4'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
+    <HookRobotSvgUp v-if="this.type == '3'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
+    <PumpTruckSvg v-if="this.type == '5'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
+    <ExcavatorSvg v-if="this.type == '6'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
+    <MixingTruckSvg v-if="this.type == '7'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
+    <AerialMachineSvg v-if="this.type == '8'" :name="name" :item="item" @retlist="retlist" @remove="remove" />
   </div>
 </template>
 

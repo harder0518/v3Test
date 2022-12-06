@@ -135,4 +135,18 @@
  ::v-deep .el-input.is-disabled .el-input__inner{
   color: black !important;
  }
+ /*定义滚动条轨道 内阴影+圆角*/  
+::v-deep ::-webkit-scrollbar-track  
+{  
+    border-radius: 2.5px;
+  // 设置滚动条滑块样式
+    background: #e2dfdf !important;
+} 
+  
+/*定义滑块 内阴影+圆角*/  
+::v-deep ::-webkit-scrollbar-thumb  
+{  
+    background: #6a6e6f !important;
+    border-radius: 2.5px;
+} 
   </style>

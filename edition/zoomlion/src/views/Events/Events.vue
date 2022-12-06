@@ -120,6 +120,9 @@ export default {
       }
     }
   }
+  .list{
+    height: 477px;
+  }
 }
 .el-button{
   margin: 0;

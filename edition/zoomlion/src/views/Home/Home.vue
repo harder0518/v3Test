@@ -12,15 +12,18 @@
               <span>11</span>
             </li>
             <li class="circle">
-              <b-circle :percent="percent1" :size="60" :stroke-width="3" font-size="5px"/>
+              <b-circle :percent="percent1" :size="60" :stroke-width="3" font-size="15px" stroke-color="#ffc107"/>
+              <!-- #ffc107 -->
               <span><h3>作业</h3>{{this.percent1}}</span>
             </li>
             <li class="circle">
-              <b-circle :percent="percent2" :size="60" :stroke-width="3" font-size="5px"/>
+              <b-circle :percent="percent2" :size="60" :stroke-width="3" font-size="15px" stroke-color="#28a745"/>
+              <!-- #28a745 -->
               <span><h3>空闲</h3>{{this.percent2}}</span>
             </li>
             <li class="circle">
-              <b-circle :percent="percent3" :size="60" :stroke-width="3" font-size="5px"/>
+              <b-circle :percent="percent3" :size="60" :stroke-width="3" font-size="15px" stroke-color="#6c757d"/>
+              <!-- #6c757d -->
               <span><h3>停机</h3>{{this.percent3}}</span>
             </li>
           </ul>
@@ -33,20 +36,20 @@
         <div class="middleBottom">
           <ul>
             <li>
-              <h3>设备总数</h3>
+              <h3>任务总数</h3>
               <span>11</span>
             </li>
             <li>
-              <h3>设备总数</h3>
+              <h3>进行中</h3>
+              <span>0</span>
+            </li>
+            <li>
+              <h3>准备就绪</h3>
               <span>11</span>
             </li>
             <li>
-              <h3>设备总数</h3>
-              <span>11</span>
-            </li>
-            <li>
-              <h3>设备总数</h3>
-              <span>11</span>
+              <h3>已完成</h3>
+              <span>0</span>
             </li>
           </ul>
         </div>
@@ -59,7 +62,7 @@
           <ul>
             <li>
               <h3>构件总数</h3>
-              <span>11</span>
+              <span>5</span>
             </li>
           </ul>
         </div>
@@ -67,8 +70,8 @@
     </div>
     <div class="bottom">
       <div class="left">
-        <div class="RightHead">设备类型</div>
-        <div class="RightList">
+        <div class="LeftHead">设备类型</div>
+        <div class="LeftList">
           <el-tree ref="tree" :data="data" show-checkbox node-key="id" :props="defaultProps" @check="check">
           </el-tree>
         </div>
@@ -79,15 +82,14 @@
         </div>
       </div>
       <div class="right">
-        <div class="LeftHead">
+        <div class="RightHead">
           <div class="nav" :class="{ 'active': isActive == 0 }" @click="finish">今日已完成任务</div>
           <div class="nav" :class="{ 'active': isActive == 1 }" @click="newtask">新建临时任务</div>
         </div>
-        <div class="LeftTable">
+        <div class="RightTable">
           <div class="finish" v-show="this.isActive == 0">
             <div class="lists">
-              <div class="">
-              </div>
+              
             </div>
 
           </div>
@@ -140,7 +142,11 @@ export default {
             ],
             executing: {
               name:'塔机',
-              now:'2'
+              now:'5',
+              taskType:2,
+              spot: '2',        //区域
+              spot1: '2',     //区域
+              spot2: '2',
             }
           }]
         }, {
@@ -155,7 +161,7 @@ export default {
             ],
             executing:{
               name:'123',
-              now: '1',
+              now: '0',
             }
           }, {
             id: 22,
@@ -255,22 +261,24 @@ export default {
             label: '无人挖机1',
             type: '6',
             list1: [
-              { name: '无人挖机1' }
+              { name: '无人挖机1' , taskType:4}
             ],
             executing:{
               name:'',
               now: '0',
+              taskType:4
             }
           }, {
             id: 62,
             label: '无人挖机2',
             type: '6',
             list1: [
-              { name: '无人挖机2' }
+              { name: '无人挖机2' , taskType:9}
             ],
             executing:{
               name:'',
               now: '0',
+              taskType:9
             }
           }]
         }, {
@@ -410,7 +418,12 @@ export default {
   margin-top: 20px;
   margin-right: 20px;
   margin-left: 20px;
-
+  h3{
+    font-size: 14px;
+  }
+  span{
+    font-size: 25px;
+  }
   .top {
     display: flex;
     flex-wrap: wrap;
@@ -554,7 +567,7 @@ export default {
       width: 22%;
       height: 100%;
 
-      .RightHead {
+      .LeftHead {
         color: #40A3FF;
         height: 20%;
         line-height: 2.5;
@@ -566,8 +579,8 @@ export default {
         font-size: 15px;
       }
 
-      .RightList {
-        height: 400px;
+      .LeftList {
+        height: 423px;
         overflow: auto;
       }
     }
@@ -575,7 +588,7 @@ export default {
     .middle {
       margin: 0 15px;
       width: 54%;
-      height: 440px;
+      height: 460px;
       overflow-y: auto;
       padding-right: 10px;
       // overflow: auto;
@@ -588,7 +601,7 @@ export default {
       width: 22%;
       height: 100%;
 
-      .LeftHead {
+      .RightHead {
         height: 40px;
         line-height: 40px;
         display: flex;
@@ -596,6 +609,7 @@ export default {
         .nav {
           width: 50%;
           text-align: center;
+          cursor: pointer;
         }
 
         .active {
@@ -604,13 +618,21 @@ export default {
         }
       }
 
-      .LeftTable {
-        height: 400px;
-
+      .RightTable {
+        height: 420px;
         .head {
           margin-bottom: 5px;
           border-bottom: 2px solid #fff;
           overflow: hidden;
+          span{
+            font-size: 16px !important;
+          }
+        }
+        .nestask{
+          .list{
+            height: 360px;
+            overflow: auto;
+          }
         }
       }
     }
@@ -627,6 +649,7 @@ export default {
     padding: 10px;
     margin-right: 8px;
     background: #027db4;
+    font-size: 16px !important;
   }
 }
 

@@ -113,7 +113,7 @@ export default {
         slop: '',      //坡度
         slopHeight: '', //坡高
         spot:'2',        //区域
-        spot1:'2',     //具体坐标
+        spot1:'2',     //区域
         spot2:'2',        //区域
         face:'',        //朝向角度
         face1:'',        //朝向角度

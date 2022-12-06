@@ -467,6 +467,9 @@ export default {
       margin-right: 10px;
     }
   }
+  .list{
+    height: 513px;
+  }
 }
 .el-button{
   margin: 0;

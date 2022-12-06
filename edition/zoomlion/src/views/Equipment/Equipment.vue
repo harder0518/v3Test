@@ -477,6 +477,9 @@ export default {
   .toolbar{
     margin: 13px 0;
   }
+  .list{
+    height: 420px;
+  }
 }
 .el-button{
   margin: 0;

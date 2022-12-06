@@ -3,10 +3,11 @@
         <div class="right">
             <div class="top">
                 <div class="top-left">
-                    <input type="checkbox" value="false"><span>{{ name }}</span>
+                    <input type="checkbox" value="false"><span style="color:#999">{{ name }}</span>
                 </div>
                 <div class="top-right">
-                    <span>设备正常</span>
+                    <div class="deng"></div>
+                    <span style="color:#999">设备正常</span>
                     <a @click="openTask">
                         <span v-show="this.task == 0" style="color:green" class="el-icon-video-play">发布任务</span>
                         <span v-show="this.task == 1" style="color:red" class="el-icon-video-pause">停止任务</span>
@@ -62,7 +63,7 @@
                         <use xlink:href="#PumpTruck_Path_1" />
                     </g>
 
-                    <g :transform="matrix(1, 1, -53, 0)">
+                    <g ref="Pump" :transform="this.item.executing.now == 0 ? zoom(1.5,1,-53,0) : matrix(1,1,-53,0)">
                         <path :fill="(stage() > 30 ? '#666' : '#ffcc00')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
@@ -78,7 +79,7 @@
                         </g>
                     </g>
 
-                    <g :transform="matrix(1, 1, 31, 0)">
+                    <g :transform="this.item.executing.now == 1 ? zoom(1.5,1,31,0) : matrix(1, 1, 31, 0)">
                         <path :fill="(stage() > 114 ? '#666' : '#009966')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
@@ -94,7 +95,7 @@
                         </g>
                     </g>
 
-                    <g :transform="matrix(1, 1, 116, 0)">
+                    <g :transform="this.item.executing.now == 2 ? zoom(1.5,1,116,0) : matrix(1, 1, 116, 0)">
                         <path :fill="(stage() > 198 ? '#666' : '#009966')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
@@ -110,7 +111,7 @@
                         </g>
                     </g>
 
-                    <g :transform="matrix(1, 1, 199, 0)">
+                    <g :transform="this.item.executing.now == 3 ? zoom(1.5,1,199,0) : matrix(1, 1, 199, 0)">
                         <path :fill="(stage() > 280 ? '#666' : '#AACE39')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
@@ -126,7 +127,7 @@
                         </g>
                     </g>
 
-                    <g :transform="matrix(1, 1, 282, 0)">
+                    <g :transform="this.item.executing.now == 4 ? zoom(1.5,1,282,0) : matrix(1, 1, 282, 0)">
                         <path :fill="(stage() > 364 ? '#666' : '#AACE39')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
@@ -142,7 +143,7 @@
                         </g>
                     </g>
 
-                    <g :transform="matrix(1, 1, 367, 0)">
+                    <g :transform="this.item.executing.now == 5 ? zoom(1.5,1,367,0) : matrix(1, 1, 367, 0)">
                         <path :fill="(stage() > 449 ? '#666' : '#009966')" stroke="none" d="
                       M 110.5 65.35
                       Q 108.3 63.05 105.2 63.05
@@ -158,8 +159,8 @@
                         </g>
                     </g>
 
-                    <g :transform="matrix(0.5, 0.5, stage(), positionY)">
-                        <use xlink:href="#PumpTruck_G_8" />
+                    <g :transform="matrix(0.5, 0.5, this.stage(), positionY)">
+                        <use @click="messageTask" xlink:href="#PumpTruck_G_8" />
                     </g>
 
                 </svg>
@@ -175,7 +176,7 @@
                 <h3>正在执行 <span class="ing" @click="messageTask">{{ this.executing() }}</span></h3>
             </div>
             <div class="left-bottom">
-                <span>任务队列</span>
+                <span style="color:#8e8e8e">任务队列</span>
                 <draggable class="draggable-list" :list="this.item.list1" group="my-group" @add="add">
                     <div class="list-item" v-for="element in this.item.list1" :key="element.__ob__.dep.id">
                         <span @click="message(element.__ob__.dep.id)">{{ element.name }}</span>
@@ -206,6 +207,7 @@ export default {
     },
     data() {
         return {
+            position:'',
             task: 0,  //用于判断发布任务与停止任务的显示
             stop: 0,  //用于判断紧急停止与开始任务的显示
             baseForm:{},
@@ -450,19 +452,7 @@ export default {
          * 4、return positionX对应的下标
          */
         stage() {
-            if (this.item.executing.now == 0) {
-                return this.positionX[0]
-            } else if (this.item.executing.now == 1) {
-                return this.positionX[1]
-            } else if (this.item.executing.now == 2) {
-                return this.positionX[2]
-            } else if (this.item.executing.now == 3) {
-                return this.positionX[3]
-            } else if (this.item.executing.now == 4) {
-                return this.positionX[4]
-            } else if (this.item.executing.now == 5) {
-                return this.positionX[5]
-            }
+            return this.positionX[this.item.executing.now]
         },
         //正在执行任务的数据回显
         executing() {
@@ -475,14 +465,13 @@ export default {
         //正在执行任务的信息弹窗
         messageTask() {
             let dialogson = this.$parent.$parent.$refs.dialog
-            // this.item.list1.forEach(ele => {
-                dialogson.dialogVisible = true  //打开弹窗
-                dialogson.message = true        //判断是否为查看信息
-                dialogson.title = '任务信息'    //设置弹窗标题
-                dialogson.baseForm.name = this.item.executing.name        //将点击信息返回给弹窗表单
-                // dialogson.baseForm = ele        //将点击信息返回给弹窗表单
-                // dialogson.$refs.dialog.show = this.item.taskType
-            // });
+            dialogson.dialogVisible = true  //打开弹窗
+            dialogson.message = true        //判断是否为查看信息
+            dialogson.title = '任务信息'    //设置弹窗标题
+            dialogson.baseForm = this.item.executing      //将点击信息返回给弹窗表单
+            setTimeout(() => {
+                dialogson.$refs.dialog.show = this.item.executing.taskType
+            }, 100)
         },
         //任务队列的信息弹窗
         message(id) {
@@ -499,7 +488,23 @@ export default {
                     dialogson.$refs.dialog.show = ele.taskType
                 }
             });
+        },
+        zoom(calcScale, scale, translateX, translateY) {
+            this.$nextTick(() => {
+                // console.log('zooma1-----------',this.$refs.Excava.getBBox())
+                let rect = this.$refs.Pump.getBBox();
+                let tx = (rect.x + rect.width / 2) * calcScale - (rect.x + rect.width / 2) * scale;
+                let ty = (rect.y + rect.height / 2) * calcScale - (rect.y + rect.height / 2) * scale;
+                let transform = "matrix(" + calcScale + ", 0, 0, " + calcScale + ", " + (translateX - tx) + ", " + (translateY - ty) + ")";
+
+                this.position = transform
+            }, 0);
+            // console.log('position-----------',this.position)
+            return this.position
         }
+    },
+    mounted(){
+        this.stage()
     }
 }
 </script>
@@ -514,20 +519,31 @@ export default {
     color: #fff;
     display: flex;
     justify-content: space-between;
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 300;
 
     .right {
-        width: 60%;
+        width: 70%;
         padding: 5px;
 
         .top {
             display: flex;
             justify-content: space-between;
-
+            align-items: center;
+            .top-left{
+                span{
+                    margin-left: 8px;
+                }
+            }
             .top-right {
+                display: flex;
+                align-items: center;
                 span {
-                    margin-left: 20px;
+                    margin-right: 10px;
+                    cursor: pointer;
+                    &:first-child{
+                        margin-right: 0px;
+                    }
                 }
             }
         }
@@ -545,12 +561,13 @@ export default {
             .time {
                 margin-right: 40px;
                 display: inline-flex;
+                font-size: 12px;
             }
         }
     }
 
     .left {
-        width: 40%;
+        width: 30%;
         background: #021133;
         padding: 5px;
 
@@ -559,25 +576,27 @@ export default {
 
             h3 {
                 color: #02A7F0;
-                font-size: 15px;
+                font-size: 14px;
             }
         }
 
         .left-bottom {
             height: 120px;
             margin: 5px;
+            button{
+                cursor: pointer;
+            }
         }
     }
 }
-
 .draggable-list {
-    height: 60%;
+    height: 90%;
+    overflow: auto;
 }
-
 .list-item {
     height: 20px;
     line-height: 20px;
-    font-size: 14px;
+    font-size: 13px;
     display: flex;
     justify-content: space-between;
 
@@ -587,12 +606,32 @@ export default {
         color: rgba(255, 255, 255, 0.541);
     }
 }
-
 .ing {
     color: #fff;
     font-size: 14px;
     font-weight: 300;
 }
+.deng{
+    width: 18px;
+    height: 18px;
+    background-color: white;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 3px;
+}
+@keyframes deng {
+    0% {
+      background-color: white;
+    }
+
+    100% {
+      background-color: rgb(79, 156, 79);
+    }
+
+  }
+  .deng{
+    animation: deng .8s  infinite;
+  }
 </style>
 <style lang="less">
 .myBox {

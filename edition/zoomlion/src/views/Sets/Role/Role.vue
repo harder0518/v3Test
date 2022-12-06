@@ -66,6 +66,7 @@ export default {
 <style lang="less" scoped>
 .list{
     margin: 20px 10px 0 5px;
+    height: 600px;
 }
 .el-button{
   margin: 0;

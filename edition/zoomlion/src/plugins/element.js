@@ -10,11 +10,14 @@ import {
     FormItem , Form , TimePicker , 
     Radio , Message , Tree , Card,
     DropdownMenu , DropdownItem , 
-    Dropdown , MessageBox
+    Dropdown , MessageBox , Tooltip,
+    Popover,
     } from 'element-ui'
 Vue.prototype.$message = Message
 Vue.prototype.$confirm = MessageBox.confirm
 // Vue.use(MessageBox)
+Vue.use(Popover)
+Vue.use(Tooltip)
 Vue.use(DropdownMenu)
 Vue.use(DropdownItem)
 Vue.use(Dropdown)

@@ -77,34 +77,40 @@ export default {
 .el-menu-vertical-demo:not(.el-menu--collapse) {
     width: 200px;
     min-height: 300px 
-    // min-height: 400px;
   }
   .el-menu-vertical-demo{
     border: none;
-    // :active{
-    //     background: #006cd4;
-    //     color: #fff;
-    // }
+    margin-top: 8px;
   }
 
 .el-menu-item:hover {
   background: #006cd4 !important;
   color: #fff !important;
-  border-radius: 10px;
+  border-radius: 6px !important;
 }
 .nav > .el-submenu__title:hover {
   background: #006cd4 !important;
   color: #fff !important;
-  border-radius: 10px;
+  border-radius: 6px !important;
 }
 .el-menu-item.is-active {
   background: #006cd4 !important;
   color: #fff !important;
-  border-radius: 10px;
+  border-radius: 6px !important;
 }
 .el-submenu__title.is-active {
   background: #006cd4 !important;
   color: #fff !important;
-  border-radius: 10px;
+  border-radius: 6px !important;
+}
+::v-deep .el-menu-item{
+  height: 36px !important;
+  line-height: 36px !important;
+  margin: 3px;
+}
+::v-deep .el-submenu__title{
+  height: 36px !important;
+  line-height: 36px !important;
+  margin: 3px;
 }
 </style>

@@ -1,9 +1,16 @@
 /* 导入iconfont */
 @import url('https://at.alicdn.com/t/c/font_3766135_35wck35nwpo.css?spm=a313x.7781069.1998910419.53&file=font_3766135_35wck35nwpo.css');
 /* css初始化文件 */
-body,ul,li,p,h1,h2,h3,h4,h5{
+ul,li,p,h1,h2,h3,h4,h5{
     margin: 0;
     padding: 0;
+    cursor:default;
+    font-weight: 500;
+}
+body{
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
     cursor:default;
 }
 ul{

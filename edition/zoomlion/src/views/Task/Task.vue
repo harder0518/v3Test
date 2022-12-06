@@ -87,6 +87,9 @@ export default {
         actStart: '',   //实际开始时间
         actEnd: '',     //实际结束时间
         now: '等待任务',        //当前阶段
+        spot: '2',        //区域
+        spot1: '2',     //区域
+        spot2: '2',
       }, {
         name: '123',
         taskType: 3,
@@ -97,6 +100,9 @@ export default {
         actStart: '',
         actEnd: '',
         now: '等待任务',
+        spot: '2',        //区域
+        spot1: '2',     //区域
+        spot2: '2',
       }, {
         name: '123',
         taskType: 5,
@@ -107,6 +113,9 @@ export default {
         actStart: '',
         actEnd: '',
         now: '等待任务',
+        spot: '2',        //区域
+        spot1: '2',     //区域
+        spot2: '2',
       }, {
         name: '123',
         taskType: 5,
@@ -117,6 +126,9 @@ export default {
         actStart: '',
         actEnd: '',
         now: '等待任务',
+        spot: '2',        //区域
+        spot1: '2',     //区域
+        spot2: '2',
       }, {
         name: '123',
         taskType: 2,
@@ -127,6 +139,9 @@ export default {
         actStart: '',
         actEnd: '',
         now: '等待任务',
+        spot: '2',        //区域
+        spot1: '2',     //区域
+        spot2: '2',
       },
       ],
       filters: [
@@ -536,6 +551,9 @@ export default {
   .toolbar{
     margin: 13px 0;
   }
+  .list{
+    height: 420px;
+  }
 }
 .el-button{
   margin: 0;
@@ -594,4 +612,29 @@ export default {
   background-color: transparent !important;
   color: #00A2FF !important;
 }
+::v-deep .el-table__fixed-right::before{
+  background-color: transparent;
+}
+::v-deep .el-table__fixed::before{
+  background-color: transparent;
+}
+::v-deep ::-webkit-scrollbar  
+{  
+    height: 6px !important;  
+}
+  
+/*定义滚动条轨道 内阴影+圆角*/  
+::v-deep ::-webkit-scrollbar-track  
+{  
+    border-radius: 10px;  
+    background-color: transparent;  
+} 
+  
+/*定义滑块 内阴影+圆角*/  
+::-webkit-scrollbar-thumb  
+{  
+    border-radius: 10px;  
+    -webkit-box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.8);  
+    background-color: rgba(252, 251, 251, 0.978);
+} 
 </style>  

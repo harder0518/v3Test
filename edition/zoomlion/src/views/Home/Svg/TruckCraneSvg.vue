@@ -3,10 +3,11 @@
     <div class="right">
         <div class="top">
             <div class="top-left">
-                <input type="checkbox" value="false"><span>{{ name }}</span>
+                <input type="checkbox" value="false"><span style="color:#999">{{ name }}</span>
             </div>
             <div class="top-right">
-                <span>设备正常</span>
+                <div class="deng"></div>
+                <span style="color:#999">设备正常</span>
                 <a @click="openTask">
                     <span v-show="this.task == 0" style="color:green" class="el-icon-video-play">发布任务</span>
                     <span v-show="this.task == 1" style="color:red" class="el-icon-video-pause">停止任务</span>
@@ -51,7 +52,7 @@
                     <use xlink:href="#TruckCrane_Path_1" />
                 </g>
 
-                <g :transform="matrix(1, 1, -53, 0)">
+                <g ref="Truck" :transform="this.item.executing.now == 0 ? zoom(1.5,1,-53,0) : matrix(1,1,-53,0)">
                     <path :fill="(stageX() > 33 ? '#666' : '#ffcc00')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
@@ -67,7 +68,7 @@
                     </g>
                 </g>
 
-                <g :transform="matrix(1, 1, 0, 0)">
+                <g :transform="this.item.executing.now == 1 ? zoom(1.5,1,0,0) : matrix(1,1,0,0)">
                     <path :fill="(stageX() > 84 ? '#666' : '#006cd4')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
@@ -83,7 +84,7 @@
                     </g>
                 </g>
 
-                <g :transform="matrix(1, 1, 51, 0)">
+                <g :transform="this.item.executing.now == 2 ? zoom(1.5,1,51,0) : matrix(1,1,51,0)">
                     <path :fill="(stageX() > 136 ? '#666' : '#009966')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
@@ -99,7 +100,7 @@
                     </g>
                 </g>
 
-                <g :transform="matrix(1, 1, 102, 0)">
+                <g :transform="this.item.executing.now == 3 ? zoom(1.5,1,102,0) : matrix(1,1,102,0)">
                     <path :fill="(stageX() > 186 ? '#666' : '#009966')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
@@ -116,7 +117,7 @@
                 </g>
 
 
-                <g :transform="matrix(1, 1, 154, 0)">
+                <g :transform="this.item.executing.now == 4 ? zoom(1.5,1,154,0) : matrix(1,1,154,0)">
                     <path :fill="(stageX() > 238 ? '#666' : '#009966')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
@@ -132,8 +133,8 @@
                     </g>
                 </g>
 
-                <g :transform="matrix(1, 1, 206, 0)">
-                    <path :fill="(stageX() > 290 ? '#666' : '#009966')" stroke="none" d="
+                <g :transform="this.item.executing.now == 5 ? zoom(1.5,1,206,0) : matrix(1,1,206,0)">
+                    <path :fill="(this.item.executing.now > 5 ? '#666' : '#009966')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
                   L 79.9 63.05
@@ -148,7 +149,7 @@
                     </g>
                 </g>
 
-                <g :transform="matrix(1, 1, 206, 46)">
+                <g :transform="this.item.executing.now == 6 ? zoom(1.5,1,206,46) : matrix(1,1,206,46)">
                     <path :fill="(stageX() > 290 ? '#666' : '#006cd4')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
@@ -165,8 +166,8 @@
                 </g>
 
 
-                <g :transform="matrix(1, 1, 259, 46)">
-                    <path :fill="(stageX() > 290 ? '#666' : '#009966')" stroke="none" d="
+                <g :transform="this.item.executing.now == 7 ? zoom(1.5,1,259,46) : matrix(1,1,259,46)">
+                    <path :fill="(stageX() > 343 ? '#666' : '#009966')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
                   L 79.9 63.05
@@ -181,8 +182,8 @@
                     </g>
                 </g>
 
-                <g :transform="matrix(1, 1, 312, 46)">
-                    <path :fill="(stageX() > 343 ? '#666' : '#009966')" stroke="none" d="
+                <g :transform="this.item.executing.now == 8 ? zoom(1.5,1,312,46) : matrix(1, 1, 312, 46)">
+                    <path :fill="(stageX() > 396 ? '#666' : '#009966')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
                   L 79.9 63.05
@@ -197,8 +198,8 @@
                     </g>
                 </g>
 
-                <g :transform="matrix(1, 1, 366, 46)">
-                    <path :fill="(stageX() > 396 ? '#666' : '#009966')" stroke="none" d="
+                <g :transform="this.item.executing.now == 9 ? zoom(1.5,1,366,46) : matrix(1, 1, 366, 46)">
+                    <path :fill="(this.item.executing.now > 9 ? '#666' : '#009966')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
                   L 79.9 63.05
@@ -213,8 +214,8 @@
                     </g>
                 </g>
 
-                <g :transform="matrix(1, 1, 366, 0)">
-                    <path :fill="(stageX() > 450 ? '#666' : '#009966')" stroke="none" d="
+                <g :transform="this.item.executing.now == 10 ? zoom(1.5,1,366,0) : matrix(1, 1, 366, 0)">
+                    <path :fill="(this.item.executing.now > 10 ? '#666' : '#009966')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
                   L 79.9 63.05
@@ -230,7 +231,7 @@
                 </g>
 
 
-                <g :transform="matrix(1, 1, 366, -43)">
+                <g :transform="this.item.executing.now == 11 ? zoom(1.5,1,366,-43) : matrix(1, 1, 366, -43)">
                     <path :fill="(stageX() > 450 ? '#666' : '#ffcc00')" stroke="none" d="
                   M 110.5 65.35
                   Q 108.3 63.05 105.2 63.05
@@ -247,7 +248,7 @@
                 </g>
 
                 <g :transform="matrix(0.5, 0.5, stageX(), stageY())">
-                    <use xlink:href="#TruckCrane_G_13" />
+                    <use @click="messageTask" xlink:href="#TruckCrane_G_13" />
                 </g>
             </svg>
         </div>
@@ -262,7 +263,7 @@
             <h3>正在执行 <span class="ing" @click="messageTask">{{ this.executing() }}</span></h3>
         </div>
         <div class="left-bottom">
-            <span>任务队列</span>
+            <span style="color:#8e8e8e">任务队列</span>
             <draggable class="draggable-list" :list="this.item.list1" group="my-group" @add="add">
                 <div class="list-item" v-for="element in this.item.list1" :key="element.__ob__.dep.id">
                     <span @click="message(element.__ob__.dep.id)">{{ element.name }}</span>
@@ -293,12 +294,13 @@ export default {
     },
     data() {
         return {
+            position:'',
             task: 0,  //用于判断发布任务与停止任务的显示
             stop: 0,  //用于判断紧急停止与开始任务的显示
             baseForm:{},
             //   list1:[],
-            positionX: [33, 84, 136, 186, 238, 290, 290, 290, 343, 396, 450, 450],  //svg图对应的阶段的X轴坐标
-            positionY: [37, 37, 37, 37, 37, 37, 37, 83, 83, 83, 83, -5]             //svg图对应的阶段的Y轴坐标
+            positionX: [33, 84, 136, 186, 238, 290, 290, 343, 396, 450, 450, 450],  //svg图对应的阶段的X轴坐标
+            positionY: [37, 37, 37, 37, 37, 37, 83, 83, 83, 83, 37, -5]             //svg图对应的阶段的Y轴坐标
         }
     },
     methods: {
@@ -537,59 +539,10 @@ export default {
          * 4、return positionX对应的下标
          */
         stageX() {
-            if (this.item.executing.now == 0) {
-                return this.positionX[0]
-            } else if (this.item.executing.now == 1) {
-                return this.positionX[1]
-            } else if (this.item.executing.now == 2) {
-                return this.positionX[2]
-            } else if (this.item.executing.now == 3) {
-                return this.positionX[3]
-            } else if (this.item.executing.now == 4) {
-                return this.positionX[4]
-            } else if (this.item.executing.now == 5) {
-                return this.positionX[5]
-            } else if (this.item.executing.now == 6) {
-                return this.positionX[6]
-            } else if (this.item.executing.now == 7) {
-                return this.positionX[7]
-            } else if (this.item.executing.now == 8) {
-                return this.positionX[8]
-            } else if (this.item.executing.now == 9) {
-                return this.positionX[9]
-            } else if (this.item.executing.now == 10) {
-                return this.positionX[10]
-            } else if (this.item.executing.now == 11) {
-                return this.positionX[11]
-            }
-
+            return this.positionX[this.item.executing.now]
         },
         stageY() {
-            if (this.item.executing.now == 0) {
-                return this.positionY[0]
-            } else if (this.item.executing.now == 1) {
-                return this.positionY[1]
-            } else if (this.item.executing.now == 2) {
-                return this.positionY[2]
-            } else if (this.item.executing.now == 3) {
-                return this.positionY[3]
-            } else if (this.item.executing.now == 4) {
-                return this.positionY[4]
-            } else if (this.item.executing.now == 5) {
-                return this.positionY[5]
-            } else if (this.item.executing.now == 6) {
-                return this.positionY[6]
-            } else if (this.item.executing.now == 7) {
-                return this.positionY[7]
-            } else if (this.item.executing.now == 8) {
-                return this.positionY[8]
-            } else if (this.item.executing.now == 9) {
-                return this.positionY[9]
-            } else if (this.item.executing.now == 10) {
-                return this.positionY[10]
-            } else if (this.item.executing.now == 11) {
-                return this.positionY[11]
-            }
+             return this.positionY[this.item.executing.now]
         },
         // 正在执行任务的数据回显
         executing() {
@@ -602,14 +555,13 @@ export default {
         //正在执行任务的信息弹窗
         messageTask() {
             let dialogson = this.$parent.$parent.$refs.dialog
-            // this.item.list1.forEach(ele => {
-                dialogson.dialogVisible = true  //打开弹窗
-                dialogson.message = true        //判断是否为查看信息
-                dialogson.title = '任务信息'    //设置弹窗标题
-                dialogson.baseForm.name = this.item.executing.name        //将点击信息返回给弹窗表单
-                // dialogson.baseForm = ele        //将点击信息返回给弹窗表单
-                // dialogson.$refs.dialog.show = this.item.taskType
-            // });
+            dialogson.dialogVisible = true  //打开弹窗
+            dialogson.message = true        //判断是否为查看信息
+            dialogson.title = '任务信息'    //设置弹窗标题
+            dialogson.baseForm = this.item.executing      //将点击信息返回给弹窗表单
+            setTimeout(() => {
+                dialogson.$refs.dialog.show = this.item.executing.taskType
+            }, 100)
         },
         //任务队列的信息弹窗
         message(id) {
@@ -626,87 +578,148 @@ export default {
                     dialogson.$refs.dialog.show = ele.taskType
                 }
             });
+        },
+        zoom(calcScale, scale, translateX, translateY) {
+            this.$nextTick(() => {
+                // console.log('zooma1-----------',this.$refs.Excava.getBBox())
+                let rect = this.$refs.Truck.getBBox();
+                let tx = (rect.x + rect.width / 2) * calcScale - (rect.x + rect.width / 2) * scale;
+                let ty = (rect.y + rect.height / 2) * calcScale - (rect.y + rect.height / 2) * scale;
+                let transform = "matrix(" + calcScale + ", 0, 0, " + calcScale + ", " + (translateX - tx) + ", " + (translateY - ty) + ")";
+
+                this.position = transform
+            }, 0);
+            // console.log('position-----------',this.position)
+            return this.position
         }
     }
 }
 </script>
   
 <style lang="less" scoped>
-  .card{
-      width: 100%;
-      height: 100%;
-      margin-bottom: 20px;
-      border: 1px solid #004f8a;
-      background: #01143a;
-      color: #fff;
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      font-weight: 300;
-      .right{
-          width: 60%;
-          padding: 5px;
-          .top{
-              display: flex;
-              justify-content: space-between;
-              .top-right{
-                  span{
-                      margin-left: 20px;
-                  }
-              }
-          }
-          .mid{
-              border-bottom: 1px solid #004f8a;
-          }
-          .bottom{
-              h3{
-                  font-weight: 500;
-                  margin: 10px 0;
-              }
-              .time{
-                  margin-right: 40px;
-                  display: inline-flex;
-              }
-          }
-      }
-      .left{
-          width: 40%;
-          background: #021133;
-          padding: 5px;
-          .left-top{
-              background: #010b21;
-              h3{
-                  color: #02A7F0;
-                  font-size: 15px;
-              }
-          }
-          .left-bottom{
-              height: 120px;
-              margin: 5px;
-          }
-      }
-  }
-  .draggable-list{
-    height: 60%;
-  }
-  .list-item{
-    height: 20px;
-    line-height: 20px;
-    font-size: 14px;
+.card {
+    width: 100%;
+    height: 100%;
+    margin-bottom: 20px;
+    border: 1px solid #004f8a;
+    background: #01143a;
+    color: #fff;
     display: flex;
     justify-content: space-between;
-    button{
+    font-size: 14px;
+    font-weight: 300;
+
+    .right {
+        width: 70%;
+        padding: 5px;
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            .top-left{
+                span{
+                    margin-left: 8px;
+                }
+            }
+            .top-right {
+                display: flex;
+                align-items: center;
+                span {
+                    margin-right: 10px;
+                    cursor: pointer;
+                    &:first-child{
+                        margin-right: 0px;
+                    }
+                }
+            }
+        }
+
+        .mid {
+            border-bottom: 1px solid #004f8a;
+        }
+
+        .bottom {
+            h3 {
+                font-weight: 500;
+                margin: 10px 0;
+            }
+
+            .time {
+                margin-right: 40px;
+                display: inline-flex;
+                font-size: 12px;
+            }
+        }
+    }
+
+    .left {
+        width: 30%;
+        background: #021133;
+        padding: 5px;
+
+        .left-top {
+            background: #010b21;
+
+            h3 {
+                color: #02A7F0;
+                font-size: 14px;
+            }
+        }
+
+        .left-bottom {
+            height: 120px;
+            margin: 5px;
+            button{
+                cursor: pointer;
+            }
+        }
+    }
+}
+.draggable-list {
+    height: 90%;
+    overflow: auto;
+}
+.list-item {
+    height: 20px;
+    line-height: 20px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+
+    button {
         background: transparent !important;
         border: none;
         color: rgba(255, 255, 255, 0.541);
     }
-  }
-  .ing{
+}
+.ing {
     color: #fff;
     font-size: 14px;
     font-weight: 300;
 }
-  </style>
+.deng{
+    width: 18px;
+    height: 18px;
+    background-color: white;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 3px;
+}
+@keyframes deng {
+    0% {
+      background-color: white;
+    }
+
+    100% {
+      background-color: rgb(79, 156, 79);
+    }
+
+  }
+  .deng{
+    animation: deng .8s  infinite;
+  }
+</style>
 <style lang="less">
   
   .myBox{
